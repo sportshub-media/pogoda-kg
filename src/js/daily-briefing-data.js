@@ -1,6 +1,6 @@
-// Generated at 2026-11-28T11:58:53.617Z; do not edit by hand.
+// Generated at 2026-11-29T12:10:20.730Z; do not edit by hand.
 export const DAILY_BRIEFING = {
-  "generatedAt": "2026-11-28T11:58:53.617Z",
+  "generatedAt": "2026-11-29T12:10:20.730Z",
   "cities": [
     {
       "id": "bishkek",
@@ -8,9 +8,9 @@ export const DAILY_BRIEFING = {
       "kg": "Бишкек",
       "ru": "Бишкек",
       "temp": 4,
-      "high": 9,
+      "high": 8,
       "low": 0,
-      "precip": 88,
+      "precip": 0,
       "code": 3
     },
     {
@@ -19,8 +19,8 @@ export const DAILY_BRIEFING = {
       "kg": "Ош",
       "ru": "Ош",
       "temp": 9,
-      "high": 12,
-      "low": 5,
+      "high": 13,
+      "low": 7,
       "precip": 0,
       "code": 3
     },
@@ -29,22 +29,22 @@ export const DAILY_BRIEFING = {
       "en": "Karakol",
       "kg": "Каракол",
       "ru": "Каракол",
-      "temp": -1,
-      "high": 3,
-      "low": -3,
-      "precip": 100,
-      "code": 2
+      "temp": 1,
+      "high": 5,
+      "low": -1,
+      "precip": 0,
+      "code": 3
     },
     {
       "id": "naryn",
       "en": "Naryn",
       "kg": "Нарын",
       "ru": "Нарын",
-      "temp": 2,
-      "high": 7,
+      "temp": 4,
+      "high": 8,
       "low": -2,
-      "precip": 24,
-      "code": 2
+      "precip": 0,
+      "code": 3
     },
     {
       "id": "jalal-abad",
@@ -52,9 +52,9 @@ export const DAILY_BRIEFING = {
       "kg": "Жалал-Абад",
       "ru": "Жалал-Абад",
       "temp": 9,
-      "high": 13,
-      "low": 5,
-      "precip": 86,
+      "high": 14,
+      "low": 4,
+      "precip": 0,
       "code": 3
     }
   ]
