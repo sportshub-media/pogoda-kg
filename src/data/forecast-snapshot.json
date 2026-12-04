@@ -1,279 +1,272 @@
 {
- "generatedAt": "2026-12-03T02:38:38.394Z",
+ "generatedAt": "2026-12-04T04:32:11.790Z",
  "cities": {
   "bishkek": [
    {
-    "date": "2026-12-03",
-    "code": 85,
-    "max": 2,
-    "min": -3,
-    "precip": 100
-   },
-   {
     "date": "2026-12-04",
     "code": 73,
-    "max": -1,
+    "max": -2,
     "min": -4,
-    "precip": 79
+    "precip": 100
    },
    {
     "date": "2026-12-05",
     "code": 73,
-    "max": -3,
-    "min": -4,
-    "precip": 65
-   },
-   {
-    "date": "2026-12-06",
-    "code": 71,
-    "max": 0,
-    "min": -4,
-    "precip": 28
-   },
-   {
-    "date": "2026-12-07",
-    "code": 85,
-    "max": 0,
-    "min": -2,
-    "precip": 24
-   },
-   {
-    "date": "2026-12-08",
-    "code": 85,
-    "max": -1,
-    "min": -8,
-    "precip": 16
-   },
-   {
-    "date": "2026-12-09",
-    "code": 45,
-    "max": 3,
-    "min": -6,
-    "precip": 4
-   }
-  ],
-  "osh": [
-   {
-    "date": "2026-12-03",
-    "code": 80,
-    "max": 8,
-    "min": 6,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-04",
-    "code": 53,
-    "max": 6,
-    "min": 2,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-05",
-    "code": 53,
-    "max": 2,
-    "min": 1,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-06",
-    "code": 51,
-    "max": 3,
-    "min": 1,
-    "precip": 90
-   },
-   {
-    "date": "2026-12-07",
-    "code": 51,
-    "max": 6,
-    "min": 0,
-    "precip": 14
-   },
-   {
-    "date": "2026-12-08",
-    "code": 51,
-    "max": 7,
-    "min": 0,
-    "precip": 14
-   },
-   {
-    "date": "2026-12-09",
-    "code": 3,
-    "max": 8,
-    "min": 0,
-    "precip": 8
-   }
-  ],
-  "jalal-abad": [
-   {
-    "date": "2026-12-03",
-    "code": 81,
-    "max": 8,
-    "min": 6,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-04",
-    "code": 80,
-    "max": 7,
-    "min": 2,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-05",
-    "code": 85,
-    "max": 2,
-    "min": 1,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-06",
-    "code": 71,
-    "max": 5,
-    "min": 1,
-    "precip": 94
-   },
-   {
-    "date": "2026-12-07",
-    "code": 85,
-    "max": 5,
-    "min": 2,
-    "precip": 58
-   },
-   {
-    "date": "2026-12-08",
-    "code": 3,
-    "max": 9,
-    "min": -1,
-    "precip": 31
-   },
-   {
-    "date": "2026-12-09",
-    "code": 45,
-    "max": 10,
-    "min": -2,
-    "precip": 10
-   }
-  ],
-  "karakol": [
-   {
-    "date": "2026-12-03",
-    "code": 86,
-    "max": 4,
-    "min": -2,
-    "precip": 96
-   },
-   {
-    "date": "2026-12-04",
-    "code": 73,
-    "max": 2,
-    "min": -3,
-    "precip": 93
-   },
-   {
-    "date": "2026-12-05",
-    "code": 85,
-    "max": 0,
-    "min": -2,
-    "precip": 97
-   },
-   {
-    "date": "2026-12-06",
-    "code": 85,
-    "max": -1,
-    "min": -9,
-    "precip": 98
-   },
-   {
-    "date": "2026-12-07",
-    "code": 85,
-    "max": -3,
-    "min": -10,
-    "precip": 40
-   },
-   {
-    "date": "2026-12-08",
-    "code": 86,
-    "max": -4,
-    "min": -11,
-    "precip": 45
-   },
-   {
-    "date": "2026-12-09",
-    "code": 3,
-    "max": -4,
-    "min": -12,
-    "precip": 20
-   }
-  ],
-  "tokmok": [
-   {
-    "date": "2026-12-03",
-    "code": 85,
-    "max": 3,
-    "min": 0,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-04",
-    "code": 73,
-    "max": 0,
+    "max": -2,
     "min": -4,
     "precip": 84
    },
    {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "code": 73,
     "max": 0,
     "min": -3,
-    "precip": 59
-   },
-   {
-    "date": "2026-12-06",
-    "code": 71,
-    "max": 1,
-    "min": -3,
-    "precip": 12
+    "precip": 63
    },
    {
     "date": "2026-12-07",
-    "code": 85,
+    "code": 45,
     "max": 0,
-    "min": -4,
-    "precip": 10
+    "min": -6,
+    "precip": 8
    },
    {
     "date": "2026-12-08",
-    "code": 85,
-    "max": -1,
-    "min": -8,
-    "precip": 8
+    "code": 45,
+    "max": -3,
+    "min": -9,
+    "precip": 2
    },
    {
     "date": "2026-12-09",
     "code": 45,
-    "max": 6,
-    "min": -5,
+    "max": 1,
+    "min": -9,
     "precip": 2
+   },
+   {
+    "date": "2026-12-10",
+    "code": 71,
+    "max": 5,
+    "min": -3,
+    "precip": 23
    }
   ],
-  "uzgen": [
+  "osh": [
    {
-    "date": "2026-12-03",
-    "code": 80,
-    "max": 8,
-    "min": 5,
+    "date": "2026-12-04",
+    "code": 53,
+    "max": 5,
+    "min": 1,
     "precip": 100
    },
    {
-    "date": "2026-12-04",
-    "code": 55,
+    "date": "2026-12-05",
+    "code": 53,
+    "max": 2,
+    "min": 1,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-06",
+    "code": 51,
+    "max": 4,
+    "min": 1,
+    "precip": 84
+   },
+   {
+    "date": "2026-12-07",
+    "code": 3,
     "max": 6,
-    "min": 2,
+    "min": -1,
+    "precip": 15
+   },
+   {
+    "date": "2026-12-08",
+    "code": 3,
+    "max": 7,
+    "min": -2,
+    "precip": 4
+   },
+   {
+    "date": "2026-12-09",
+    "code": 3,
+    "max": 9,
+    "min": 0,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-10",
+    "code": 51,
+    "max": 8,
+    "min": 1,
+    "precip": 46
+   }
+  ],
+  "jalal-abad": [
+   {
+    "date": "2026-12-04",
+    "code": 73,
+    "max": 6,
+    "min": 1,
     "precip": 100
    },
    {
     "date": "2026-12-05",
     "code": 73,
+    "max": 2,
+    "min": 1,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-06",
+    "code": 85,
+    "max": 3,
+    "min": 1,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-07",
+    "code": 51,
+    "max": 8,
+    "min": -1,
+    "precip": 29
+   },
+   {
+    "date": "2026-12-08",
+    "code": 45,
+    "max": 8,
+    "min": -2,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-09",
+    "code": 3,
+    "max": 12,
+    "min": -1,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-10",
+    "code": 73,
+    "max": 8,
+    "min": 0,
+    "precip": 38
+   }
+  ],
+  "karakol": [
+   {
+    "date": "2026-12-04",
+    "code": 85,
+    "max": 2,
+    "min": -3,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-05",
+    "code": 86,
+    "max": 1,
+    "min": -3,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-06",
+    "code": 86,
+    "max": -2,
+    "min": -9,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-07",
+    "code": 86,
+    "max": -3,
+    "min": -10,
+    "precip": 91
+   },
+   {
+    "date": "2026-12-08",
+    "code": 86,
+    "max": -5,
+    "min": -11,
+    "precip": 93
+   },
+   {
+    "date": "2026-12-09",
+    "code": 2,
+    "max": -5,
+    "min": -11,
+    "precip": 4
+   },
+   {
+    "date": "2026-12-10",
+    "code": 3,
+    "max": -3,
+    "min": -9,
+    "precip": 0
+   }
+  ],
+  "tokmok": [
+   {
+    "date": "2026-12-04",
+    "code": 73,
+    "max": 0,
+    "min": -5,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-05",
+    "code": 73,
+    "max": 0,
+    "min": -4,
+    "precip": 82
+   },
+   {
+    "date": "2026-12-06",
+    "code": 73,
+    "max": -1,
+    "min": -2,
+    "precip": 41
+   },
+   {
+    "date": "2026-12-07",
+    "code": 3,
+    "max": 0,
+    "min": -6,
+    "precip": 4
+   },
+   {
+    "date": "2026-12-08",
+    "code": 45,
+    "max": -1,
+    "min": -7,
+    "precip": 0
+   },
+   {
+    "date": "2026-12-09",
+    "code": 3,
+    "max": 6,
+    "min": -6,
+    "precip": 0
+   },
+   {
+    "date": "2026-12-10",
+    "code": 3,
+    "max": 6,
+    "min": -1,
+    "precip": 11
+   }
+  ],
+  "uzgen": [
+   {
+    "date": "2026-12-04",
+    "code": 71,
+    "max": 6,
+    "min": 1,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-05",
+    "code": 85,
     "max": 2,
     "min": 1,
     "precip": 100
@@ -287,585 +280,592 @@
    },
    {
     "date": "2026-12-07",
-    "code": 51,
-    "max": 6,
-    "min": 1,
-    "precip": 37
-   },
-   {
-    "date": "2026-12-08",
-    "code": 51,
-    "max": 8,
+    "code": 85,
+    "max": 5,
     "min": 0,
     "precip": 37
    },
    {
+    "date": "2026-12-08",
+    "code": 3,
+    "max": 8,
+    "min": -2,
+    "precip": 2
+   },
+   {
     "date": "2026-12-09",
     "code": 3,
-    "max": 10,
-    "min": -2,
-    "precip": 14
+    "max": 12,
+    "min": -1,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-10",
+    "code": 71,
+    "max": 8,
+    "min": 1,
+    "precip": 37
    }
   ],
   "kara-balta": [
    {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "code": 73,
-    "max": 1,
+    "max": -2,
+    "min": -6,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-05",
+    "code": 71,
+    "max": -3,
+    "min": -7,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-06",
+    "code": 71,
+    "max": -1,
+    "min": -3,
+    "precip": 71
+   },
+   {
+    "date": "2026-12-07",
+    "code": 45,
+    "max": -1,
+    "min": -7,
+    "precip": 6
+   },
+   {
+    "date": "2026-12-08",
+    "code": 45,
+    "max": -5,
+    "min": -10,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-09",
+    "code": 45,
+    "max": -2,
+    "min": -10,
+    "precip": 0
+   },
+   {
+    "date": "2026-12-10",
+    "code": 71,
+    "max": 5,
+    "min": -6,
+    "precip": 25
+   }
+  ],
+  "balykchy": [
+   {
+    "date": "2026-12-04",
+    "code": 73,
+    "max": 2,
     "min": -2,
     "precip": 100
    },
    {
+    "date": "2026-12-05",
+    "code": 45,
+    "max": 3,
+    "min": -3,
+    "precip": 91
+   },
+   {
+    "date": "2026-12-06",
+    "code": 45,
+    "max": 2,
+    "min": -5,
+    "precip": 29
+   },
+   {
+    "date": "2026-12-07",
+    "code": 45,
+    "max": 1,
+    "min": -6,
+    "precip": 43
+   },
+   {
+    "date": "2026-12-08",
+    "code": 45,
+    "max": 1,
+    "min": -7,
+    "precip": 29
+   },
+   {
+    "date": "2026-12-09",
+    "code": 45,
+    "max": 1,
+    "min": -7,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-10",
+    "code": 45,
+    "max": 2,
+    "min": -7,
+    "precip": 5
+   }
+  ],
+  "naryn": [
+   {
     "date": "2026-12-04",
     "code": 73,
+    "max": 4,
+    "min": -1,
+    "precip": 83
+   },
+   {
+    "date": "2026-12-05",
+    "code": 45,
+    "max": 2,
+    "min": -2,
+    "precip": 51
+   },
+   {
+    "date": "2026-12-06",
+    "code": 71,
+    "max": 0,
+    "min": -4,
+    "precip": 39
+   },
+   {
+    "date": "2026-12-07",
+    "code": 71,
     "max": -1,
     "min": -4,
-    "precip": 89
+    "precip": 47
+   },
+   {
+    "date": "2026-12-08",
+    "code": 71,
+    "max": -1,
+    "min": -7,
+    "precip": 8
+   },
+   {
+    "date": "2026-12-09",
+    "code": 3,
+    "max": 1,
+    "min": -8,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-10",
+    "code": 3,
+    "max": 2,
+    "min": -7,
+    "precip": 5
+   }
+  ],
+  "talas": [
+   {
+    "date": "2026-12-04",
+    "code": 73,
+    "max": -2,
+    "min": -5,
+    "precip": 100
    },
    {
     "date": "2026-12-05",
     "code": 73,
     "max": -3,
     "min": -6,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-06",
+    "code": 45,
+    "max": -3,
+    "min": -8,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-07",
+    "code": 45,
+    "max": -3,
+    "min": -8,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-08",
+    "code": 3,
+    "max": 2,
+    "min": -7,
+    "precip": 0
+   },
+   {
+    "date": "2026-12-09",
+    "code": 3,
+    "max": 5,
+    "min": -2,
+    "precip": 0
+   },
+   {
+    "date": "2026-12-10",
+    "code": 85,
+    "max": 5,
+    "min": -2,
+    "precip": 23
+   }
+  ],
+  "batken": [
+   {
+    "date": "2026-12-04",
+    "code": 51,
+    "max": 4,
+    "min": 1,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-05",
+    "code": 71,
+    "max": 3,
+    "min": 0,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-06",
+    "code": 45,
+    "max": 5,
+    "min": 0,
+    "precip": 55
+   },
+   {
+    "date": "2026-12-07",
+    "code": 45,
+    "max": 6,
+    "min": -1,
+    "precip": 4
+   },
+   {
+    "date": "2026-12-08",
+    "code": 3,
+    "max": 7,
+    "min": -1,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-09",
+    "code": 3,
+    "max": 8,
+    "min": 1,
+    "precip": 4
+   },
+   {
+    "date": "2026-12-10",
+    "code": 51,
+    "max": 9,
+    "min": 2,
+    "precip": 56
+   }
+  ],
+  "cholpon-ata": [
+   {
+    "date": "2026-12-04",
+    "code": 80,
+    "max": 5,
+    "min": 1,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-05",
+    "code": 80,
+    "max": 2,
+    "min": 0,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-06",
+    "code": 86,
+    "max": 0,
+    "min": -4,
+    "precip": 76
+   },
+   {
+    "date": "2026-12-07",
+    "code": 85,
+    "max": 0,
+    "min": -6,
+    "precip": 53
+   },
+   {
+    "date": "2026-12-08",
+    "code": 85,
+    "max": -3,
+    "min": -8,
+    "precip": 10
+   },
+   {
+    "date": "2026-12-09",
+    "code": 3,
+    "max": -1,
+    "min": -7,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-10",
+    "code": 45,
+    "max": 1,
+    "min": -3,
+    "precip": 6
+   }
+  ],
+  "kant": [
+   {
+    "date": "2026-12-04",
+    "code": 73,
+    "max": -3,
+    "min": -4,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-05",
+    "code": 71,
+    "max": -3,
+    "min": -5,
+    "precip": 92
+   },
+   {
+    "date": "2026-12-06",
+    "code": 71,
+    "max": -1,
+    "min": -4,
+    "precip": 73
+   },
+   {
+    "date": "2026-12-07",
+    "code": 45,
+    "max": -1,
+    "min": -8,
+    "precip": 8
+   },
+   {
+    "date": "2026-12-08",
+    "code": 45,
+    "max": -5,
+    "min": -10,
+    "precip": 2
+   },
+   {
+    "date": "2026-12-09",
+    "code": 45,
+    "max": 1,
+    "min": -10,
+    "precip": 0
+   },
+   {
+    "date": "2026-12-10",
+    "code": 71,
+    "max": 4,
+    "min": -1,
+    "precip": 18
+   }
+  ],
+  "kemin": [
+   {
+    "date": "2026-12-04",
+    "code": 73,
+    "max": -1,
+    "min": -4,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-05",
+    "code": 73,
+    "max": -1,
+    "min": -4,
     "precip": 73
    },
    {
     "date": "2026-12-06",
     "code": 71,
-    "max": 0,
+    "max": -2,
     "min": -4,
-    "precip": 41
+    "precip": 63
    },
    {
     "date": "2026-12-07",
-    "code": 85,
-    "max": 1,
+    "code": 3,
+    "max": -1,
+    "min": -9,
+    "precip": 10
+   },
+   {
+    "date": "2026-12-08",
+    "code": 1,
+    "max": 3,
+    "min": -9,
+    "precip": 4
+   },
+   {
+    "date": "2026-12-09",
+    "code": 2,
+    "max": 5,
+    "min": -4,
+    "precip": 0
+   },
+   {
+    "date": "2026-12-10",
+    "code": 45,
+    "max": 6,
+    "min": -1,
+    "precip": 8
+   }
+  ],
+  "kyzyl-kiya": [
+   {
+    "date": "2026-12-04",
+    "code": 51,
+    "max": 5,
+    "min": 1,
+    "precip": 94
+   },
+   {
+    "date": "2026-12-05",
+    "code": 71,
+    "max": 3,
+    "min": 1,
+    "precip": 80
+   },
+   {
+    "date": "2026-12-06",
+    "code": 51,
+    "max": 4,
+    "min": 1,
+    "precip": 55
+   },
+   {
+    "date": "2026-12-07",
+    "code": 45,
+    "max": 6,
+    "min": 0,
+    "precip": 4
+   },
+   {
+    "date": "2026-12-08",
+    "code": 3,
+    "max": 7,
+    "min": 0,
+    "precip": 0
+   },
+   {
+    "date": "2026-12-09",
+    "code": 3,
+    "max": 8,
+    "min": 2,
+    "precip": 0
+   },
+   {
+    "date": "2026-12-10",
+    "code": 51,
+    "max": 9,
+    "min": 4,
+    "precip": 51
+   }
+  ],
+  "toktogul": [
+   {
+    "date": "2026-12-04",
+    "code": 55,
+    "max": 7,
+    "min": 5,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-05",
+    "code": 51,
+    "max": 6,
+    "min": 4,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-06",
+    "code": 45,
+    "max": 5,
+    "min": 3,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-07",
+    "code": 45,
+    "max": 5,
+    "min": 3,
+    "precip": 29
+   },
+   {
+    "date": "2026-12-08",
+    "code": 45,
+    "max": 7,
+    "min": 1,
+    "precip": 6
+   },
+   {
+    "date": "2026-12-09",
+    "code": 3,
+    "max": 7,
+    "min": 2,
+    "precip": 0
+   },
+   {
+    "date": "2026-12-10",
+    "code": 51,
+    "max": 7,
+    "min": 3,
+    "precip": 37
+   }
+  ],
+  "razzakov": [
+   {
+    "date": "2026-12-04",
+    "code": 73,
+    "max": 2,
     "min": -3,
+    "precip": 100
+   },
+   {
+    "date": "2026-12-05",
+    "code": 86,
+    "max": 2,
+    "min": -2,
+    "precip": 43
+   },
+   {
+    "date": "2026-12-06",
+    "code": 86,
+    "max": 2,
+    "min": -4,
+    "precip": 8
+   },
+   {
+    "date": "2026-12-07",
+    "code": 45,
+    "max": 3,
+    "min": -5,
     "precip": 14
    },
    {
     "date": "2026-12-08",
     "code": 45,
-    "max": -2,
-    "min": -8,
-    "precip": 20
+    "max": 4,
+    "min": -5,
+    "precip": 0
    },
    {
     "date": "2026-12-09",
     "code": 45,
-    "max": 1,
-    "min": -9,
-    "precip": 4
-   }
-  ],
-  "balykchy": [
-   {
-    "date": "2026-12-03",
-    "code": 71,
     "max": 7,
     "min": -2,
-    "precip": 18
-   },
-   {
-    "date": "2026-12-04",
-    "code": 73,
-    "max": 2,
-    "min": -3,
-    "precip": 95
-   },
-   {
-    "date": "2026-12-05",
-    "code": 71,
-    "max": 2,
-    "min": -3,
-    "precip": 86
-   },
-   {
-    "date": "2026-12-06",
-    "code": 45,
-    "max": 2,
-    "min": -5,
-    "precip": 51
-   },
-   {
-    "date": "2026-12-07",
-    "code": 71,
-    "max": 1,
-    "min": -5,
-    "precip": 24
-   },
-   {
-    "date": "2026-12-08",
-    "code": 71,
-    "max": 0,
-    "min": -7,
-    "precip": 12
-   },
-   {
-    "date": "2026-12-09",
-    "code": 45,
-    "max": 1,
-    "min": -7,
-    "precip": 4
-   }
-  ],
-  "naryn": [
-   {
-    "date": "2026-12-03",
-    "code": 71,
-    "max": 5,
-    "min": -1,
-    "precip": 59
-   },
-   {
-    "date": "2026-12-04",
-    "code": 73,
-    "max": 4,
-    "min": -1,
-    "precip": 80
-   },
-   {
-    "date": "2026-12-05",
-    "code": 71,
-    "max": 1,
-    "min": -2,
-    "precip": 61
-   },
-   {
-    "date": "2026-12-06",
-    "code": 71,
-    "max": 1,
-    "min": -4,
-    "precip": 16
-   },
-   {
-    "date": "2026-12-07",
-    "code": 71,
-    "max": -1,
-    "min": -4,
-    "precip": 27
-   },
-   {
-    "date": "2026-12-08",
-    "code": 71,
-    "max": -2,
-    "min": -8,
-    "precip": 24
-   },
-   {
-    "date": "2026-12-09",
-    "code": 2,
-    "max": -1,
-    "min": -9,
     "precip": 2
-   }
-  ],
-  "talas": [
-   {
-    "date": "2026-12-03",
-    "code": 73,
-    "max": 2,
-    "min": -3,
-    "precip": 100
    },
    {
-    "date": "2026-12-04",
-    "code": 73,
-    "max": -2,
-    "min": -5,
-    "precip": 65
-   },
-   {
-    "date": "2026-12-05",
-    "code": 73,
-    "max": -3,
-    "min": -5,
-    "precip": 65
-   },
-   {
-    "date": "2026-12-06",
-    "code": 45,
-    "max": -4,
-    "min": -7,
-    "precip": 4
-   },
-   {
-    "date": "2026-12-07",
-    "code": 85,
-    "max": -2,
-    "min": -6,
-    "precip": 4
-   },
-   {
-    "date": "2026-12-08",
-    "code": 85,
-    "max": 2,
-    "min": -6,
-    "precip": 8
-   },
-   {
-    "date": "2026-12-09",
-    "code": 2,
-    "max": 6,
-    "min": -5,
-    "precip": 8
-   }
-  ],
-  "batken": [
-   {
-    "date": "2026-12-03",
-    "code": 51,
-    "max": 9,
-    "min": 5,
-    "precip": 18
-   },
-   {
-    "date": "2026-12-04",
-    "code": 51,
-    "max": 6,
-    "min": 2,
-    "precip": 88
-   },
-   {
-    "date": "2026-12-05",
-    "code": 51,
-    "max": 4,
-    "min": 1,
-    "precip": 98
-   },
-   {
-    "date": "2026-12-06",
-    "code": 51,
-    "max": 6,
-    "min": 1,
-    "precip": 67
-   },
-   {
-    "date": "2026-12-07",
-    "code": 3,
-    "max": 6,
-    "min": 1,
-    "precip": 20
-   },
-   {
-    "date": "2026-12-08",
-    "code": 45,
-    "max": 7,
-    "min": 0,
-    "precip": 8
-   },
-   {
-    "date": "2026-12-09",
-    "code": 3,
-    "max": 8,
-    "min": -1,
-    "precip": 4
-   }
-  ],
-  "cholpon-ata": [
-   {
-    "date": "2026-12-03",
-    "code": 81,
-    "max": 7,
-    "min": 2,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-04",
-    "code": 55,
-    "max": 4,
-    "min": 1,
-    "precip": 91
-   },
-   {
-    "date": "2026-12-05",
+    "date": "2026-12-10",
     "code": 86,
-    "max": 2,
-    "min": -1,
-    "precip": 88
-   },
-   {
-    "date": "2026-12-06",
-    "code": 85,
-    "max": 1,
-    "min": -5,
-    "precip": 61
-   },
-   {
-    "date": "2026-12-07",
-    "code": 85,
-    "max": 0,
-    "min": -5,
-    "precip": 47
-   },
-   {
-    "date": "2026-12-08",
-    "code": 86,
-    "max": -1,
-    "min": -7,
-    "precip": 47
-   },
-   {
-    "date": "2026-12-09",
-    "code": 2,
-    "max": -2,
-    "min": -7,
-    "precip": 16
-   }
-  ],
-  "kant": [
-   {
-    "date": "2026-12-03",
-    "code": 73,
-    "max": 2,
-    "min": -3,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-04",
-    "code": 73,
-    "max": -2,
-    "min": -5,
-    "precip": 98
-   },
-   {
-    "date": "2026-12-05",
-    "code": 71,
-    "max": -3,
-    "min": -4,
-    "precip": 69
-   },
-   {
-    "date": "2026-12-06",
-    "code": 71,
-    "max": 0,
-    "min": -4,
-    "precip": 53
-   },
-   {
-    "date": "2026-12-07",
-    "code": 85,
-    "max": 0,
-    "min": -5,
-    "precip": 25
-   },
-   {
-    "date": "2026-12-08",
-    "code": 85,
-    "max": -1,
-    "min": -8,
-    "precip": 20
-   },
-   {
-    "date": "2026-12-09",
-    "code": 45,
-    "max": 5,
-    "min": -7,
-    "precip": 4
-   }
-  ],
-  "kemin": [
-   {
-    "date": "2026-12-03",
-    "code": 73,
-    "max": 3,
-    "min": -1,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-04",
-    "code": 73,
-    "max": 0,
-    "min": -4,
-    "precip": 88
-   },
-   {
-    "date": "2026-12-05",
-    "code": 73,
-    "max": -1,
-    "min": -4,
-    "precip": 67
-   },
-   {
-    "date": "2026-12-06",
-    "code": 71,
-    "max": -1,
-    "min": -4,
-    "precip": 18
-   },
-   {
-    "date": "2026-12-07",
-    "code": 73,
-    "max": -1,
-    "min": -5,
-    "precip": 23
-   },
-   {
-    "date": "2026-12-08",
-    "code": 73,
-    "max": 2,
-    "min": -10,
-    "precip": 18
-   },
-   {
-    "date": "2026-12-09",
-    "code": 45,
-    "max": 5,
-    "min": -7,
-    "precip": 2
-   }
-  ],
-  "kyzyl-kiya": [
-   {
-    "date": "2026-12-03",
-    "code": 51,
-    "max": 9,
-    "min": 5,
-    "precip": 93
-   },
-   {
-    "date": "2026-12-04",
-    "code": 51,
-    "max": 6,
-    "min": 2,
-    "precip": 82
-   },
-   {
-    "date": "2026-12-05",
-    "code": 51,
-    "max": 2,
-    "min": 1,
-    "precip": 78
-   },
-   {
-    "date": "2026-12-06",
-    "code": 51,
     "max": 4,
-    "min": 1,
-    "precip": 43
-   },
-   {
-    "date": "2026-12-07",
-    "code": 3,
-    "max": 6,
-    "min": 1,
-    "precip": 7
-   },
-   {
-    "date": "2026-12-08",
-    "code": 3,
-    "max": 7,
-    "min": 1,
-    "precip": 6
-   },
-   {
-    "date": "2026-12-09",
-    "code": 3,
-    "max": 8,
-    "min": 0,
-    "precip": 2
-   }
-  ],
-  "toktogul": [
-   {
-    "date": "2026-12-03",
-    "code": 80,
-    "max": 8,
-    "min": 6,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-04",
-    "code": 61,
-    "max": 6,
-    "min": 5,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-05",
-    "code": 51,
-    "max": 6,
-    "min": 5,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-06",
-    "code": 3,
-    "max": 6,
-    "min": 4,
-    "precip": 96
-   },
-   {
-    "date": "2026-12-07",
-    "code": 3,
-    "max": 5,
-    "min": 3,
-    "precip": 51
-   },
-   {
-    "date": "2026-12-08",
-    "code": 45,
-    "max": 6,
-    "min": 0,
-    "precip": 20
-   },
-   {
-    "date": "2026-12-09",
-    "code": 45,
-    "max": 6,
-    "min": 0,
-    "precip": 10
-   }
-  ],
-  "razzakov": [
-   {
-    "date": "2026-12-03",
-    "code": 51,
-    "max": 8,
-    "min": 1,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-04",
-    "code": 73,
-    "max": 3,
     "min": -2,
-    "precip": 100
-   },
-   {
-    "date": "2026-12-05",
-    "code": 51,
-    "max": 2,
-    "min": -1,
-    "precip": 69
-   },
-   {
-    "date": "2026-12-06",
-    "code": 45,
-    "max": 5,
-    "min": -1,
-    "precip": 13
-   },
-   {
-    "date": "2026-12-07",
-    "code": 51,
-    "max": 5,
-    "min": 0,
-    "precip": 12
-   },
-   {
-    "date": "2026-12-08",
-    "code": 3,
-    "max": 6,
-    "min": -1,
-    "precip": 6
-   },
-   {
-    "date": "2026-12-09",
-    "code": 45,
-    "max": 8,
-    "min": -2,
-    "precip": 2
+    "precip": 87
    }
   ]
  },
@@ -874,31 +874,31 @@
    "gridElevation": 2708,
    "days": [
     {
-     "date": "2026-12-03",
-     "code": 73,
-     "max": -3,
-     "min": -6,
-     "precip": 100,
-     "snowCm": 2.8,
-     "wind": 8
-    },
-    {
      "date": "2026-12-04",
      "code": 73,
-     "max": -5,
+     "max": -4,
      "min": -7,
-     "precip": 94,
-     "snowCm": 5.1,
-     "wind": 7
+     "precip": 100,
+     "snowCm": 6.8,
+     "wind": 6
     },
     {
      "date": "2026-12-05",
      "code": 71,
-     "max": -6,
-     "min": -10,
+     "max": -7,
+     "min": -11,
      "precip": 76,
-     "snowCm": 1.6,
-     "wind": 6
+     "snowCm": 1.4,
+     "wind": 7
+    },
+    {
+     "date": "2026-12-06",
+     "code": 71,
+     "max": -9,
+     "min": -12,
+     "precip": 71,
+     "snowCm": 1.8,
+     "wind": 10
     }
    ]
   },
@@ -906,31 +906,31 @@
    "gridElevation": 2762,
    "days": [
     {
-     "date": "2026-12-03",
-     "code": 85,
-     "max": 0,
-     "min": -5,
-     "precip": 100,
-     "snowCm": 2.7,
-     "wind": 10
-    },
-    {
      "date": "2026-12-04",
      "code": 73,
-     "max": -3,
+     "max": -4,
      "min": -7,
-     "precip": 99,
-     "snowCm": 5.3,
-     "wind": 11
+     "precip": 100,
+     "snowCm": 7.6,
+     "wind": 10
     },
     {
      "date": "2026-12-05",
      "code": 73,
      "max": -6,
-     "min": -9,
-     "precip": 84,
-     "snowCm": 3.2,
-     "wind": 6
+     "min": -8,
+     "precip": 100,
+     "snowCm": 2.2,
+     "wind": 8
+    },
+    {
+     "date": "2026-12-06",
+     "code": 71,
+     "max": -8,
+     "min": -10,
+     "precip": 57,
+     "snowCm": 0.6,
+     "wind": 11
     }
    ]
   },
@@ -938,31 +938,31 @@
    "gridElevation": 2549,
    "days": [
     {
-     "date": "2026-12-03",
-     "code": 73,
-     "max": 0,
-     "min": -3,
-     "precip": 100,
-     "snowCm": 1.3,
-     "wind": 11
-    },
-    {
      "date": "2026-12-04",
      "code": 73,
-     "max": 0,
+     "max": 1,
      "min": -4,
      "precip": 100,
-     "snowCm": 2,
-     "wind": 7
+     "snowCm": 1.5,
+     "wind": 9
     },
     {
      "date": "2026-12-05",
-     "code": 71,
+     "code": 45,
      "max": -4,
-     "min": -5,
-     "precip": 92,
-     "snowCm": 0.4,
+     "min": -6,
+     "precip": 94,
+     "snowCm": 0,
      "wind": 10
+    },
+    {
+     "date": "2026-12-06",
+     "code": 71,
+     "max": -5,
+     "min": -8,
+     "precip": 100,
+     "snowCm": 0.6,
+     "wind": 14
     }
    ]
   },
@@ -970,31 +970,31 @@
    "gridElevation": 2852,
    "days": [
     {
-     "date": "2026-12-03",
+     "date": "2026-12-04",
      "code": 75,
      "max": -3,
-     "min": -5,
+     "min": -8,
      "precip": 100,
      "snowCm": 9.7,
-     "wind": 8
-    },
-    {
-     "date": "2026-12-04",
-     "code": 73,
-     "max": -4,
-     "min": -7,
-     "precip": 99,
-     "snowCm": 7.3,
      "wind": 6
     },
     {
      "date": "2026-12-05",
      "code": 73,
-     "max": -7,
-     "min": -10,
-     "precip": 84,
-     "snowCm": 5.9,
+     "max": -8,
+     "min": -9,
+     "precip": 100,
+     "snowCm": 4.3,
      "wind": 7
+    },
+    {
+     "date": "2026-12-06",
+     "code": 73,
+     "max": -9,
+     "min": -13,
+     "precip": 57,
+     "snowCm": 2.6,
+     "wind": 6
     }
    ]
   },
@@ -1002,31 +1002,31 @@
    "gridElevation": 3573,
    "days": [
     {
-     "date": "2026-12-03",
-     "code": 45,
-     "max": 0,
-     "min": -8,
-     "precip": 100,
-     "snowCm": 0,
-     "wind": 33
-    },
-    {
      "date": "2026-12-04",
      "code": 71,
-     "max": -2,
-     "min": -10,
-     "precip": 75,
+     "max": -1,
+     "min": -8,
+     "precip": 45,
      "snowCm": 0.1,
-     "wind": 22
+     "wind": 26
     },
     {
      "date": "2026-12-05",
-     "code": 71,
+     "code": 45,
      "max": -6,
-     "min": -13,
-     "precip": 74,
-     "snowCm": 0.1,
-     "wind": 18
+     "min": -12,
+     "precip": 58,
+     "snowCm": 0,
+     "wind": 17
+    },
+    {
+     "date": "2026-12-06",
+     "code": 45,
+     "max": -9,
+     "min": -15,
+     "precip": 61,
+     "snowCm": 0,
+     "wind": 22
     }
    ]
   }
