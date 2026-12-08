@@ -2533,3 +2533,33 @@ html { overflow-x: hidden; }
 /* The menu opens over the hero photo: an opaque panel keeps its links readable. */
 nav.main-nav ul.nav-tools-menu { background: #ffffff; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18); }
 [data-theme="dark"] nav.main-nav ul.nav-tools-menu { background: #1e293b; }
+/* /daily/YYYY-MM: forecast vs actual archive */
+.archive-facts { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; color: var(--text-main); }
+.archive-facts li { padding-left: 18px; position: relative; }
+.archive-facts li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+.archive-facts a, .archive-nav a, .archive-table th a { color: var(--text-main); font-weight: 600; }
+.archive-day { margin-top: 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--card-bg); overflow: hidden; }
+.archive-day summary { cursor: pointer; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-height: 44px; }
+.archive-day summary::-webkit-details-marker { display: none; }
+.archive-day summary::before { content: '▸'; color: var(--text-sub); transition: transform 0.15s; }
+.archive-day[open] summary::before { transform: rotate(90deg); }
+.archive-date { font-weight: 700; color: var(--text-main); }
+.archive-date::first-letter { text-transform: uppercase; }
+.archive-brief { color: var(--text-sub); font-size: 14px; }
+.archive-day .table-scroll { margin: 0; border-top: 1px solid var(--border); }
+.archive-table { margin: 0; }
+.archive-table td strong { display: block; white-space: nowrap; }
+.archive-note { display: block; font-size: 13px; color: var(--text-sub); }
+.archive-nav { list-style: none; padding: 0; margin: 24px 0 8px; display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--text-sub); }
+@media (max-width: 640px) {
+  .archive-day summary { padding: 12px 14px; }
+  .archive-table { min-width: 0; font-size: 14px; }
+  .archive-table th, .archive-table td { padding: 8px 6px; white-space: normal; vertical-align: top; }
+  /* The month's accuracy is in the summary above; the per-city miss needs a wider screen. */
+  .archive-table .col-miss { display: none; }
+  .archive-brief { font-size: 13px; }
+}
+.archive-method { margin-top: 12px; text-align: left; }
+.archive-facts + .archive-method { max-width: none; }
+.daily-archive-months { justify-content: center; }
+.nowrap { white-space: nowrap; }

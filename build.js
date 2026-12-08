@@ -89,7 +89,7 @@ function loadPlainModule(file, names) {
     return new Function(`${source}\nreturn { ${names.join(', ')} };`)();
 }
 const UNITS = loadPlainModule('units.js', ['formatWind', 'formatVisibility', 'formatPressure']);
-const TOMORROW_VIEW = loadPlainModule('tomorrow-view.js', ['addDays', 'tomorrowBlocks']);
+const TOMORROW_VIEW = loadPlainModule('tomorrow-view.js', ['addDays', 'longDate', 'tomorrowBlocks']);
 // Bishkek calendar day of an ISO timestamp (or undefined).
 const isoDay = value => value && new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bishkek' }).format(new Date(value));
 const { OFFICIAL_ROAD_STATUS_URL, OFFICIAL_CAMERAS_URL } = Object.fromEntries(
@@ -273,11 +273,6 @@ function cityDisplayName(lang, city) {
     return city.name;
 }
 
-// Auto-generated daily forecast posts ("daily-weather-forecast-kyrgyzstan-YYYY-MM-DD").
-// Every post is indexable; daily posts get previous/next-day and city links so they
-// read as one linked series rather than isolated pages.
-const DAILY_POST_RE = /^daily-weather-forecast-kyrgyzstan-(\d{4}-\d{2}-\d{2})$/;
-const DAILY_SLUGS = BLOG_POSTS.map(post => post.slug).filter(slug => DAILY_POST_RE.test(slug)).sort();
 const KG_MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
 
 const PAGE_SLUGS = new Set(fs.readdirSync(SRC_DIR).filter(f => f.endsWith('.html') && f !== 'index.html' && f !== '404.html').map(f => f.replace('.html', '')));
@@ -308,6 +303,7 @@ function localiseHref(href, lang, baseDir) {
     if (PAGE_SLUGS.has(segment) || CITY_IDS.has(segment)) return langUrl(lang, p) + suffix;
     const tomorrow = segment.match(/^([^/]+)\/tomorrow$/);
     if (tomorrow && CITY_IDS.has(tomorrow[1])) return langUrl(lang, p) + suffix;
+    if (/^daily\/\d{4}-\d{2}$/.test(segment)) return langUrl(lang, p) + suffix;
     return p + suffix;
 }
 
@@ -1226,11 +1222,183 @@ function renderDailyExtras(lang) {
         }).join('');
         if (rows) table = `<h2 class="section-title">${t.title}</h2><div class="table-scroll"><table class="forecast-table"><thead><tr>${t.cols.map((c, i) => `<th scope="col"${i === 1 ? ' class="col-region"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
     }
-    const recent = DAILY_SLUGS.slice(-7).reverse().map(slug => {
-        const date = slug.match(DAILY_POST_RE)[1];
-        return `<li><a href="${langUrl(lang, `/blog/${slug}`)}">${dayMonth(lang, date)} ${date.slice(0, 4)}</a></li>`;
-    }).join('');
-    return `${table}<h2 class="section-title">${t.recent}</h2><ul class="recent-daily-list">${recent}</ul>`;
+    const months = ARCHIVE_MONTHS.slice().reverse().map(month => `<li><a href="${langUrl(lang, `/daily/${month}`)}">${ARCHIVE_COPY[lang].monthName(month)}</a></li>`).join('');
+    return `${table}${months ? `<h2 class="section-title">${ARCHIVE_COPY[lang].listTitle}</h2><p class="section-desc">${ARCHIVE_COPY[lang].listDesc}</p><ul class="recent-daily-list daily-archive-months">${months}</ul>` : ''}`;
+}
+
+// /daily/YYYY-MM: the forecast published each day of the month next to the ERA5
+// reanalysis of the finished day, for the 17 cities. Replaces the dated daily posts,
+// which now 301 here (src/data/daily-archive, scripts/update-daily-archive.mjs).
+const ARCHIVE_DIR = path.join(SRC_DIR, 'data', 'daily-archive');
+const DAILY_ARCHIVE = fs.existsSync(ARCHIVE_DIR)
+    ? Object.fromEntries(fs.readdirSync(ARCHIVE_DIR).filter(f => /^\d{4}-\d{2}\.json$/.test(f)).map(f => {
+        const data = JSON.parse(fs.readFileSync(path.join(ARCHIVE_DIR, f), 'utf8'));
+        return [data.month, data.days];
+    }))
+    : {};
+const ARCHIVE_MONTHS = Object.keys(DAILY_ARCHIVE).sort();
+const RU_MONTHS_PREP = ['январе', 'феврале', 'марте', 'апреле', 'мае', 'июне', 'июле', 'августе', 'сентябре', 'октябре', 'ноябре', 'декабре'];
+const monthIndex = month => Number(month.slice(5)) - 1;
+const ARCHIVE_COPY = {
+    EN: {
+        monthName: m => `${MONTH_NAMES.EN[monthIndex(m)]} ${m.slice(0, 4)}`,
+        listTitle: 'Daily forecasts by month: forecast vs actual',
+        listDesc: 'Every day’s forecast for the 17 cities, kept next to what the day actually brought.',
+        meta: m => ({ title: `Kyrgyzstan Weather ${MONTH_NAMES.EN[monthIndex(m)]} ${m.slice(0, 4)}: Forecast vs Actual`, description: `Day-by-day weather in 17 Kyrgyzstan cities in ${MONTH_NAMES.EN[monthIndex(m)]} ${m.slice(0, 4)}: the forecast Pogoda.kg published each day next to the actual highs, lows and precipitation.` }),
+        h1: m => `Kyrgyzstan weather in ${MONTH_NAMES.EN[monthIndex(m)]} ${m.slice(0, 4)}: forecast vs actual by day`,
+        intro: 'Every day Pogoda.kg publishes a forecast for 17 cities. This page keeps each day’s forecast next to the actual values: the daytime high, the night low, precipitation and the sky.',
+        method: 'The actual values come from ERA5, the Copernicus/ECMWF reanalysis (via Open-Meteo), which reconstructs past weather from weather-station, satellite and other observations. They arrive about five days after the day and describe a grid area of about 9 km, so in the mountains they can differ from a single weather station.',
+        cols: ['City', 'Forecast', 'Actual', 'High: miss'],
+        rain: p => `rain chance ${p}%`, mm: v => `${v}\u00a0mm`,
+        pending: 'actual values appear about 5 days later',
+        summaryTitle: 'The month in numbers',
+        warmest: (c, v, d) => `Warmest day: ${c}, ${v}°, ${d}.`,
+        coldest: (c, v, d) => `Coldest night: ${c}, ${v}°, ${d}.`,
+        wettest: (c, v, d) => `Most precipitation in a day: ${c}, ${v}\u00a0mm, ${d}.`,
+        accuracy: (p, mae, n) => `Forecast accuracy: the forecast daytime high was within 2° of the reanalysis for ${p}% of ${n} city-days; the average miss was ${mae}°.`,
+        days: (n, k) => `${n} ${n === 1 ? 'day' : 'days'} recorded${k < n ? `; actual values so far for ${k} ${k === 1 ? 'day' : 'days'}, and the figures below cover only those` : ''}.`,
+        daysTitle: 'Day by day',
+        dayBrief: (fc, ac) => `Bishkek: forecast ${fc}${ac ? `, actual ${ac}` : ''}`,
+        prev: 'Previous month', next: 'Next month', back: 'Today’s weather briefing', cities: '7-day forecast by city'
+    },
+    RU: {
+        monthName: m => `${MONTH_NAMES.RU[monthIndex(m)]} ${m.slice(0, 4)}`,
+        listTitle: 'Прогнозы по месяцам: прогноз и факт',
+        listDesc: 'Прогноз на каждый день для 17 городов рядом с тем, какой погода оказалась на самом деле.',
+        meta: m => ({ title: `Погода в Кыргызстане в ${RU_MONTHS_PREP[monthIndex(m)]} ${m.slice(0, 4)}: прогноз и факт`, description: `Погода по дням в 17 городах Кыргызстана в ${RU_MONTHS_PREP[monthIndex(m)]} ${m.slice(0, 4)} года: прогноз Pogoda.kg на каждый день рядом с фактическими температурами и осадками.` }),
+        h1: m => `Погода в Кыргызстане в ${RU_MONTHS_PREP[monthIndex(m)]} ${m.slice(0, 4)}: прогноз и факт по дням`,
+        intro: 'Каждый день Pogoda.kg публикует прогноз для 17 городов. Здесь прогноз на каждый день месяца стоит рядом с фактическими значениями: дневной максимум, ночной минимум, осадки и облачность.',
+        method: 'Фактические значения взяты из реанализа ERA5 (Copernicus/ECMWF, через Open-Meteo), который восстанавливает прошедшую погоду по данным метеостанций, спутников и других наблюдений. Они появляются примерно через пять дней и относятся к ячейке сетки около 9 км, поэтому в горах могут отличаться от показаний отдельной метеостанции.',
+        cols: ['Город', 'Прогноз', 'Факт', 'Макс.: ошибка'],
+        rain: p => `осадки ${p}%`, mm: v => `${String(v).replace('.', ',')}\u00a0мм`,
+        pending: 'факт появится примерно через 5 дней',
+        summaryTitle: 'Месяц в цифрах',
+        warmest: (c, v, d) => `Самый тёплый день: ${c}, ${v}°, ${d}.`,
+        coldest: (c, v, d) => `Самая холодная ночь: ${c}, ${v}°, ${d}.`,
+        wettest: (c, v, d) => `Больше всего осадков за день: ${c}, ${v}\u00a0мм, ${d}.`,
+        accuracy: (p, mae, n) => `Точность прогноза: прогноз дневного максимума отличался от реанализа не больше чем на 2° в ${p}% из ${n} случаев (город × день); средняя ошибка ${mae}°.`,
+        days: (n, k) => `Записано дней: ${n}${k < n ? `; фактические значения пока есть за ${k} ${ruPlural(k, ['день', 'дня', 'дней'])}, и цифры ниже только по ним` : ''}.`,
+        daysTitle: 'По дням',
+        dayBrief: (fc, ac) => `Бишкек: прогноз ${fc}${ac ? `, факт ${ac}` : ''}`,
+        prev: 'Предыдущий месяц', next: 'Следующий месяц', back: 'Сводка погоды на сегодня', cities: 'Прогноз на 7 дней по городам'
+    },
+    KG: {
+        monthName: m => `${m.slice(0, 4)}-жыл, ${KG_MONTHS[monthIndex(m)]}`,
+        listTitle: 'Айлар боюнча божомолдор: божомол жана факт',
+        listDesc: '17 шаар үчүн ар бир күндүн божомолу жана аба ырайы чындыгында кандай болгону.',
+        meta: m => ({ title: `Кыргызстандагы аба ырайы — ${m.slice(0, 4)}-жыл, ${KG_MONTHS[monthIndex(m)]}: божомол жана факт`, description: `Кыргызстандын 17 шаарындагы аба ырайы күн сайын, ${m.slice(0, 4)}-жыл, ${KG_MONTHS[monthIndex(m)]}: Pogoda.kg ар күнү жарыялаган божомол жана чыныгы температура, жаан-чачын.` }),
+        h1: m => `Кыргызстандагы аба ырайы — ${m.slice(0, 4)}-жыл, ${KG_MONTHS[monthIndex(m)]}: күн сайын божомол жана факт`,
+        intro: 'Pogoda.kg ар күнү 17 шаар үчүн божомол жарыялайт. Бул бетте айдын ар бир күнүнүн божомолу чыныгы маанилер менен катар турат: күндүзгү эң жогорку жана түнкү эң төмөнкү температура, жаан-чачын жана асман.',
+        method: 'Чыныгы маанилер ERA5 реанализинен алынат (Copernicus/ECMWF, Open-Meteo аркылуу): ал өткөн аба ырайын метеостанциялардын, спутниктердин жана башка байкоолордун маалыматы боюнча калыбына келтирет. Алар болжол менен беш күндөн кийин чыгат жана 9 км чамасындагы тор аянтына тиешелүү, ошондуктан тоолордо айрым метеостанциянын көрсөткүчүнөн айырмаланышы мүмкүн.',
+        cols: ['Шаар', 'Божомол', 'Факт', 'Макс.: ката'],
+        rain: p => `жаан-чачын ${p}%`, mm: v => `${String(v).replace('.', ',')}\u00a0мм`,
+        pending: 'факт болжол менен 5 күндөн кийин чыгат',
+        summaryTitle: 'Ай сандар менен',
+        warmest: (c, v, d) => `Эң жылуу күн: ${c}, ${v}°, ${d}.`,
+        coldest: (c, v, d) => `Эң суук түн: ${c}, ${v}°, ${d}.`,
+        wettest: (c, v, d) => `Бир күндө эң көп жаан-чачын: ${c}, ${v}\u00a0мм, ${d}.`,
+        accuracy: (p, mae, n) => `Божомолдун тактыгы: ${n} учурдун ${p} пайызында күндүзгү эң жогорку температуранын божомолу реанализден 2 градустан ашык айырмаланган жок; орточо ката ${mae}°.`,
+        days: (n, k) => `Жазылган күндөр: ${n}${k < n ? `; чыныгы маанилер азырынча ${k} күн үчүн гана бар, төмөнкү сандар ошол күндөр боюнча` : ''}.`,
+        daysTitle: 'Күн сайын',
+        dayBrief: (fc, ac) => `Бишкек: божомол ${fc}${ac ? `, факт ${ac}` : ''}`,
+        prev: 'Мурунку ай', next: 'Кийинки ай', back: 'Бүгүнкү аба ырайы сводкасы', cities: 'Шаарлар боюнча 7 күндүк божомол'
+    }
+};
+
+function renderArchiveMonth(shell, lang, month) {
+    const t = TRANSLATIONS[lang], copy = ARCHIVE_COPY[lang];
+    const days = DAILY_ARCHIVE[month];
+    const dates = Object.keys(days).sort().reverse();
+    const url = langUrl(lang, `/daily/${month}`);
+    const cityById = Object.fromEntries(CITIES.map(city => [city.id, city]));
+    const pair = v => `${signedTemp(v[0], lang)}° / ${signedTemp(v[1], lang)}°`;
+    const sky = code => (code == null ? '' : conditionLabel(lang, code).toLowerCase());
+    const note = parts => parts.filter(Boolean).join(', ');
+
+    // Month extremes from the actual values; accuracy from days that have both.
+    let warm = null, cold = null, wet = null;
+    const misses = [];
+    for (const date of dates) {
+        const { forecast = {}, actual = {} } = days[date];
+        for (const [id, a] of Object.entries(actual)) {
+            if (!cityById[id]) continue;
+            if (!warm || a[0] > warm.v) warm = { id, v: a[0], date };
+            if (!cold || a[1] < cold.v) cold = { id, v: a[1], date };
+            if (a[2] > 0 && (!wet || a[2] > wet.v)) wet = { id, v: a[2], date };
+            if (forecast[id]) misses.push(Math.abs(forecast[id][0] - a[0]));
+        }
+    }
+    const name = id => cityDisplayName(lang, cityById[id]);
+    const factDate = date => `<span class="nowrap">${dayMonth(lang, date)}</span>`;
+    const facts = [copy.days(dates.length, dates.filter(date => days[date].actual).length)];
+    if (warm) facts.push(copy.warmest(`<a href="${langUrl(lang, `/${warm.id}`)}">${name(warm.id)}</a>`, signedTemp(warm.v, lang), factDate(warm.date)));
+    if (cold) facts.push(copy.coldest(`<a href="${langUrl(lang, `/${cold.id}`)}">${name(cold.id)}</a>`, signedTemp(cold.v, lang), factDate(cold.date)));
+    if (wet) facts.push(copy.wettest(`<a href="${langUrl(lang, `/${wet.id}`)}">${name(wet.id)}</a>`, decimalText(wet.v, 1, lang), factDate(wet.date)));
+    if (misses.length) {
+        const within = Math.round(100 * misses.filter(m => m <= 2).length / misses.length);
+        facts.push(copy.accuracy(within, decimalText(misses.reduce((s, m) => s + m, 0) / misses.length, 1, lang), misses.length));
+    }
+
+    const head = `<thead><tr>${copy.cols.map((c, i) => `<th scope="col"${i === 3 ? ' class="col-miss"' : ''}>${c}</th>`).join('')}</tr></thead>`;
+    const sections = dates.map((date, i) => {
+        const { forecast = {}, actual = {} } = days[date];
+        const ids = CITIES.map(city => city.id).filter(id => forecast[id] || actual[id]);
+        const rows = ids.map(id => {
+            const f = forecast[id], a = actual[id];
+            const fc = f ? `<strong>${pair(f)}</strong><span class="archive-note">${note([sky(f[3]), copy.rain(f[2])])}</span>` : '—';
+            const ac = a ? `<strong>${pair(a)}</strong><span class="archive-note">${note([sky(a[3]), copy.mm(a[2])])}</span>` : `<span class="archive-note">${copy.pending}</span>`;
+            const miss = f && a ? `${signedTemp(a[0] - f[0], lang)}°` : '—';
+            return `<tr><th scope="row"><a href="${langUrl(lang, `/${id}`)}">${name(id)}</a></th><td>${fc}</td><td>${ac}</td><td class="col-miss">${miss}</td></tr>`;
+        }).join('');
+        const b = id => (forecast[id] ? pair(forecast[id]) : '');
+        const brief = forecast.bishkek ? copy.dayBrief(b('bishkek'), actual.bishkek ? pair(actual.bishkek) : '') : '';
+        return `<details class="archive-day" id="d${date.slice(8)}"${i === 0 ? ' open' : ''}><summary><span class="archive-date">${TOMORROW_VIEW.longDate(date, lang)}</span>${brief ? ` <span class="archive-brief">${brief}</span>` : ''}</summary><div class="table-scroll"><table class="forecast-table archive-table">${head}<tbody>${rows}</tbody></table></div></details>`;
+    }).join('\n      ');
+
+    const i = ARCHIVE_MONTHS.indexOf(month);
+    const nav = [];
+    if (i > 0) nav.push(`<li>← ${copy.prev}: <a href="${langUrl(lang, `/daily/${ARCHIVE_MONTHS[i - 1]}`)}">${copy.monthName(ARCHIVE_MONTHS[i - 1])}</a></li>`);
+    if (i < ARCHIVE_MONTHS.length - 1) nav.push(`<li>${copy.next} →: <a href="${langUrl(lang, `/daily/${ARCHIVE_MONTHS[i + 1]}`)}">${copy.monthName(ARCHIVE_MONTHS[i + 1])}</a></li>`);
+    nav.push(`<li><a href="${langUrl(lang, '/daily')}">${copy.back}</a></li>`);
+    const cityLinks = CITIES.map(city => `<a href="${langUrl(lang, `/${city.id}`)}">${cityDisplayName(lang, city)}</a>`).join(', ');
+
+    const main = `<main>
+    <section class="service-hero daily-hero"><div class="service-hero-content">
+      <p class="hero-kicker">${copy.monthName(month)}</p>
+      <h1>${copy.h1(month)}</h1>
+      <p>${copy.intro}</p>
+    </div></section>
+    <section class="section-wrapper tomorrow-section archive-section">
+      <h2 class="section-title">${copy.summaryTitle}</h2>
+      <ul class="archive-facts">${facts.map(f => `<li>${f}</li>`).join('')}</ul>
+      <p class="section-desc table-source archive-method">${copy.method}</p>
+      <h2 class="section-title">${copy.daysTitle}</h2>
+      ${sections}
+      <ul class="archive-nav">${nav.join('')}</ul>
+      <p class="section-desc"><strong>${copy.cities}:</strong> ${cityLinks}.</p>
+    </section>
+  </main>`;
+    const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.nav_home, item: `https://pogoda.kg${langUrl(lang, '/')}` },
+        { '@type': 'ListItem', position: 2, name: t.nav_daily_briefing, item: `https://pogoda.kg${langUrl(lang, '/daily')}` },
+        { '@type': 'ListItem', position: 3, name: copy.monthName(month), item: `https://pogoda.kg${url}` }
+    ] };
+    const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, `/daily/${month}`)}" />`).join('')
+        + `\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg/daily/${month}" />`;
+    return withHeadMeta(shell, normaliseMeta(copy.meta(month), lang))
+        .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+"\s*\/>\n?/g, '')
+        .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="https://pogoda.kg${url}">${alternates}`)
+        .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${url}">`)
+        .replace(/<script type="module" src="[^"]*daily-briefing\.js\?v=\d+" defer><\/script>/, '<script type="module" src="/js/warnings.js?v=1" defer></script>')
+        .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs)}</script>\n</head>`)
+        .replace(/<div class="breadcrumbs-container"([^>]*)>[\s\S]*?<\/div>\n/, (m, attrs) => `<div class="breadcrumbs-container"${attrs}>
+    <a href="${langUrl(lang, '/')}" style="color:var(--text-sub); text-decoration:none;"><svg class="icon"><use href="#icon-house"></use></svg> <span data-i18n="nav_home">${t.nav_home}</span></a>
+    <span style="margin: 0 8px;">/</span>
+    <a href="${langUrl(lang, '/daily')}" style="color:var(--text-sub); text-decoration:none;">${t.nav_daily_briefing}</a>
+    <span style="margin: 0 8px;">/</span>
+    <span>${copy.monthName(month)}</span>
+  </div>\n`)
+        .replace(/<main>[\s\S]*<\/main>/, () => main);
 }
 
 const PASS_OUTLOOK_COPY = {
@@ -1517,6 +1685,12 @@ htmlFiles.forEach(file => {
             const warningsPath = path.join(OUT_DIR, prefix, 'warnings.html');
             fs.writeFileSync(warningsPath, finalisePage(renderWarningsPage(translated, lang), lang, '/warnings'));
             sitemapUrls.push({ loc: langUrl(lang, '/warnings'), sources: [], dates: [isoDay(WARNINGS && WARNINGS.fetchedAt)] });
+            ARCHIVE_MONTHS.forEach(month => {
+                const archivePath = path.join(OUT_DIR, prefix, 'daily', `${month}.html`);
+                fs.mkdirSync(path.dirname(archivePath), { recursive: true });
+                fs.writeFileSync(archivePath, finalisePage(renderArchiveMonth(translated, lang, month), lang, `/daily/${month}`));
+                sitemapUrls.push({ loc: langUrl(lang, `/daily/${month}`), sources: [`src/data/daily-archive/${month}.json`], dates: [Object.keys(DAILY_ARCHIVE[month]).sort().pop()] });
+            });
         }
         if (file === 'daily.html') translated = renderDailyPage(translated, lang);
         if (file === 'passes.html') translated = renderPassesPage(translated, lang);
@@ -1739,30 +1913,6 @@ function mustReplace(html, pattern, replacement, what, slug) {
     return html.replace(pattern, replacement);
 }
 
-const DAILY_SERIES_COPY = {
-    KG: { heading: 'Башка күндөрдүн божомолу', prev: 'Мурунку күн', next: 'Кийинки күн', today: 'Бүгүнкү аба ырайы сводкасы', cities: 'Шаарлар боюнча 7 күндүк божомол' },
-    RU: { heading: 'Прогнозы на другие дни', prev: 'Предыдущий день', next: 'Следующий день', today: 'Сводка погоды на сегодня', cities: 'Прогноз на 7 дней по городам' },
-    EN: { heading: 'Forecasts for other days', prev: 'Previous day', next: 'Next day', today: "Today's weather briefing", cities: '7-day forecast by city' }
-};
-
-// Previous/next-day links, /daily and the 17 city pages under every daily post.
-function dailySeriesNav(post, lang) {
-    const i = DAILY_SLUGS.indexOf(post.slug);
-    if (i === -1) return '';
-    const t = DAILY_SERIES_COPY[lang];
-    const dayLabel = slug => {
-        const date = slug.match(DAILY_POST_RE)[1];
-        if (lang === 'KG') return `${Number(date.slice(8))}-${KG_MONTHS[Number(date.slice(5, 7)) - 1]}`;
-        return new Intl.DateTimeFormat({ RU: 'ru-RU', EN: 'en-GB' }[lang], { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
-    };
-    const links = [];
-    if (i > 0) links.push(`<li>← ${t.prev}: <a href="${langUrl(lang, `/blog/${DAILY_SLUGS[i - 1]}`)}">${dayLabel(DAILY_SLUGS[i - 1])}</a></li>`);
-    if (i < DAILY_SLUGS.length - 1) links.push(`<li>${t.next} →: <a href="${langUrl(lang, `/blog/${DAILY_SLUGS[i + 1]}`)}">${dayLabel(DAILY_SLUGS[i + 1])}</a></li>`);
-    links.push(`<li><a href="${langUrl(lang, '/daily')}">${t.today}</a></li>`);
-    const cities = CITIES.map(city => `<a href="${langUrl(lang, `/${city.id}`)}">${cityDisplayName(lang, city)}</a>`).join(', ');
-    return `<h2>${t.heading}</h2><ul>${links.join('')}</ul><p><strong>${t.cities}:</strong> ${cities}.</p>`;
-}
-
 const BACK_TO_NEWS = { KG: 'Жаңылыктарга кайтуу', RU: 'Назад к новостям', EN: 'Back to News' };
 
 // Each article is published in all three languages from its BLOG_POSTS translations:
@@ -1797,7 +1947,7 @@ function renderArticle(template, post, lang) {
         /(<div class="breadcrumbs-container"[^>]*>\s*<a [^>]*><svg[\s\S]*?<\/svg>)[^<]*(<\/a>\s*<span[^>]*>\/<\/span>\s*<a [^>]*>)[^<]*(<\/a>\s*<span[^>]*>\/<\/span>\s*<span>)[^<]*(<\/span>)/,
         (m, home, news, current, close) => `${home} ${dict.nav_home}${news}${dict.nav_news}${current}${data.title}${close}`, 'breadcrumbs', post.slug);
     html = replaceDivInner(html, '<div class="post-meta"', `\n      <span><svg class="icon"><use href="#icon-user"></use></svg> ${data.author}</span>\n      <span><svg class="icon"><use href="#icon-calendar"></use></svg> ${data.date}</span>\n    `);
-    html = replaceDivInner(html, '<div class="post-content"', `\n      ${data.content}${dailySeriesNav(post, lang)}\n    `);
+    html = replaceDivInner(html, '<div class="post-content"', `\n      ${data.content}\n    `);
 
     html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, open, body, close) => {
         let schema;
@@ -1898,11 +2048,19 @@ const placeRedirects = [
     ...LOCATIONS.flatMap(city => (city.oldIds || []).map(oldId => [oldId, city.id])),
     ...Object.entries(REMOVED_PLACES)
 ].flatMap(([from, to]) => ['', '/ru', '/en'].map(prefix => `${prefix}/${from}  ${prefix}/${to}  301`));
+// The dated daily posts were folded into one page per month (/daily/YYYY-MM).
+const dailyPostRedirects = ARCHIVE_MONTHS.flatMap(month => Object.keys(DAILY_ARCHIVE[month]).filter(date => DAILY_ARCHIVE[month][date].post).sort()
+    .flatMap(date => ['', '/ru', '/en'].map(prefix => `${prefix}/blog/daily-weather-forecast-kyrgyzstan-${date}  ${prefix}/daily/${month}  301`)));
+// Static rules must come before any splat rule: after one, Cloudflare treats every
+// rule as dynamic, and only the first 100 dynamic rules are applied.
 const redirects = `# Clean URLs
 /kg  /  301
-/kg/*  /:splat  301
 # Renamed or merged places
 ${placeRedirects.join('\n')}
+# Dated daily forecast posts -> monthly forecast vs actual archive
+${dailyPostRedirects.join('\n')}
+# Old /kg/ prefix (splat rules last)
+/kg/*  /:splat  301
 `;
 fs.writeFileSync(path.join(OUT_DIR, '_redirects'), redirects);
 

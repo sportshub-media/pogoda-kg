@@ -20,21 +20,21 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/update-daily-briefing.mjs
-      - run: node scripts/publish-daily-forecast.mjs
+      - run: node scripts/update-daily-archive.mjs
       - name: Commit and push if changed
         run: |
           if ! git diff --quiet; then
             git config user.name 'Pogoda Kg updater'
             git config user.email 'bot@pogoda.kg'
-            git add src/js/daily-briefing-data.js src/data/forecast-snapshot.json src/data/hourly-snapshot.json src/data/warnings.json src/js/blog-posts-data.js src/blog
+            git add src/js/daily-briefing-data.js src/data/forecast-snapshot.json src/data/hourly-snapshot.json src/data/warnings.json src/data/daily-archive
             git commit -m 'data: publish daily weather update'
             git push
           fi
       # Best-effort: a failure here (e.g. IndexNow briefly down) must never fail the daily publish.
-      # Submits the pages that change every morning: /daily and the new dated post
-      # in all three languages, plus the blog lists that now link to it.
+      # Submits the pages that change every morning: /daily, this month's forecast vs
+      # actual archive and the warnings page, in all three languages.
       - name: Notify IndexNow (Bing, Yandex)
         continue-on-error: true
         run: |
-          slug="daily-weather-forecast-kyrgyzstan-$(TZ=Asia/Bishkek date +%F)"
-          node scripts/indexnow.mjs --ready "/blog/$slug" /daily /ru/daily /en/daily "/blog/$slug" "/ru/blog/$slug" "/en/blog/$slug" /blog /ru/blog /en/blog
+          month="$(TZ=Asia/Bishkek date +%Y-%m)"
+          node scripts/indexnow.mjs --ready "/daily/$month" /daily /ru/daily /en/daily "/daily/$month" "/ru/daily/$month" "/en/daily/$month" /warnings /ru/warnings /en/warnings
