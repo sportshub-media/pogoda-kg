@@ -2007,15 +2007,39 @@ function gitLastModifiedDates() {
 const lastModified = gitLastModifiedDates();
 if (!lastModified) console.warn('Sitemap: no full git history available, <lastmod> omitted.');
 
-// Generate Sitemap
-const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.map(({ loc, sources, dates = [] }) => {
+// Sitemaps: one file per page type under a sitemap index at /sitemap.xml (the URL
+// robots.txt and Search Console already use), so each type's indexed share shows
+// on its own in Search Console (audit: villages in their own file).
+const SITEMAP_GROUPS = ['pages', 'cities', 'towns', 'villages', 'daily-archive', 'news'];
+const placeGroup = new Map([...CITIES.map(c => [c.id, 'cities']), ...TOWNS.map(c => [c.id, 'towns']), ...VILLAGES.map(c => [c.id, 'villages'])]);
+function sitemapGroup(loc) {
+    const p = loc.replace(/^\/(?:ru|en)(?=\/|$)/, '') || '/';
+    if (/^\/blog(?:\/|$)/.test(p)) return 'news';
+    if (/^\/daily\/\d{4}-\d{2}$/.test(p)) return 'daily-archive';
+    const place = p.match(/^\/([^/]+)(?:\/tomorrow)?$/);
+    return (place && placeGroup.get(place[1])) || 'pages';
+}
+const sitemapFiles = Object.fromEntries(SITEMAP_GROUPS.map(group => [group, []]));
+sitemapUrls.forEach(({ loc, sources, dates = [] }) => {
     const lastmod = [...(lastModified ? sources.map(source => lastModified.get(source)) : []), ...dates].filter(Boolean).sort().pop();
-    return `  <url>\n    <loc>https://pogoda.kg${loc}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </url>`;
-}).join('\n')}
+    sitemapFiles[sitemapGroup(loc)].push({ loc, lastmod });
+});
+const sitemapIndex = [];
+for (const group of SITEMAP_GROUPS) {
+    const entries = sitemapFiles[group];
+    if (!entries.length) continue;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.map(({ loc, lastmod }) => `  <url>\n    <loc>https://pogoda.kg${loc}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </url>`).join('\n')}
 </urlset>`;
-fs.writeFileSync(path.join(OUT_DIR, 'sitemap.xml'), sitemapXml);
+    fs.writeFileSync(path.join(OUT_DIR, `sitemap-${group}.xml`), xml);
+    const lastmod = entries.map(e => e.lastmod).filter(Boolean).sort().pop();
+    sitemapIndex.push(`  <sitemap>\n    <loc>https://pogoda.kg/sitemap-${group}.xml</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </sitemap>`);
+}
+fs.writeFileSync(path.join(OUT_DIR, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapIndex.join('\n')}
+</sitemapindex>`);
 
 // Copy robots.txt into the build output
 if (fs.existsSync(path.join(__dirname, 'robots.txt'))) {
