@@ -1,7 +1,7 @@
 import { weatherText, weatherStatus } from './weather-status.js';
 // Pogoda Kg - Interactive Weather Map Controller
-import { KYRGYZSTAN_CITIES, KYRGYZSTAN_VILLAGES } from './config.js';
-import { REFRESH_MS, fetchWeatherData, fetchCurrentBatch } from './api.js';
+import { ALL_LOCATIONS } from './config.js';
+import { REFRESH_MS, fetchCurrentBatch } from './api.js';
 import { initTheme } from './theme.js';
 import { initLangSwitcher, TRANSLATIONS, getCurrentLang, getRegionName } from './i18n.js';
 import { initMiniWeather, refreshMiniWeather } from './mini-weather.js';
@@ -49,6 +49,8 @@ async function initKyrgyzstanMap() {
   }).addTo(leafletMap);
 
   markersLayer = L.layerGroup().addTo(leafletMap);
+  leafletMap.on('zoomend', declutterLabels);
+  window.addEventListener('resize', declutterLabels);
   await renderMarkers();
 }
 
@@ -56,38 +58,17 @@ async function renderMarkers() {
   if (!markersLayer || !leafletMap) return;
 
   const version = ++renderVersion;
-  markersLayer.clearLayers();
 
   const lang = getCurrentLang();
   const langPrefix = lang === 'KG' ? '' : `/${lang.toLowerCase()}`;
 
-  const [results, villageWeather] = await Promise.all([
-    Promise.all(KYRGYZSTAN_CITIES.map(async city => {
-      try { return { city, data: await fetchWeatherData(city.lat, city.lon) }; }
-      catch { return { city, data: null }; }
-    })),
-    fetchCurrentBatch(KYRGYZSTAN_VILLAGES).catch(() => null)
-  ]);
+  // Every city and village gets the same labelled marker and popup, from one
+  // batched request.
+  let summaries = null;
+  try { summaries = await fetchCurrentBatch(ALL_LOCATIONS); } catch {}
   if (version !== renderVersion) return;
-
-  // Villages: small dots under the city labels; name and temperature on hover/tap.
-  KYRGYZSTAN_VILLAGES.forEach((village, index) => {
-    const weather = villageWeather && villageWeather[index];
-    const name = getCityName(village);
-    const temp = weather ? `${weather.temp}°C` : weatherText('unavailable');
-    L.circleMarker([village.lat, village.lon], { radius: 6, color: '#FFFFFF', weight: 2, fillColor: '#FF9F43', fillOpacity: 1 })
-      .addTo(markersLayer)
-      .bindTooltip(`${name}: ${temp}`, { direction: 'top', offset: [0, -6] })
-      .bindPopup(`
-      <div style="padding:8px; font-family:sans-serif; text-align:center;">
-        <h3 style="margin:0 0 4px 0; font-size:16px;">${name}</h3>
-        <div style="font-size:12px; color:#64748B;">${getRegionName(village, lang)}</div>
-        <div style="font-size:28px; font-weight:800; color:#FF9F43; margin:8px 0;">${temp}</div>
-        ${weather ? `<div style="font-size:14px; font-weight:600;">${getConditionStr(weather.conditionKey)}</div>
-        <div style="font-size:12px; margin-top:6px;">💨 ${weather.windSpeed} ${TRANSLATIONS[lang]?.wind_unit || "km/h"}</div>` : ''}
-        <a href="${langPrefix}/${village.id}" style="display:inline-block; margin-top:12px; background:#FF9F43; color:white; padding:6px 14px; border-radius:16px; font-size:12px; text-decoration:none; font-weight:700;">${TRANSLATIONS[lang].view_forecast_btn}</a>
-      </div>`);
-  });
+  markersLayer.clearLayers();
+  const results = ALL_LOCATIONS.map((city, index) => ({ city, data: summaries && summaries[index] }));
   for (const {city, data} of results) {
     if (!data) {
       L.marker([city.lat, city.lon]).addTo(markersLayer).bindPopup(`${getCityName(city)}: ${weatherText('unavailable')}`);
@@ -107,7 +88,7 @@ async function renderMarkers() {
       `
     });
 
-    const marker = L.marker([city.lat, city.lon], { icon: customIcon }).addTo(markersLayer);
+    const marker = L.marker([city.lat, city.lon], { icon: customIcon, title: `${displayName}: ${data.current.temp}°C`, village: Boolean(city.kind) }).addTo(markersLayer);
 
     marker.bindPopup(`
       <div style="padding:8px; font-family:sans-serif; text-align:center;">
@@ -123,5 +104,29 @@ async function renderMarkers() {
         <a href="${langPrefix}/${city.id}" style="display:inline-block; margin-top:12px; background:#FF9F43; color:white; padding:6px 14px; border-radius:16px; font-size:12px; text-decoration:none; font-weight:700;">${TRANSLATIONS[lang].view_forecast_btn}</a>
       </div>
     `);
+  }
+  declutterLabels();
+}
+
+// 61 labels don't fit side by side at country zoom. Every place has the same label as
+// Bishkek; the 17 city labels always show (as before), and a village label that would
+// cover another label shrinks to an orange dot until zooming in gives it room. The dot
+// opens the same popup.
+function declutterLabels() {
+  if (!markersLayer) return;
+  const placed = [], villages = [];
+  markersLayer.eachLayer(marker => {
+    const el = marker.getElement && marker.getElement();
+    if (!el || !el.firstElementChild) return;
+    el.classList.remove('is-collapsed');
+    if (marker.options.village) villages.push(el);
+    else placed.push(el.firstElementChild.getBoundingClientRect());
+  });
+  const gap = 3;
+  for (const el of villages) {
+    const box = el.firstElementChild.getBoundingClientRect();
+    const hit = placed.some(b => box.left < b.right + gap && box.right > b.left - gap && box.top < b.bottom + gap && box.bottom > b.top - gap);
+    if (hit) el.classList.add('is-collapsed');
+    else placed.push(box);
   }
 }

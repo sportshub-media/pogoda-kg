@@ -728,18 +728,20 @@ function renderMapCityList(lang) {
     </section>`;
 }
 
+// Russian noun form for a count: 1 село, 2–4 села, 5+ сёл (11–14 take the last form).
+const ruPlural = (n, [one, few, many]) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
 const DAILY_TABLE_COPY = {
-    EN: { title: 'All 17 cities: today and tomorrow', cols: ['City', 'Region', 'Today', 'Tomorrow', 'Rain chance today'], recent: 'Recent daily forecasts' },
-    RU: { title: 'Все 17 городов: сегодня и завтра', cols: ['Город', 'Область', 'Сегодня', 'Завтра', 'Осадки сегодня'], recent: 'Последние ежедневные прогнозы' },
-    KG: { title: '17 шаардын баары: бүгүн жана эртең', cols: ['Шаар', 'Облус', 'Бүгүн', 'Эртең', 'Бүгүн жаан-чачын'], recent: 'Акыркы күнүмдүк божомолдор' }
+    EN: { title: `All ${CITIES.length} cities and ${VILLAGES.length} villages: today and tomorrow`, cols: ['Place', 'Region', 'Today', 'Tomorrow', 'Rain chance today'], recent: 'Recent daily forecasts' },
+    RU: { title: `Все ${CITIES.length} городов и ${VILLAGES.length} ${ruPlural(VILLAGES.length, ['село', 'села', 'сёл'])}: сегодня и завтра`, cols: ['Населённый пункт', 'Область', 'Сегодня', 'Завтра', 'Осадки сегодня'], recent: 'Последние ежедневные прогнозы' },
+    KG: { title: `${CITIES.length} шаар жана ${VILLAGES.length} айыл: бүгүн жана эртең`, cols: ['Жер', 'Облус', 'Бүгүн', 'Эртең', 'Бүгүн жаан-чачын'], recent: 'Акыркы күнүмдүк божомолдор' }
 };
 
-// /daily: a 17-city table from the morning snapshot, and links to the latest daily posts.
+// /daily: a table of every city and village from the morning snapshot, and links to the latest daily posts.
 function renderDailyExtras(lang) {
     const t = DAILY_TABLE_COPY[lang];
     let table = '';
     if (FORECAST_SNAPSHOT) {
-        const rows = CITIES.map(city => {
+        const rows = LOCATIONS.map(city => {
             const days = FORECAST_SNAPSHOT.cities[city.id] || [];
             const day = snapshotDay(days);
             if (!day) return '';

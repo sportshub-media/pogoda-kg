@@ -3,7 +3,7 @@ import { storage, readRecentCities } from './storage.js';
 // Pogoda Kg - Main Application Logic
 import { KYRGYZSTAN_CITIES, ALL_LOCATIONS, DEFAULT_CITY } from './config.js';
 import { moonIllumination, moonTimes, phaseIndex, nextPhase, moonSvg } from './moon.js';
-import { REFRESH_MS, fetchWeatherData } from './api.js';
+import { REFRESH_MS, fetchWeatherData, fetchCurrentBatch } from './api.js';
 import { initTheme } from './theme.js';
 import { TRANSLATIONS, getCurrentLang, initLangSwitcher, getRegionName } from './i18n.js';
 import { BLOG_POSTS } from './blog-posts-data.js';
@@ -533,23 +533,15 @@ function renderWeeklyForecast(weeklyList) {
 async function renderOtherCities() {
   const container = document.getElementById('otherCountriesContainer');
   if (!container) return;
-  
-  container.innerHTML = '';
-  
-  // Pick some other cities from Kyrgyzstan (e.g., skip current city)
-  const otherCities = KYRGYZSTAN_CITIES.filter(c => c.id !== currentCity.id).slice(0, 8);
+
+  // Every other place with a page — the 17 cities first, then the villages — from
+  // one small batched request.
+  const otherCities = ALL_LOCATIONS.filter(c => c.id !== currentCity.id);
   const lang = getCurrentLang();
-
-  // Fetch all cities' weather in parallel instead of one-at-a-time —
-  // sequential awaits here multiplied page load time by up to 8x.
-  const results = await Promise.all(otherCities.map(async (city) => {
-    try {
-      return { city, data: await fetchWeatherData(city.lat, city.lon) };
-    } catch (error) {
-
-      return { city, data: null };
-    }
-  }));
+  let summaries = null;
+  try { summaries = await fetchCurrentBatch(otherCities); } catch {}
+  const results = otherCities.map((city, index) => ({ city, data: summaries && summaries[index] }));
+  container.replaceChildren(); // cleared only now, so overlapping refreshes can't double the cards
 
   for (const { city, data } of results) {
     if (!data || !data.current) {
@@ -560,7 +552,6 @@ async function renderOtherCities() {
       container.append(link);
       continue;
     }
-    weatherCache[city.id] = data;
 
     const card = document.createElement('a');
     card.className = 'other-country-card';

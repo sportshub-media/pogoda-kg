@@ -108,15 +108,20 @@ async function flushRequests() {
   finally { clearTimeout(timeout); }
 }
 
-// Current temperature and conditions only, for many places in one small request
-// (the map's village markers). Same 15-minute cache as fetchWeatherData.
-let currentBatchCache = null;
+// Current conditions plus today's high/low for many places in one small request
+// (map markers and the "other places" cards). The result has the same shape as
+// fetchWeatherData's current/weekly[0]/observedAt, so cities and villages render
+// alike. Cached per place list for REFRESH_MS.
+const summaryCache = new Map();
 export async function fetchCurrentBatch(places) {
   const key = places.map(place => `${place.lat},${place.lon}`).join(';');
-  if (currentBatchCache && currentBatchCache.key === key && Date.now() - currentBatchCache.fetchedAt < REFRESH_MS) return currentBatchCache.results;
+  const saved = summaryCache.get(key);
+  if (saved && Date.now() - saved.fetchedAt < REFRESH_MS) return saved.results;
   const params = new URLSearchParams({
     latitude: places.map(place => place.lat).join(','), longitude: places.map(place => place.lon).join(','),
-    current: 'temperature_2m,weather_code,is_day,wind_speed_10m', timezone: 'Asia/Bishkek', wind_speed_unit: 'kmh'
+    current: 'temperature_2m,relative_humidity_2m,weather_code,is_day,wind_speed_10m',
+    daily: 'temperature_2m_max,temperature_2m_min', forecast_days: '1',
+    timezone: 'Asia/Bishkek', wind_speed_unit: 'kmh'
   });
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
@@ -126,12 +131,22 @@ export async function fetchCurrentBatch(places) {
     const json = await response.json();
     const records = Array.isArray(json) ? json : [json];
     if (records.length !== places.length) throw new Error('Incomplete batch');
-    const results = records.map(record => ({
-      temp: rounded(record.current.temperature_2m),
-      windSpeed: rounded(record.current.wind_speed_10m),
-      conditionKey: condition(record.current.weather_code, record.current.is_day === 1).labelKey
-    }));
-    currentBatchCache = { key, fetchedAt: Date.now(), results };
+    const results = records.map(record => {
+      const { current, daily } = record;
+      if (!current || !Number.isFinite(current.temperature_2m)) return null;
+      const info = condition(current.weather_code, current.is_day === 1);
+      return {
+        observedAt: Date.parse(`${current.time}Z`) - (record.utc_offset_seconds || 21600) * 1000,
+        timezone: record.timezone || 'Asia/Bishkek', stale: false,
+        current: { temp: rounded(current.temperature_2m), svg: info.svg, conditionKey: info.labelKey,
+          humidity: rounded(current.relative_humidity_2m), windSpeed: rounded(current.wind_speed_10m) },
+        weekly: [{ maxTemp: rounded(daily?.temperature_2m_max?.[0]), minTemp: rounded(daily?.temperature_2m_min?.[0]) }]
+      };
+    });
+    summaryCache.set(key, { fetchedAt: Date.now(), results });
     return results;
+  } catch (error) {
+    if (saved && Date.now() - saved.fetchedAt < 60 * 60 * 1000) return saved.results.map(item => item && { ...item, stale: true });
+    throw error;
   } finally { clearTimeout(timeout); }
 }
