@@ -691,15 +691,23 @@ function setupHourlySlider() {
   const btnLeft = document.getElementById('scrollLeftBtn');
   const btnRight = document.getElementById('scrollRightBtn');
 
+  // Page by exactly the cards in view, so the track always stops on a card edge.
+  const page = () => {
+    const [a, b] = container.children;
+    if (!a || !b) return container.clientWidth;
+    const step = b.offsetLeft - a.offsetLeft;
+    return step * Math.max(1, Math.floor((container.clientWidth + 2) / step));
+  };
+
   if (btnLeft && container) {
     btnLeft.addEventListener('click', () => {
-      container.scrollBy({ left: -280, behavior: 'smooth' });
+      container.scrollBy({ left: -page(), behavior: 'smooth' });
     });
   }
 
   if (btnRight && container) {
     btnRight.addEventListener('click', () => {
-      container.scrollBy({ left: 280, behavior: 'smooth' });
+      container.scrollBy({ left: page(), behavior: 'smooth' });
     });
   }
 }

@@ -2732,3 +2732,34 @@ a.card-tomorrow:hover { text-decoration: underline; }
   .warning-strip-inner { padding: 10px 16px; font-size: 13px; line-height: 1.45; }
   .warning-strip .warning-source { font-size: 11px; }
 }
+/* Hourly track: whole cards only (audit 8.6). The track is a size container and every
+   card takes an equal share of it, so no card is cut at the right edge. The tiers keep
+   cards at least ~92 px wide (50 px on phones). */
+.hourly-cards-container { --hgap: 10px; gap: var(--hgap); padding-left: 0; padding-right: 0; }
+@supports (width: 1cqw) {
+  .hourly-cards-container { container-type: inline-size; }
+  .hourly-card { --per: 3; min-width: 0; flex: 0 0 calc((100cqw - (var(--per) - 1) * var(--hgap)) / var(--per)); }
+  @container (min-width: 398px) { .hourly-card { --per: 4; } }
+  @container (min-width: 500px) { .hourly-card { --per: 5; } }
+  @container (min-width: 602px) { .hourly-card { --per: 6; } }
+  @container (min-width: 704px) { .hourly-card { --per: 7; } }
+  @container (min-width: 806px) { .hourly-card { --per: 8; } }
+  @container (min-width: 908px) { .hourly-card { --per: 9; } }
+  @container (min-width: 1010px) { .hourly-card { --per: 10; } }
+  @media (max-width: 640px) {
+    .hourly-cards-container { --hgap: 6px; }
+    .hourly-card { --per: 5; min-width: 0; }
+    @container (min-width: 330px) { .hourly-card { --per: 6; } }
+    @container (min-width: 386px) { .hourly-card { --per: 7; } }
+    @container (min-width: 442px) { .hourly-card { --per: 8; } }
+    @container (min-width: 498px) { .hourly-card { --per: 9; } }
+    @container (min-width: 554px) { .hourly-card { --per: 10; } }
+  }
+}
+/* 7-day pills on tablets: seven equal columns instead of a row that is cut after day 5. */
+@media (min-width: 641px) and (max-width: 1099px) {
+  .ten-day-forecast-container { gap: 10px; overflow: visible; padding-bottom: 0; }
+  .ten-day-pill, .ten-day-pill:first-child, .ten-day-pill:last-child { flex: 1 1 0; width: auto; min-width: 0; margin: 0; padding-left: 6px; padding-right: 6px; }
+  .ten-day-day { font-size: 14px; }
+  .ten-day-temp { font-size: 16px; white-space: normal; text-align: center; }
+}
