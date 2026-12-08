@@ -222,5 +222,124 @@ export const CITY_FAQ = {
       { q: "Таласта жайында аба ырайы кандай?", a: "Таласта жай жылуу, кээде ысык: июлда күндүз орточо +30°C, түнкүсүн +16°C тегерегинде." },
       { q: "Таласка баруу үчүн эң ылайыктуу мезгил качан?", a: "Жаздын аягы жана күздүн башы региондун суук кышы менен ысык жайынын ортосундагы эң ыңгайлуу балансты берет." }
     ]
+  },
+  batken: {
+    EN: [
+      { q: "What's the weather like in Batken in winter?", a: "Winters in Batken are short and mild for Kyrgyzstan: in January, highs average about +5°C and lows about -2°C. Snow falls on only a few days a month and rarely stays long." },
+      { q: "What's the weather like in Batken in summer?", a: "Summers are hot and dry: in July, highs average about +34°C and lows about +21°C. July to September is the driest part of the year, with very little rain." },
+      { q: "What's the best time to visit Batken?", a: "April-May and September-October are the most comfortable months. Spring is the wettest season and the time of apricot blossom; early autumn is dry and warm without the peak summer heat." }
+    ],
+    RU: [
+      { q: "Какая погода в Баткене зимой?", a: "Зима в Баткене короткая и мягкая для Кыргызстана: в январе днём в среднем около +5°C, ночью около -2°C. Снег идёт лишь несколько дней в месяц и долго не лежит." },
+      { q: "Какая погода в Баткене летом?", a: "Лето жаркое и сухое: в июле днём в среднем около +34°C, ночью около +21°C. С июля по сентябрь — самое сухое время года, дождей почти нет." },
+      { q: "Когда лучше всего ехать в Баткен?", a: "Апрель-май и сентябрь-октябрь — самые комфортные месяцы. Весна — самый дождливый сезон и время цветения абрикосов; начало осени сухое и тёплое, без пиковой летней жары." }
+    ],
+    KG: [
+      { q: "Баткенде кышында аба ырайы кандай?", a: "Баткенде кыш Кыргызстан үчүн кыска жана жумшак: январда күндүз орточо +5°C, түнкүсүн -2°C тегерегинде. Кар айына бир нече күн гана жаайт жана көпкө жатпайт." },
+      { q: "Баткенде жайында аба ырайы кандай?", a: "Жай ысык жана кургак: июлда күндүз орточо +34°C, түнкүсүн +21°C тегерегинде. Июлдан сентябрга чейин — жылдын эң кургак мезгили, жамгыр дээрлик жаабайт." },
+      { q: "Баткенге баруу үчүн эң ылайыктуу мезгил качан?", a: "Апрель-май жана сентябрь-октябрь эң ыңгайлуу айлар. Жаз — эң жаан-чачындуу мезгил жана өрүк гүлдөгөн убак; күздүн башы кургак жана жылуу, жайдын эң ысыгы жок." }
+    ]
+  },
+  'cholpon-ata': {
+    EN: [
+      { q: "What's the weather like in Cholpon-Ata in winter?", a: "Cholpon-Ata sits on Issyk-Kul's northern shore, and the lake, which never freezes, softens the winter compared with the surrounding mountains, although nights are still frosty and snow falls from November to March." },
+      { q: "What's the weather like in Cholpon-Ata in summer?", a: "Summers are warm rather than hot. The lake keeps afternoons cooler than in Bishkek, and evenings by the water can be fresh, so a light jacket is useful even in July." },
+      { q: "What's the best time to visit Cholpon-Ata?", a: "July and August are the beach season, when the lake water is at its warmest. June and September are quieter and still pleasant for walking, the petroglyph field and trips into the mountain gorges." }
+    ],
+    RU: [
+      { q: "Какая погода в Чолпон-Ате зимой?", a: "Чолпон-Ата стоит на северном берегу Иссык-Куля, а незамерзающее озеро смягчает зиму по сравнению с окрестными горами, хотя ночи всё равно морозные, а снег идёт с ноября по март." },
+      { q: "Какая погода в Чолпон-Ате летом?", a: "Лето скорее тёплое, чем жаркое. Озеро делает день прохладнее, чем в Бишкеке, а вечера у воды бывают свежими, поэтому лёгкая куртка пригодится даже в июле." },
+      { q: "Когда лучше всего ехать в Чолпон-Ату?", a: "Июль и август — пляжный сезон, когда вода в озере самая тёплая. Июнь и сентябрь спокойнее и тоже хороши для прогулок, поля петроглифов и поездок в горные ущелья." }
+    ],
+    KG: [
+      { q: "Чолпон-Атада кышында аба ырайы кандай?", a: "Чолпон-Ата Ысык-Көлдүн түндүк жээгинде жайгашкан, ал эми тоңбогон көл кышты тегеректеги тоолорго караганда жумшартат, бирок түндөр баары бир аяздуу, кар ноябрдан мартка чейин жаайт." },
+      { q: "Чолпон-Атада жайында аба ырайы кандай?", a: "Жай ысык эмес, жылуу. Көл күндүзү Бишкекке караганда салкыныраак кылат, ал эми суу жээгиндеги кечтер салкын болушу мүмкүн, ошондуктан июлда да жеңил куртка керек болот." },
+      { q: "Чолпон-Атага баруу үчүн эң ылайыктуу мезгил качан?", a: "Июль жана август — пляж мезгили, көлдүн суусу эң жылуу болот. Июнь жана сентябрь тынчыраак, сейилдөө, петроглифтер талаасы жана тоо капчыгайларына барууга да ыңгайлуу." }
+    ]
+  },
+  kant: {
+    EN: [
+      { q: "What's the weather like in Kant in winter?", a: "Kant, about 20 km east of Bishkek in the Chuy valley, has cold winters: in January, highs average about +3°C and lows about -8°C. Snow is common from November to February." },
+      { q: "What's the weather like in Kant in summer?", a: "Summers are hot and mostly dry: in July, highs average about +33°C and lows about +19°C. Rain is rare from July to September." },
+      { q: "What's the best time to visit Kant?", a: "May and September are the most comfortable months. March to May is the wettest part of the year, while July and August bring the strongest heat." }
+    ],
+    RU: [
+      { q: "Какая погода в Канте зимой?", a: "Кант, примерно в 20 км к востоку от Бишкека в Чуйской долине, зимой холодный: в январе днём в среднем около +3°C, ночью около -8°C. С ноября по февраль часто идёт снег." },
+      { q: "Какая погода в Канте летом?", a: "Лето жаркое и в основном сухое: в июле днём в среднем около +33°C, ночью около +19°C. С июля по сентябрь дожди бывают редко." },
+      { q: "Когда лучше всего ехать в Кант?", a: "Май и сентябрь — самые комфортные месяцы. С марта по май — самое дождливое время года, а июль и август приносят самую сильную жару." }
+    ],
+    KG: [
+      { q: "Кантта кышында аба ырайы кандай?", a: "Чүй өрөөнүндө, Бишкектен 20 км чамасы чыгышта жайгашкан Кантта кыш суук: январда күндүз орточо +3°C, түнкүсүн -8°C тегерегинде. Ноябрдан февралга чейин көп кар жаайт." },
+      { q: "Кантта жайында аба ырайы кандай?", a: "Жай ысык жана негизинен кургак: июлда күндүз орточо +33°C, түнкүсүн +19°C тегерегинде. Июлдан сентябрга чейин жамгыр сейрек жаайт." },
+      { q: "Кантка баруу үчүн эң ылайыктуу мезгил качан?", a: "Май жана сентябрь эң ыңгайлуу айлар. Марттан майга чейин жылдын эң жаан-чачындуу мезгили, ал эми июль менен август эң катуу ысыкты алып келет." }
+    ]
+  },
+  kemin: {
+    EN: [
+      { q: "What's the weather like in Kemin in winter?", a: "Kemin lies in the east of the Chuy valley, on the road from Bishkek to Issyk-Kul. Winters are cold: in January, highs average about +4°C and lows about -7°C, with snow most often from November to February." },
+      { q: "What's the weather like in Kemin in summer?", a: "Summers are warm: in July, highs average about +30°C and lows about +16°C, so nights are noticeably cooler than in Bishkek. Summer showers are more frequent than in the lower Chuy valley." },
+      { q: "What's the best time to visit Kemin?", a: "Late May to September is the best time for trips into the Kemin valley and the mountains around it. April and May are the wettest months." }
+    ],
+    RU: [
+      { q: "Какая погода в Кемине зимой?", a: "Кемин находится на востоке Чуйской долины, на дороге из Бишкека на Иссык-Куль. Зима холодная: в январе днём в среднем около +4°C, ночью около -7°C, снег чаще всего идёт с ноября по февраль." },
+      { q: "Какая погода в Кемине летом?", a: "Лето тёплое: в июле днём в среднем около +30°C, ночью около +16°C, то есть ночи заметно прохладнее, чем в Бишкеке. Летние ливни здесь бывают чаще, чем в низовьях Чуйской долины." },
+      { q: "Когда лучше всего ехать в Кемин?", a: "С конца мая по сентябрь — лучшее время для поездок в Кеминскую долину и окрестные горы. Апрель и май — самые дождливые месяцы." }
+    ],
+    KG: [
+      { q: "Кеминде кышында аба ырайы кандай?", a: "Кемин Чүй өрөөнүнүн чыгышында, Бишкектен Ысык-Көлгө баруучу жолдо жайгашкан. Кыш суук: январда күндүз орточо +4°C, түнкүсүн -7°C тегерегинде, кар көбүнчө ноябрдан февралга чейин жаайт." },
+      { q: "Кеминде жайында аба ырайы кандай?", a: "Жай жылуу: июлда күндүз орточо +30°C, түнкүсүн +16°C тегерегинде, башкача айтканда түндөр Бишкекке караганда байкаларлык салкын. Жайкы нөшөрлөр Чүй өрөөнүнүн төмөнкү бөлүгүнө караганда көбүрөөк болот." },
+      { q: "Кеминге баруу үчүн эң ылайыктуу мезгил качан?", a: "Майдын аягынан сентябрга чейин Кемин өрөөнүнө жана тегеректеги тоолорго саякаттоо үчүн эң жакшы мезгил. Апрель жана май эң жаан-чачындуу айлар." }
+    ]
+  },
+  'kyzyl-kiya': {
+    EN: [
+      { q: "What's the weather like in Kyzyl-Kiya in winter?", a: "Kyzyl-Kiya, on the southern edge of the Fergana valley, has mild winters for Kyrgyzstan: in January, highs average about +5°C and lows about -2°C. Snow falls now and then but seldom stays." },
+      { q: "What's the weather like in Kyzyl-Kiya in summer?", a: "Summers are hot and dry: in July, highs average about +33°C and lows about +20°C. August is usually the driest month of the year." },
+      { q: "What's the best time to visit Kyzyl-Kiya?", a: "April-May and September-October bring the most comfortable weather, between the peak summer heat and the cooler, wetter months." }
+    ],
+    RU: [
+      { q: "Какая погода в Кызыл-Кие зимой?", a: "В Кызыл-Кие, на южном краю Ферганской долины, зима мягкая для Кыргызстана: в январе днём в среднем около +5°C, ночью около -2°C. Снег выпадает время от времени, но лежит недолго." },
+      { q: "Какая погода в Кызыл-Кие летом?", a: "Лето жаркое и сухое: в июле днём в среднем около +33°C, ночью около +20°C. Август обычно самый сухой месяц года." },
+      { q: "Когда лучше всего ехать в Кызыл-Кию?", a: "Апрель-май и сентябрь-октябрь — самая комфортная погода, между пиковой летней жарой и более прохладными и влажными месяцами." }
+    ],
+    KG: [
+      { q: "Кызыл-Кыяда кышында аба ырайы кандай?", a: "Фергана өрөөнүнүн түштүк четиндеги Кызыл-Кыяда кыш Кыргызстан үчүн жумшак: январда күндүз орточо +5°C, түнкүсүн -2°C тегерегинде. Кар анда-санда жаайт, бирок көпкө жатпайт." },
+      { q: "Кызыл-Кыяда жайында аба ырайы кандай?", a: "Жай ысык жана кургак: июлда күндүз орточо +33°C, түнкүсүн +20°C тегерегинде. Август адатта жылдын эң кургак айы." },
+      { q: "Кызыл-Кыяга баруу үчүн эң ылайыктуу мезгил качан?", a: "Апрель-май жана сентябрь-октябрь жайдын эң ысыгы менен салкыныраак, нымдуураак айлардын ортосундагы эң ыңгайлуу аба ырайын берет." }
+    ]
+  },
+  toktogul: {
+    EN: [
+      { q: "What's the weather like in Toktogul in winter?", a: "Toktogul lies in the sheltered Ketmen-Tobo basin on the northern shore of the Toktogul Reservoir, so its winters are milder than in the mountains around it, with daytime temperatures usually just above freezing. The Bishkek-Osh road to Toktogul crosses the Too-Ashuu and Ala-Bel passes, where winter conditions are far harsher; check the pass forecast and official road notices before travelling." },
+      { q: "What's the weather like in Toktogul in summer?", a: "Summers are hot: in July, highs average about +29°C and lows about +19°C. Rain is most likely in spring." },
+      { q: "What's the best time to visit Toktogul?", a: "June to September is the best time, when the mountain passes on the road are free of winter weather and the reservoir shore is warm." }
+    ],
+    RU: [
+      { q: "Какая погода в Токтогуле зимой?", a: "Токтогул лежит в защищённой Кетмень-Тюбинской котловине на северном берегу Токтогульского водохранилища, поэтому зима здесь мягче, чем в окрестных горах, а днём температура обычно чуть выше нуля. Дорога Бишкек-Ош в Токтогул идёт через перевалы Тоо-Ашуу и Ала-Бель, где зимой условия гораздо суровее; перед поездкой проверьте прогноз для перевалов и официальные сообщения о дорогах." },
+      { q: "Какая погода в Токтогуле летом?", a: "Лето жаркое: в июле днём в среднем около +29°C, ночью около +19°C. Дожди чаще всего бывают весной." },
+      { q: "Когда лучше всего ехать в Токтогул?", a: "С июня по сентябрь — лучшее время: на горных перевалах по дороге нет зимней погоды, а на берегу водохранилища тепло." }
+    ],
+    KG: [
+      { q: "Токтогулда кышында аба ырайы кандай?", a: "Токтогул Токтогул суу сактагычынын түндүк жээгиндеги корголгон Кетмен-Төбө ойдуңунда жайгашкан, ошондуктан бул жерде кыш тегеректеги тоолорго караганда жумшагыраак, күндүз температура адатта нөлдөн бир аз жогору. Бишкек-Ош жолу Токтогулга Төө-Ашуу жана Ала-Бел ашуулары аркылуу өтөт, ал жерде кышкы шарттар алда канча оор; жолго чыгардан мурун ашуулардын божомолун жана жолдор боюнча расмий билдирүүлөрдү текшериңиз." },
+      { q: "Токтогулда жайында аба ырайы кандай?", a: "Жай ысык: июлда күндүз орточо +29°C, түнкүсүн +19°C тегерегинде. Жамгыр көбүнчө жазында жаайт." },
+      { q: "Токтогулга баруу үчүн эң ылайыктуу мезгил качан?", a: "Июндан сентябрга чейин эң жакшы мезгил: жолдогу тоо ашууларында кышкы аба ырайы жок, суу сактагычтын жээги жылуу." }
+    ]
+  },
+  razzakov: {
+    EN: [
+      { q: "What's the weather like in Razzakov in winter?", a: "Razzakov, in the far west of Batken Region at about 1,330 m, has fairly mild winters: in January, highs average about +4°C and lows about -4°C. Snow is most likely from November to March." },
+      { q: "What's the weather like in Razzakov in summer?", a: "Summers are warm to hot: in July, highs average about +29°C and lows about +18°C, a few degrees cooler than in Batken or Kyzyl-Kiya thanks to the higher altitude. July to September is very dry." },
+      { q: "What's the best time to visit Razzakov?", a: "May-June and September-October are the most pleasant months. March to May is the wettest time of year." }
+    ],
+    RU: [
+      { q: "Какая погода в Раззакове зимой?", a: "Раззаков, на крайнем западе Баткенской области на высоте около 1330 м, зимой довольно мягкий: в январе днём в среднем около +4°C, ночью около -4°C. Снег чаще всего идёт с ноября по март." },
+      { q: "Какая погода в Раззакове летом?", a: "Лето тёплое и жаркое: в июле днём в среднем около +29°C, ночью около +18°C — на несколько градусов прохладнее, чем в Баткене или Кызыл-Кие, благодаря высоте. С июля по сентябрь очень сухо." },
+      { q: "Когда лучше всего ехать в Раззаков?", a: "Май-июнь и сентябрь-октябрь — самые приятные месяцы. С марта по май — самое дождливое время года." }
+    ],
+    KG: [
+      { q: "Раззаковдо кышында аба ырайы кандай?", a: "Баткен облусунун эң батышында, болжол менен 1330 м бийиктикте жайгашкан Раззаковдо кыш салыштырмалуу жумшак: январда күндүз орточо +4°C, түнкүсүн -4°C тегерегинде. Кар көбүнчө ноябрдан мартка чейин жаайт." },
+      { q: "Раззаковдо жайында аба ырайы кандай?", a: "Жай жылуу жана ысык: июлда күндүз орточо +29°C, түнкүсүн +18°C тегерегинде — бийиктиктин эсебинен Баткенге же Кызыл-Кыяга караганда бир нече градус салкыныраак. Июлдан сентябрга чейин абдан кургак." },
+      { q: "Раззаковго баруу үчүн эң ылайыктуу мезгил качан?", a: "Май-июнь жана сентябрь-октябрь эң жагымдуу айлар. Марттан майга чейин жылдын эң жаан-чачындуу мезгили." }
+    ]
   }
 };

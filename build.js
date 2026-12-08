@@ -1599,7 +1599,7 @@ function faqCityHeadingName(lang, city) {
 
 // Fills the dedicated /faq page's two dynamic sections (#faqGeneralContainer,
 // #faqCitiesContainer) and injects one combined FAQPage schema covering every
-// question actually visible on the page — the general ones, all 10 cities',
+// question actually visible on the page — the general ones, every city's,
 // and the 5 "About Pogoda.kg" ones already baked into the template via
 // data-i18n (siteFaqList is read from the same TRANSLATIONS dict as those).
 function withFullFAQPage(html, lang, siteFaqList) {
