@@ -126,3 +126,32 @@ try {
 } catch (error) {
   console.warn(`Hourly snapshot not updated: ${error.message}`);
 }
+
+// Official warnings from Kyrgyzhydromet, copied each morning with attribution
+// (owner's decision, Dec 2026: meteo.kg sends no CORS headers, so browsers can't
+// read it live). Russian and Kyrgyz texts only; meteo.kg has no English text.
+// Levels are meteo.kg's map colours: 100 red, 200 orange, 300 yellow, null none.
+const METEO_REGIONS = { 'chu.json': 'chuy', 'issyk kyl.json': 'issykkul', 'naryn.json': 'naryn', 'talas.json': 'talas', 'jalal abad.json': 'jalalabad', 'osh.json': 'osh', 'batken.json': 'batken' };
+try {
+  const getJson = async url => {
+    const response = await fetch(url, { headers: { 'User-Agent': 'PogodaKg/1.0 (+https://pogoda.kg)' } });
+    if (!response.ok) throw new Error(`${url} returned ${response.status}`);
+    return response.json();
+  };
+  const [ru, kg] = await Promise.all([getJson('https://www.meteo.kg/ru/alarms-data.json'), getJson('https://www.meteo.kg/alarms-data.json')]);
+  const regions = {};
+  for (const [id, item] of Object.entries(ru || {})) {
+    const key = METEO_REGIONS[item.geoJson];
+    if (!key) { console.warn(`Unknown meteo.kg region file: ${item.geoJson}`); continue; }
+    const kgHazards = kg?.[id]?.hazards || [];
+    const list = (item.hazards || []).filter(hazard => hazard.message?.trim()).map((hazard, index) => {
+      const kgHazard = kgHazards[index]?.hazadTypeIcon === hazard.hazadTypeIcon ? kgHazards[index] : kgHazards.find(other => other.hazadTypeIcon === hazard.hazadTypeIcon);
+      return { level: [100, 200, 300].includes(hazard.hazardLevel) ? hazard.hazardLevel : null, type: hazard.hazadTypeIcon, ru: hazard.message.trim(), kg: kgHazard?.message?.trim() || '' };
+    });
+    if (list.length) regions[key] = list;
+  }
+  await writeFile(new URL('../src/data/warnings.json', import.meta.url),
+    `${JSON.stringify({ fetchedAt: new Date().toISOString(), source: 'https://www.meteo.kg/ru/alarms', regions }, null, 1)}\n`);
+} catch (error) {
+  console.warn(`Warnings not updated: ${error.message}`);
+}

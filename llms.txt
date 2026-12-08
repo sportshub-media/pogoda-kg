@@ -14,6 +14,7 @@
 - [Homepage (Russian)](https://pogoda.kg/ru/): Russian-language homepage.
 - [Daily Briefing](https://pogoda.kg/daily): Today's and tomorrow's forecast for every city, town and village, updated every morning, with links to the dated daily forecast articles.
 - [Mountain Passes](https://pogoda.kg/passes): Weather at Too-Ashuu, Ala-Bel, Dolon, Otmek and Tuz-Bel. Road access is confirmed only by the Ministry of Transport.
+- [Weather Warnings](https://pogoda.kg/warnings): Official Kyrgyzhydromet (meteo.kg) warnings by region, copied every morning with the original Russian/Kyrgyz text and the time of the copy.
 - [Interactive Weather Map](https://pogoda.kg/map): Live temperature markers for all 17 cities and the villages on a map of Kyrgyzstan, with a forecast list by region.
 - [Weather News](https://pogoda.kg/blog): Kyrgyzstan weather articles, mountain pass conditions and seasonal guides.
 - [FAQ](https://pogoda.kg/faq): Climate questions and answers for Kyrgyzstan and each city.

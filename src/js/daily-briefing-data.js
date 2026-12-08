@@ -1,6 +1,6 @@
-// Generated at 2026-12-08T13:14:06.841Z; do not edit by hand.
+// Generated at 2026-12-08T13:31:02.518Z; do not edit by hand.
 export const DAILY_BRIEFING = {
-  "generatedAt": "2026-12-08T13:14:06.841Z",
+  "generatedAt": "2026-12-08T13:31:02.518Z",
   "cities": [
     {
       "id": "bishkek",
@@ -29,7 +29,7 @@ export const DAILY_BRIEFING = {
       "en": "Karakol",
       "kg": "Каракол",
       "ru": "Каракол",
-      "temp": -10,
+      "temp": -11,
       "high": -5,
       "low": -11,
       "precip": 98,

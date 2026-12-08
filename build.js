@@ -282,6 +282,7 @@ const KG_MONTHS = ['январь', 'февраль', 'март', 'апрель',
 
 const PAGE_SLUGS = new Set(fs.readdirSync(SRC_DIR).filter(f => f.endsWith('.html') && f !== 'index.html' && f !== '404.html').map(f => f.replace('.html', '')));
 const CITY_IDS = new Set(LOCATIONS.map(city => city.id));
+PAGE_SLUGS.add('warnings'); // built from the /daily shell, not a template of its own
 
 // "/map" -> "/ru/map", "/" -> "/ru/", "/blog/x" -> "/ru/blog/x" (KG has no prefix).
 function langUrl(lang, basePath) {
@@ -342,7 +343,7 @@ function finalisePage(html, lang, basePath, baseDir = '/') {
     // Daily briefing and passes in the menu as real links (audit: i18n.js added them,
     // so crawlers never saw them). i18n.js only binds the dropdown.
     const t = TRANSLATIONS[lang];
-    const toolLinks = [['/daily', t.nav_daily_briefing], ['/passes', t.nav_mountain_passes]];
+    const toolLinks = [['/daily', t.nav_daily_briefing], ['/passes', t.nav_mountain_passes], ['/warnings', t.nav_warnings]];
     out = out.replace(/(<nav class="main-nav">\s*<ul>[\s\S]*?)(\s*<li><a href="[^"]*"[^>]*data-i18n="nav_map">)/, (m, before, mapItem) =>
         `${before}\n          <li class="nav-tools"><button class="nav-tools-toggle" type="button" aria-expanded="false" aria-haspopup="true">${t.nav_tools}</button><ul class="nav-tools-menu">${toolLinks.map(([href, label]) => `<li><a href="${langUrl(lang, href)}">${label}</a></li>`).join('')}</ul></li>${mapItem}`);
     out = out.replace(/(<nav class="mobile-nav">\s*<ul>[\s\S]*?)(\n\s*<\/ul>)/, (m, items, close) =>
@@ -957,6 +958,151 @@ const TOMORROW_COPY = {
     }
 };
 
+// ---- Official warnings (Kyrgyzhydromet, meteo.kg), copied each morning by
+// scripts/update-daily-briefing.mjs. Shown only when the copy is under 36 hours old,
+// always with the source and the time it was copied. The texts come from another
+// site, so they are escaped. ----
+const WARNINGS_PATH = path.join(SRC_DIR, 'data', 'warnings.json');
+const WARNINGS = (() => {
+    if (!fs.existsSync(WARNINGS_PATH)) return null;
+    const data = JSON.parse(fs.readFileSync(WARNINGS_PATH, 'utf8'));
+    return Date.now() - Date.parse(data.fetchedAt) < 36 * 3600 * 1000 ? data : null;
+})();
+const METEO_ALARMS_URL = { EN: 'https://www.meteo.kg/en/alarms', RU: 'https://www.meteo.kg/ru/alarms', KG: 'https://www.meteo.kg/alarms' };
+const LEVEL_ORDER = level => (level === null ? 4 : level / 100);
+const WARNING_COPY = {
+    EN: {
+        region: r => `Kyrgyzhydromet warning: ${r}`, all: 'Kyrgyzhydromet warnings today', more: 'All warnings',
+        source: (t, url) => `Source: <a href="${url}" rel="noopener">Kyrgyzhydromet (meteo.kg)</a>, copied ${t} (UTC+6). Warnings issued later in the day appear on meteo.kg.`,
+        ruNote: 'Official text in Russian.', levels: { 100: 'Red level', 200: 'Orange level', 300: 'Yellow level' }, plain: 'Warning'
+    },
+    RU: {
+        region: r => `Предупреждение Кыргызгидромета: ${r}`, all: 'Предупреждения Кыргызгидромета на сегодня', more: 'Все предупреждения',
+        source: (t, url) => `Источник: <a href="${url}" rel="noopener">Кыргызгидромет (meteo.kg)</a>, данные на ${t} (UTC+6). Предупреждения, выпущенные позже, публикуются на meteo.kg.`,
+        ruNote: '', levels: { 100: 'Красный уровень', 200: 'Оранжевый уровень', 300: 'Жёлтый уровень' }, plain: 'Предупреждение'
+    },
+    KG: {
+        region: r => `Кыргызгидрометтин эскертүүсү: ${r}`, all: 'Кыргызгидрометтин бүгүнкү эскертүүлөрү', more: 'Бардык эскертүүлөр',
+        source: (t, url) => `Булак: <a href="${url}" rel="noopener">Кыргызгидромет (meteo.kg)</a>, ${t} (UTC+6) абалы боюнча. Кийинчерээк чыккан эскертүүлөр meteo.kg сайтында жарыяланат.`,
+        ruNote: '', levels: { 100: 'Кызыл деңгээл', 200: 'Кызгылт сары деңгээл', 300: 'Сары деңгээл' }, plain: 'Эскертүү'
+    }
+};
+const warningText = (warning, lang) => escAttr(lang === 'KG' ? warning.kg || warning.ru : warning.ru);
+const warningLevel = (level, lang) => `<span class="warning-level level-${level || 'none'}">${WARNING_COPY[lang].levels[level] || WARNING_COPY[lang].plain}</span>`;
+const warningSource = lang => `<p class="warning-source">${WARNING_COPY[lang].source(formatBriefingTime(WARNINGS.fetchedAt, lang), METEO_ALARMS_URL[lang])}${WARNING_COPY[lang].ruNote ? ` ${WARNING_COPY[lang].ruNote}` : ''}</p>`;
+
+// The strip at the top of a city or tomorrow page (one region), or of the homepage
+// (every region, each warning once with the regions it covers).
+function warningStrip(lang, regionKey) {
+    if (!WARNINGS) return '';
+    const t = WARNING_COPY[lang];
+    let title, items;
+    if (regionKey) {
+        const list = WARNINGS.regions[regionKey];
+        if (!list || !list.length) return '';
+        title = t.region(TRANSLATIONS[lang][`region_${regionKey}`]);
+        items = [...list].sort((a, b) => LEVEL_ORDER(a.level) - LEVEL_ORDER(b.level))
+            .map(w => `<li>${warningLevel(w.level, lang)} ${warningText(w, lang)}</li>`);
+    } else {
+        const groups = new Map();
+        for (const key of REGION_ORDER) for (const w of WARNINGS.regions[key] || []) {
+            const id = `${w.level}|${w.ru}`;
+            if (!groups.has(id)) groups.set(id, { w, regions: [] });
+            groups.get(id).regions.push(TRANSLATIONS[lang][`region_${key}`]);
+        }
+        if (!groups.size) return '';
+        title = t.all;
+        items = [...groups.values()].sort((a, b) => LEVEL_ORDER(a.w.level) - LEVEL_ORDER(b.w.level))
+            .map(({ w, regions }) => `<li>${warningLevel(w.level, lang)} ${warningText(w, lang)} <span class="warning-regions">(${regions.join(', ')})</span></li>`);
+    }
+    const top = Math.min(...(regionKey ? WARNINGS.regions[regionKey] : Object.values(WARNINGS.regions).flat()).map(w => w.level || 400));
+    const body = `<ul>${items.join('')}</ul>
+      ${warningSource(lang).replace('</p>', ` <a href="${langUrl(lang, '/warnings')}">${t.more} →</a></p>`)}`;
+    // The homepage lists every region, so it opens on demand and keeps the weather in view.
+    const content = regionKey
+        ? `<p class="warning-strip-title"><span aria-hidden="true">⚠</span> ${title}</p>
+      ${body}`
+        : `<details><summary class="warning-strip-title"><span aria-hidden="true">⚠</span> ${title} (${items.length})${top < 400 ? ` ${warningLevel(top, lang)}` : ''}</summary>
+      ${body}</details>`;
+    return `
+  <aside class="warning-strip level-${top < 400 ? top : 'none'}" aria-label="${escAttr(title)}">
+    <div class="warning-strip-inner">
+      ${content}
+    </div>
+  </aside>
+`;
+}
+
+const WARNINGS_PAGE_COPY = {
+    EN: {
+        meta: { title: 'Weather Warnings in Kyrgyzstan Today', description: 'Official Kyrgyzhydromet weather warnings for every region of Kyrgyzstan: fog, ice, wind, snow. Copied from meteo.kg every morning, with the original wording.' },
+        h1: 'Weather warnings in Kyrgyzstan', kicker: d => `As of ${d}`,
+        intro: 'Official warnings from Kyrgyzhydromet, the national weather service, for each region: fog, icy roads, strong wind, heavy snow and other hazards. We copy them from meteo.kg every morning and show the original text (in Russian on this page, as meteo.kg publishes no English version).',
+        none: 'No warnings for this region this morning.', cities: 'Forecasts:',
+        levels: 'Colours follow the Kyrgyzhydromet map. In rising order of danger: yellow, orange, red. Avalanche danger is published separately on <a href="https://www.meteo.kg/en/avalanche-warning" rel="noopener">meteo.kg</a>; in an emergency, follow the <a href="https://www.mchs.gov.kg/" rel="noopener">Ministry of Emergency Situations</a>.',
+        empty: 'Kyrgyzhydromet had no warnings for any region this morning.'
+    },
+    RU: {
+        meta: { title: 'Штормовые предупреждения в Кыргызстане сегодня', description: 'Официальные штормовые предупреждения Кыргызгидромета по всем областям Кыргызстана: туман, гололедица, ветер, снег. Копия с meteo.kg, обновляется каждое утро.' },
+        h1: 'Штормовые предупреждения в Кыргызстане', kicker: d => `На ${d}`,
+        intro: 'Официальные предупреждения Кыргызгидромета об опасных явлениях погоды по областям: туман, гололедица, сильный ветер, снегопад и другие. Мы копируем их с сайта meteo.kg каждое утро без изменений.',
+        none: 'Сегодня утром предупреждений для этой области нет.', cities: 'Прогноз:',
+        levels: 'Цвета — как на карте Кыргызгидромета, по возрастанию опасности: жёлтый, оранжевый, красный. Лавинную опасность Кыргызгидромет публикует отдельно на <a href="https://www.meteo.kg/ru/avalanche-warning" rel="noopener">meteo.kg</a>; в чрезвычайной ситуации следуйте указаниям <a href="https://www.mchs.gov.kg/" rel="noopener">МЧС</a>.',
+        empty: 'Сегодня утром у Кыргызгидромета не было предупреждений ни для одной области.'
+    },
+    KG: {
+        meta: { title: 'Кыргызстандагы бороон эскертүүлөрү бүгүн', description: 'Кыргызгидрометтин Кыргызстандын бардык облустары боюнча расмий бороон эскертүүлөрү: туман, тайгак, шамал, кар. meteo.kg сайтынан ар күнү эртең менен көчүрүлөт.' },
+        h1: 'Кыргызстандагы бороон эскертүүлөрү', kicker: d => `${d} абалы боюнча`,
+        intro: 'Кыргызгидрометтин облустар боюнча коркунучтуу аба ырайы кубулуштары тууралуу расмий эскертүүлөрү: туман, тайгак жол, катуу шамал, кар жана башкалар. Биз аларды meteo.kg сайтынан ар күнү эртең менен өзгөртпөй көчүрөбүз.',
+        none: 'Бүгүн эртең менен бул облус үчүн эскертүү жок.', cities: 'Божомол:',
+        levels: 'Түстөр Кыргызгидрометтин картасындагыдай, коркунуч өсүү тартибинде: сары, кызгылт сары, кызыл. Көчкү коркунучу тууралуу маалыматты Кыргызгидромет өзүнчө <a href="https://www.meteo.kg/avalanche-warning" rel="noopener">meteo.kg</a> сайтында жарыялайт; өзгөчө кырдаалда <a href="https://www.mchs.gov.kg/" rel="noopener">Өзгөчө кырдаалдар министрлигинин</a> көрсөтмөлөрүн аткарыңыз.',
+        empty: 'Бүгүн эртең менен Кыргызгидрометте эч бир облус үчүн эскертүү болгон жок.'
+    }
+};
+
+// /warnings: every region's warnings, the source and what the colours mean. Built
+// from the /daily page's header and footer, like the tomorrow pages.
+function renderWarningsPage(shell, lang) {
+    const t = TRANSLATIONS[lang], copy = WARNINGS_PAGE_COPY[lang];
+    const url = langUrl(lang, '/warnings');
+    const regions = REGION_ORDER.map(key => {
+        const list = (WARNINGS && WARNINGS.regions[key]) || [];
+        const items = list.length
+            ? `<ul class="warning-list">${[...list].sort((a, b) => LEVEL_ORDER(a.level) - LEVEL_ORDER(b.level)).map(w => `<li>${warningLevel(w.level, lang)} ${warningText(w, lang)}</li>`).join('')}</ul>`
+            : `<p class="section-desc">${copy.none}</p>`;
+        const cities = CITIES.filter(city => city.regionKey === key).map(city => `<a href="${langUrl(lang, `/${city.id}`)}">${cityDisplayName(lang, city)}</a>`).join(', ');
+        return `<div class="warning-region"><h2>${t[`region_${key}`]}</h2>${items}<p class="warning-cities">${copy.cities} ${cities}</p></div>`;
+    }).join('');
+    const any = WARNINGS && Object.keys(WARNINGS.regions).length;
+    const main = `<main>
+    <section class="service-hero daily-hero"><div class="service-hero-content">
+      <p class="hero-kicker">${copy.kicker(WARNINGS ? formatBriefingTime(WARNINGS.fetchedAt, lang) : dayMonth(lang, bishkekToday()))}</p>
+      <h1>${copy.h1}</h1>
+      <p>${copy.intro}</p>
+    </div></section>
+    <section class="section-wrapper tomorrow-section warnings-page">
+      ${any ? '' : `<p class="section-desc">${copy.empty}</p>`}
+      <div class="warning-regions-grid">${regions}</div>
+      ${WARNINGS ? warningSource(lang) : ''}
+      <p class="section-desc table-source">${copy.levels}</p>
+    </section>
+  </main>`;
+    const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.nav_home, item: `https://pogoda.kg${langUrl(lang, '/')}` },
+        { '@type': 'ListItem', position: 2, name: t.nav_warnings, item: `https://pogoda.kg${url}` }
+    ] };
+    const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, '/warnings')}" />`).join('')
+        + '\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg/warnings" />';
+    return withHeadMeta(shell, normaliseMeta(copy.meta, lang))
+        .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="https://pogoda.kg${url}">${alternates}`)
+        .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${url}">`)
+        .replace(/<link rel="alternate" hreflang="[^"]+" href="https:\/\/pogoda\.kg(?:\/ru|\/en)?\/daily"\s*\/>\n?/g, '')
+        .replace(/<script type="module" src="[^"]*daily-briefing\.js\?v=\d+" defer><\/script>/, '<script type="module" src="/js/warnings.js?v=1" defer></script>')
+        .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs)}</script>\n</head>`)
+        .replace(/(<div class="breadcrumbs-container"[^>]*>[\s\S]*?<span data-i18n=")nav_daily_briefing(">)[^<]*(<\/span>)/, `$1nav_warnings$2${t.nav_warnings}$3`)
+        .replace(/<main>[\s\S]*<\/main>/, () => main);
+}
+
 // Cities on the pass roads link to /passes with today's weather on the nearest pass
 // (audit: /passes had almost no internal links). Never says whether a road is open.
 const CITY_PASSES = { naryn: ['dolon', 'tuz-bel'], toktogul: ['too-ashuu', 'ala-bel'], 'jalal-abad': ['ala-bel', 'too-ashuu'], osh: ['ala-bel', 'too-ashuu'], talas: ['otmok'] };
@@ -1044,7 +1190,7 @@ function renderTomorrowPage(shell, lang, city) {
     <span style="margin: 0 8px;">/</span>
     <span>${t.tomorrow}</span>
   </div>\n`)
-        .replace(/<main>[\s\S]*<\/main>/, () => main);
+        .replace(/<main>[\s\S]*<\/main>/, () => warningStrip(lang, city.regionKey) + main);
     const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, `/${city.id}/tomorrow`)}" />`).join('')
         + `\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg/${city.id}/tomorrow" />`;
     out = out.replace(/(<link rel="canonical" href="[^"]+">)/, `$1${alternates}`);
@@ -1368,6 +1514,9 @@ htmlFiles.forEach(file => {
                 fs.writeFileSync(tomorrowPath, finalisePage(renderTomorrowPage(translated, lang, city), lang, `/${city.id}/tomorrow`));
                 sitemapUrls.push({ loc: langUrl(lang, `/${city.id}/tomorrow`), sources: ['src/js/tomorrow-view.js'], dates: [isoDay(HOURLY && HOURLY.generatedAt)] });
             });
+            const warningsPath = path.join(OUT_DIR, prefix, 'warnings.html');
+            fs.writeFileSync(warningsPath, finalisePage(renderWarningsPage(translated, lang), lang, '/warnings'));
+            sitemapUrls.push({ loc: langUrl(lang, '/warnings'), sources: [], dates: [isoDay(WARNINGS && WARNINGS.fetchedAt)] });
         }
         if (file === 'daily.html') translated = renderDailyPage(translated, lang);
         if (file === 'passes.html') translated = renderPassesPage(translated, lang);
@@ -1420,6 +1569,7 @@ htmlFiles.forEach(file => {
             pageOutput = pageOutput.replace(/(<p class="hero-desc" data-i18n="hero_desc">[\s\S]*?<\/p>)/,
                 (m, desc) => `${desc}\n        <a class="hero-city-link" href="${langUrl(lang, '/bishkek')}">${COUNTRY_COPY[lang].bishkek} →</a>`);
             pageOutput = insertBefore(pageOutput, '<!-- Other Cities Horizontal Scrolling Section -->', renderCountryOverview(lang));
+            pageOutput = insertBefore(pageOutput, '<!-- Hero Section -->', warningStrip(lang));
         }
         if (file === 'contact.html') {
             const contactFaqList = [1, 2, 3, 4, 5].map(n => ({
@@ -1550,6 +1700,7 @@ htmlFiles.forEach(file => {
                         (m, desc) => `${desc}\n        <a class="hero-city-link" href="${langUrl(lang, `/${city.id}/tomorrow`)}">${dict.tomorrow_link} →</a>`);
                 }
                 cityHtml = insertBefore(cityHtml, '<!-- Weather FAQ Section -->', cityClimateSection(lang, city) + cityPassesSection(lang, city) + nearbySection(lang, city));
+                cityHtml = insertBefore(cityHtml, '<!-- Hero Section -->', warningStrip(lang, city.regionKey));
 
                 // Write city file
                 const cityOutPath = path.join(OUT_DIR, prefix, `${city.id}.html`);
