@@ -2642,3 +2642,28 @@ nav.main-nav ul.nav-tools-menu { background: #ffffff; backdrop-filter: none; -we
 .footer-column .footer-region-list li { margin-bottom: 8px; }
 .footer-region-list a { display: inline-block; padding: 4px 0; }
 .region-group h3 a { color: inherit; text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* 14-day pages (/bishkek/14-days) */
+.long-table th[scope="row"] { white-space: nowrap; font-weight: 600; }
+.long-table .long-cond { white-space: normal; }
+.long-table .long-cond-inner { display: flex; align-items: center; gap: 8px; }
+.long-table .long-cond img, .long-table .long-cond svg { width: 32px; height: 32px; flex: none; }
+.long-table tr.long-divider td { background: var(--bg-soft, rgba(148, 163, 184, 0.12)); color: var(--text-sub); font-size: 13px; white-space: normal; text-align: left; padding: 10px 14px; }
+.long-table tr.long-later { opacity: 0.85; }
+.daily-hero .hero-city-link + .hero-city-link { margin-left: 12px; }
+@media (max-width: 640px) {
+  .long-table { min-width: 0; }
+  .long-table .col-wind { display: none; }
+  .long-table { font-size: 13px; }
+  .long-table td, .long-table th, .long-table th[scope="row"] { white-space: normal; padding: 9px 6px; }
+  .long-table .long-cond-inner { gap: 4px; }
+  .long-table .long-cond img, .long-table .long-cond svg { width: 26px; height: 26px; }
+  .long-table .long-cond span { font-size: 13px; }
+}
+
+/* Breadcrumbs: the inline 40 px side padding is too much on phones, and four
+   levels (Home / Region / City / 14 days) need to wrap tightly. */
+@media (max-width: 640px) {
+  .breadcrumbs-container { padding: 0 16px !important; margin-top: 12px !important; font-size: 13px !important; line-height: 1.7; }
+  .breadcrumbs-container > span[style*="margin"] { margin: 0 4px !important; }
+}

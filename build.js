@@ -90,6 +90,7 @@ function loadPlainModule(file, names) {
 }
 const UNITS = loadPlainModule('units.js', ['formatWind', 'formatVisibility', 'formatPressure']);
 const TOMORROW_VIEW = loadPlainModule('tomorrow-view.js', ['addDays', 'longDate', 'tomorrowBlocks']);
+const LONG_VIEW = loadPlainModule('long-view.js', ['LONG_CITIES', 'LONG_DAYS', 'longBlocks', 'longColumns']);
 // Bishkek calendar day of an ISO timestamp (or undefined).
 const isoDay = value => value && new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bishkek' }).format(new Date(value));
 const { OFFICIAL_ROAD_STATUS_URL, OFFICIAL_CAMERAS_URL } = Object.fromEntries(
@@ -301,7 +302,7 @@ function localiseHref(href, lang, baseDir) {
     if (post) return langUrl(lang, `/blog/${post[1]}`) + suffix;
     const segment = p.slice(1);
     if (PAGE_SLUGS.has(segment) || CITY_IDS.has(segment)) return langUrl(lang, p) + suffix;
-    const tomorrow = segment.match(/^([^/]+)\/tomorrow$/);
+    const tomorrow = segment.match(/^([^/]+)\/(?:tomorrow|14-days)$/);
     if (tomorrow && CITY_IDS.has(tomorrow[1])) return langUrl(lang, p) + suffix;
     if (/^daily\/\d{4}-\d{2}$/.test(segment)) return langUrl(lang, p) + suffix;
     const region = segment.match(/^region\/([a-z-]+)$/);
@@ -1387,7 +1388,8 @@ function renderTomorrowPage(shell, lang, city) {
       <p class="hero-kicker" id="tomorrowDate">${blocks.date}</p>
       <h1>${copy.h1(city)}</h1>
       <p id="tomorrowSummary">${blocks.summary}</p>
-      <a class="hero-city-link" href="${langUrl(lang, `/${city.id}`)}">${copy.today(city)} →</a>
+      <a class="hero-city-link" href="${langUrl(lang, `/${city.id}`)}">${copy.today(city)} →</a>${LONG_CITY_SET.has(city.id) && FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.long ? `
+      <a class="hero-city-link" href="${langUrl(lang, `/${city.id}/14-days`)}">${LONG_COPY[lang].link} →</a>` : ''}
     </div></section>
     <section class="section-wrapper tomorrow-section">
       <h2 class="section-title">${t.tomorrow_parts_title}</h2>
@@ -1413,6 +1415,88 @@ function renderTomorrowPage(shell, lang, city) {
     const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, `/${city.id}/tomorrow`)}" />`).join('')
         + `\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg/${city.id}/tomorrow" />`;
     out = out.replace(/(<link rel="canonical" href="[^"]+">)/, `$1${alternates}`);
+    if (city.image) {
+        out = out.replace(/<meta property="og:image" content="[^"]+">/, `<meta property="og:image" content="https://pogoda.kg/${city.image}">`)
+            .replace(/<meta name="twitter:image" content="[^"]+">/, `<meta name="twitter:image" content="https://pogoda.kg/${city.image}">`);
+    }
+    return out;
+}
+
+// /bishkek/14-days etc. for LONG_CITIES (long-view.js), built from the /daily page's
+// header and footer like the tomorrow pages. long.js swaps in live data.
+const LONG_COPY = {
+    EN: {
+        meta: city => ({ title: `${city.name} Weather: 14-Day Forecast`, description: `14-day weather forecast for ${city.name}, Kyrgyzstan: daytime highs and night lows, chance and amount of rain or snow and wind for two weeks, compared with the month's average.` }),
+        h1: city => `${city.name} 14-day weather forecast`,
+        crumb: '14 days', link: '14-day forecast',
+        today: city => `Weather in ${city.name} today`,
+        note: time => `Morning forecast from Open-Meteo, issued ${time}. The page loads the latest forecast when it opens.`,
+        others: '14-day forecast for other cities'
+    },
+    RU: {
+        meta: city => ({ title: `Погода в ${ruCity(city).prep} на 14 дней`, description: `Прогноз погоды в ${ruCity(city).prep} на 14 дней: температура днём и ночью, вероятность и количество осадков, ветер на две недели и сравнение с нормой месяца.` }),
+        h1: city => `Погода в ${ruCity(city).prep} на 14 дней`,
+        crumb: '14 дней', link: 'Погода на 14 дней',
+        today: city => `Погода в ${ruCity(city).prep} сегодня`,
+        note: time => `Утренний прогноз Open-Meteo, выпущен ${time}. При открытии страница загружает самый свежий прогноз.`,
+        others: 'Прогноз на 14 дней в других городах'
+    },
+    KG: {
+        meta: city => ({ title: `${city.nativeName}: 14 күндүк аба ырайы божомолу`, description: `${city.nativeName} үчүн 14 күндүк аба ырайы: күндүзгү жана түнкү температура, жаан-чачын ыктымалдыгы жана көлөмү, шамал жана айдын орточо көрсөткүчү менен салыштыруу.` }),
+        h1: city => `${city.nativeName}: 14 күндүк аба ырайы`,
+        crumb: '14 күн', link: '14 күндүк божомол',
+        today: city => `${city.nativeName}: бүгүнкү аба ырайы`,
+        note: time => `Open-Meteo эртең мененки божомолу, ${time} чыгарылган. Барак ачылганда эң акыркы божомол жүктөлөт.`,
+        others: 'Башка шаарлар үчүн 14 күндүк божомол'
+    }
+};
+const LONG_CITY_SET = new Set(LONG_VIEW.LONG_CITIES);
+
+function renderLongPage(shell, lang, city) {
+    const t = TRANSLATIONS[lang], copy = LONG_COPY[lang];
+    const today = bishkekToday();
+    const days = ((FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.long && FORECAST_SNAPSHOT.long[city.id]) || []).filter(d => d.date >= today);
+    const month = days.length ? Number(days[0].date.slice(5, 7)) - 1 : null;
+    const normals = CLIMATE && CLIMATE.cities[city.id];
+    const normal = normals && month != null ? { month, max: normals.months[month].max, min: normals.months[month].min } : null;
+    const name = cityDisplayName(lang, city), prep = ruCity(city).prep;
+    const blocks = LONG_VIEW.longBlocks({
+        lang, place: { name, prep }, days, normal, labels: { today: t.today, tomorrow: t.tomorrow },
+        condition: code => { const info = conditionInfo(code, true); return { label: t[info.labelKey] || '', svg: lazyIcon(info.svg) }; },
+        wind: kmh => windText(kmh, lang)
+    });
+    const url = langUrl(lang, `/${city.id}/14-days`);
+    const cols = LONG_VIEW.longColumns(lang);
+    const others = LONG_VIEW.LONG_CITIES.filter(id => id !== city.id).map(id => CITIES.find(c => c.id === id)).filter(Boolean)
+        .map(other => `<li><a href="${langUrl(lang, `/${other.id}/14-days`)}">${cityDisplayName(lang, other)}</a></li>`).join('');
+    const main = `<main id="longPage" data-city="${city.id}" data-lat="${city.lat}" data-lon="${city.lon}" data-name="${escAttr(name)}" data-prep="${escAttr(prep)}"${normal ? ` data-norm-month="${normal.month}" data-norm-max="${normal.max}" data-norm-min="${normal.min}"` : ''}>
+    <section class="service-hero daily-hero"><div class="service-hero-content">
+      <p class="hero-kicker">${regionName(lang, city.regionKey)}</p>
+      <h1>${copy.h1(city)}</h1>
+      <p id="longSummary">${blocks.summary}</p>
+      <a class="hero-city-link" href="${langUrl(lang, `/${city.id}`)}">${copy.today(city)} →</a>
+    </div></section>
+    <section class="section-wrapper tomorrow-section long-section">
+      <div class="table-scroll"><table class="forecast-table long-table"><thead><tr>${cols.map((c, i) => `<th scope="col"${i === 4 ? ' class="col-wind"' : ''}>${c}</th>`).join('')}</tr></thead><tbody id="longRows">${blocks.rows}</tbody></table></div>
+      <p class="section-desc table-source" id="longNote">${FORECAST_SNAPSHOT ? copy.note(formatBriefingTime(FORECAST_SNAPSHOT.generatedAt, lang)) : ''}</p>
+      <ul class="region-links"><li><a href="${langUrl(lang, `/${city.id}/tomorrow`)}">${t.tomorrow_link}</a></li><li><a href="${langUrl(lang, regionPath(city.regionKey))}">${regionName(lang, city.regionKey)}</a></li></ul>
+    </section>
+    <section class="section-wrapper tomorrow-section">
+      <h2 class="section-title">${copy.others}</h2>
+      <ul class="region-links">${others}</ul>
+    </section>
+  </main>`;
+    const crumbs = placeCrumbs(lang, city, { name: copy.crumb, path: `/${city.id}/14-days` });
+    const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, `/${city.id}/14-days`)}" />`).join('')
+        + `\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg/${city.id}/14-days" />`;
+    let out = withHeadMeta(shell, normaliseMeta(copy.meta(city), lang))
+        .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+"\s*\/>\n?/g, '')
+        .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="https://pogoda.kg${url}">${alternates}`)
+        .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${url}">`)
+        .replace(/daily-briefing\.js\?v=\d+/, 'long.js?v=2')
+        .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs.schema)}</script>\n</head>`)
+        .replace(/<div class="breadcrumbs-container"([^>]*)>[\s\S]*?<\/div>\n/, (m, attrs) => `<div class="breadcrumbs-container"${attrs}>\n    ${crumbs.html}\n  </div>\n`)
+        .replace(/<main>[\s\S]*<\/main>/, () => warningStrip(lang, city.regionKey) + main);
     if (city.image) {
         out = out.replace(/<meta property="og:image" content="[^"]+">/, `<meta property="og:image" content="https://pogoda.kg/${city.image}">`)
             .replace(/<meta name="twitter:image" content="[^"]+">/, `<meta name="twitter:image" content="https://pogoda.kg/${city.image}">`);
@@ -1925,6 +2009,12 @@ htmlFiles.forEach(file => {
                 fs.writeFileSync(tomorrowPath, finalisePage(renderTomorrowPage(translated, lang, city), lang, `/${city.id}/tomorrow`));
                 sitemapUrls.push({ loc: langUrl(lang, `/${city.id}/tomorrow`), sources: ['src/js/tomorrow-view.js'], dates: [isoDay(HOURLY && HOURLY.generatedAt)] });
             });
+            if (FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.long) CITIES.filter(city => LONG_CITY_SET.has(city.id) && FORECAST_SNAPSHOT.long[city.id]).forEach(city => {
+                const longPath = path.join(OUT_DIR, prefix, city.id, '14-days.html');
+                fs.mkdirSync(path.dirname(longPath), { recursive: true });
+                fs.writeFileSync(longPath, finalisePage(renderLongPage(translated, lang, city), lang, `/${city.id}/14-days`));
+                sitemapUrls.push({ loc: langUrl(lang, `/${city.id}/14-days`), sources: ['src/js/long-view.js'], dates: [isoDay(FORECAST_SNAPSHOT.generatedAt)] });
+            });
             const warningsPath = path.join(OUT_DIR, prefix, 'warnings.html');
             fs.writeFileSync(warningsPath, finalisePage(renderWarningsPage(translated, lang), lang, '/warnings'));
             sitemapUrls.push({ loc: langUrl(lang, '/warnings'), sources: [], dates: [isoDay(WARNINGS && WARNINGS.fetchedAt)] });
@@ -2111,7 +2201,8 @@ htmlFiles.forEach(file => {
                 // The 17 cities have a "tomorrow" page; link it from the hero.
                 if (!city.kind) {
                     cityHtml = cityHtml.replace(/(<p class="hero-desc">[\s\S]*?<\/p>)/,
-                        (m, desc) => `${desc}\n        <a class="hero-city-link" href="${langUrl(lang, `/${city.id}/tomorrow`)}">${dict.tomorrow_link} →</a>`);
+                        (m, desc) => `${desc}\n        <a class="hero-city-link" href="${langUrl(lang, `/${city.id}/tomorrow`)}">${dict.tomorrow_link} →</a>`
+                            + (LONG_CITY_SET.has(city.id) && FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.long ? `\n        <a class="hero-city-link" href="${langUrl(lang, `/${city.id}/14-days`)}">${LONG_COPY[lang].link} →</a>` : ''));
                 }
                 cityHtml = insertBefore(cityHtml, '<!-- Weather FAQ Section -->', cityClimateSection(lang, city) + cityPassesSection(lang, city) + placeGuidesSection(lang, city) + nearbySection(lang, city));
                 cityHtml = insertBefore(cityHtml, '<!-- Hero Section -->', warningStrip(lang, city.regionKey));
@@ -2257,7 +2348,7 @@ function sitemapGroup(loc) {
     if (/^\/blog(?:\/|$)/.test(p)) return 'news';
     if (/^\/daily\/\d{4}-\d{2}$/.test(p)) return 'daily-archive';
     if (/^\/region\//.test(p)) return 'regions';
-    const place = p.match(/^\/([^/]+)(?:\/tomorrow)?$/);
+    const place = p.match(/^\/([^/]+)(?:\/tomorrow|\/14-days)?$/);
     return (place && placeGroup.get(place[1])) || 'pages';
 }
 const sitemapFiles = Object.fromEntries(SITEMAP_GROUPS.map(group => [group, []]));

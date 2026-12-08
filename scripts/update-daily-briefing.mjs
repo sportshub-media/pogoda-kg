@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { ALL_LOCATIONS } from '../src/js/config.js';
 import { KYRGYZSTAN_PASSES } from '../src/js/passes-data.js';
+import { LONG_CITIES, LONG_DAYS } from '../src/js/long-view.js';
 
 const cities = [
   ['bishkek', 'Bishkek', 'Бишкек', 42.8746, 74.5698],
@@ -80,6 +81,31 @@ try {
     }));
   } catch (error) {
     console.warn(`Pass snapshot not updated: ${error.message}`);
+  }
+  // 14 days for the biggest cities, for /bishkek/14-days etc. (long-view.js).
+  try {
+    const longCities = LONG_CITIES.map(id => ALL_LOCATIONS.find(city => city.id === id));
+    const longParams = new URLSearchParams({
+      latitude: longCities.map(city => city.lat).join(','), longitude: longCities.map(city => city.lon).join(','),
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max',
+      forecast_days: String(LONG_DAYS), timezone: 'Asia/Bishkek', wind_speed_unit: 'kmh'
+    });
+    const longResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${longParams}`);
+    if (!longResponse.ok) throw new Error(`Open-Meteo returned ${longResponse.status}`);
+    const longJson = await longResponse.json();
+    const longRecords = Array.isArray(longJson) ? longJson : [longJson];
+    if (longRecords.length !== longCities.length || longRecords.some(record => record.daily?.time?.length !== LONG_DAYS)) throw new Error('Incomplete 14-day data');
+    snapshot.long = Object.fromEntries(longCities.map((city, index) => {
+      const daily = longRecords[index].daily;
+      return [city.id, daily.time.map((date, day) => ({
+        date, code: daily.weather_code[day],
+        max: Math.round(daily.temperature_2m_max[day]), min: Math.round(daily.temperature_2m_min[day]),
+        precip: daily.precipitation_probability_max[day] ?? 0, mm: Math.round((daily.precipitation_sum[day] ?? 0) * 10) / 10,
+        wind: Math.round(daily.wind_speed_10m_max[day])
+      }))];
+    }));
+  } catch (error) {
+    console.warn(`14-day snapshot not updated: ${error.message}`);
   }
   await mkdir(new URL('../src/data/', import.meta.url), { recursive: true });
   await writeFile(new URL('../src/data/forecast-snapshot.json', import.meta.url), `${JSON.stringify(snapshot, null, 1)}\n`);
