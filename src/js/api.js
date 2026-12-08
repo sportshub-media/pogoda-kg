@@ -107,3 +107,31 @@ async function flushRequests() {
   } catch (error) { batch.forEach(item => item.reject(error)); }
   finally { clearTimeout(timeout); }
 }
+
+// Current temperature and conditions only, for many places in one small request
+// (the map's village markers). Same 15-minute cache as fetchWeatherData.
+let currentBatchCache = null;
+export async function fetchCurrentBatch(places) {
+  const key = places.map(place => `${place.lat},${place.lon}`).join(';');
+  if (currentBatchCache && currentBatchCache.key === key && Date.now() - currentBatchCache.fetchedAt < REFRESH_MS) return currentBatchCache.results;
+  const params = new URLSearchParams({
+    latitude: places.map(place => place.lat).join(','), longitude: places.map(place => place.lon).join(','),
+    current: 'temperature_2m,weather_code,is_day,wind_speed_10m', timezone: 'Asia/Bishkek', wind_speed_unit: 'kmh'
+  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { signal: controller.signal });
+    if (!response.ok) throw new Error(`Weather service returned ${response.status}`);
+    const json = await response.json();
+    const records = Array.isArray(json) ? json : [json];
+    if (records.length !== places.length) throw new Error('Incomplete batch');
+    const results = records.map(record => ({
+      temp: rounded(record.current.temperature_2m),
+      windSpeed: rounded(record.current.wind_speed_10m),
+      conditionKey: condition(record.current.weather_code, record.current.is_day === 1).labelKey
+    }));
+    currentBatchCache = { key, fetchedAt: Date.now(), results };
+    return results;
+  } finally { clearTimeout(timeout); }
+}

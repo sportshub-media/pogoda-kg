@@ -2289,3 +2289,15 @@ html { overflow-x: hidden; }
 .map-city-forecast .section-desc { text-align: left; }
 .forecast-table td { white-space: nowrap; }
 .city-climate .forecast-table thead th { white-space: normal; }
+
+/* Moon card (today details) */
+.moon-wrapper { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+.moon-phase { display: flex; align-items: center; gap: 14px; }
+.moon-phase strong { display: block; font-size: 18px; }
+.moon-phase span { font-size: 13px; opacity: 0.8; }
+.moon-grid { display: grid; grid-template-columns: repeat(4, auto); gap: 12px 28px; }
+.moon-item span { display: block; font-size: 12px; opacity: 0.75; margin-bottom: 2px; }
+.moon-item strong { font-size: 16px; }
+@media (max-width: 640px) {
+  .moon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+}

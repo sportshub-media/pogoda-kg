@@ -1,7 +1,7 @@
 {
  "source": "Open-Meteo historical weather API (ERA5 / ERA5-Land reanalysis)",
  "period": "2016–2025",
- "generatedAt": "2026-11-21T18:07:48.364Z",
+ "generatedAt": "2026-12-08T11:44:37.259Z",
  "cities": {
   "bishkek": {
    "gridElevation": 749,
@@ -1513,6 +1513,3966 @@
      "precip": 39,
      "snowCm": 13,
      "wetDays": 8
+    }
+   ]
+  },
+  "otukchu": {
+   "period": "2021–2025",
+   "gridElevation": 956,
+   "months": [
+    {
+     "max": 5.6,
+     "min": -1.8,
+     "precip": 15,
+     "snowCm": 1,
+     "wetDays": 4
+    },
+    {
+     "max": 7.7,
+     "min": -0.4,
+     "precip": 29,
+     "snowCm": 2,
+     "wetDays": 7
+    },
+    {
+     "max": 12.9,
+     "min": 3.6,
+     "precip": 53,
+     "snowCm": 1,
+     "wetDays": 11
+    },
+    {
+     "max": 20,
+     "min": 9.1,
+     "precip": 57,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 25.4,
+     "min": 13.8,
+     "precip": 53,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 31.2,
+     "min": 18.3,
+     "precip": 24,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 33.6,
+     "min": 21.1,
+     "precip": 21,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 31.7,
+     "min": 19.7,
+     "precip": 15,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 27.1,
+     "min": 15.2,
+     "precip": 13,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 18.2,
+     "min": 8.5,
+     "precip": 38,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 12.1,
+     "min": 2.8,
+     "precip": 33,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 6.6,
+     "min": -0.7,
+     "precip": 22,
+     "snowCm": 2,
+     "wetDays": 5
+    }
+   ]
+  },
+  "nichke-suu": {
+   "period": "2021–2025",
+   "gridElevation": 1607,
+   "months": [
+    {
+     "max": 1.5,
+     "min": -9.6,
+     "precip": 48,
+     "snowCm": 28,
+     "wetDays": 8
+    },
+    {
+     "max": 3.2,
+     "min": -6.6,
+     "precip": 80,
+     "snowCm": 30,
+     "wetDays": 10
+    },
+    {
+     "max": 8.2,
+     "min": -1.9,
+     "precip": 119,
+     "snowCm": 16,
+     "wetDays": 14
+    },
+    {
+     "max": 15,
+     "min": 2.9,
+     "precip": 118,
+     "snowCm": 3,
+     "wetDays": 12
+    },
+    {
+     "max": 19.4,
+     "min": 7.4,
+     "precip": 142,
+     "snowCm": 0,
+     "wetDays": 16
+    },
+    {
+     "max": 23.2,
+     "min": 11,
+     "precip": 57,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 26.3,
+     "min": 13.8,
+     "precip": 37,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 25,
+     "min": 12.6,
+     "precip": 27,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 22.2,
+     "min": 9,
+     "precip": 29,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 15.3,
+     "min": 3.5,
+     "precip": 81,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 8.6,
+     "min": -3.2,
+     "precip": 74,
+     "snowCm": 12,
+     "wetDays": 7
+    },
+    {
+     "max": 3,
+     "min": -7.3,
+     "precip": 63,
+     "snowCm": 28,
+     "wetDays": 8
+    }
+   ]
+  },
+  "tabylgany": {
+   "period": "2021–2025",
+   "gridElevation": 1993,
+   "months": [
+    {
+     "max": -4.7,
+     "min": -11.9,
+     "precip": 21,
+     "snowCm": 15,
+     "wetDays": 4
+    },
+    {
+     "max": -3,
+     "min": -11,
+     "precip": 24,
+     "snowCm": 17,
+     "wetDays": 7
+    },
+    {
+     "max": 3,
+     "min": -6.1,
+     "precip": 67,
+     "snowCm": 42,
+     "wetDays": 12
+    },
+    {
+     "max": 10.5,
+     "min": -1,
+     "precip": 87,
+     "snowCm": 33,
+     "wetDays": 12
+    },
+    {
+     "max": 15.1,
+     "min": 4.2,
+     "precip": 106,
+     "snowCm": 15,
+     "wetDays": 14
+    },
+    {
+     "max": 18.3,
+     "min": 8.6,
+     "precip": 73,
+     "snowCm": 0,
+     "wetDays": 14
+    },
+    {
+     "max": 21.6,
+     "min": 11.1,
+     "precip": 57,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 20.6,
+     "min": 9.7,
+     "precip": 58,
+     "snowCm": 2,
+     "wetDays": 10
+    },
+    {
+     "max": 17.4,
+     "min": 5.6,
+     "precip": 74,
+     "snowCm": 9,
+     "wetDays": 11
+    },
+    {
+     "max": 8.6,
+     "min": -1.2,
+     "precip": 81,
+     "snowCm": 43,
+     "wetDays": 8
+    },
+    {
+     "max": 1.4,
+     "min": -5.7,
+     "precip": 45,
+     "snowCm": 31,
+     "wetDays": 8
+    },
+    {
+     "max": -3.9,
+     "min": -11,
+     "precip": 37,
+     "snowCm": 26,
+     "wetDays": 7
+    }
+   ]
+  },
+  "namatbek": {
+   "period": "2021–2025",
+   "gridElevation": 1112,
+   "months": [
+    {
+     "max": 3.5,
+     "min": -5.2,
+     "precip": 19,
+     "snowCm": 11,
+     "wetDays": 5
+    },
+    {
+     "max": 5.6,
+     "min": -3.8,
+     "precip": 33,
+     "snowCm": 17,
+     "wetDays": 8
+    },
+    {
+     "max": 10.8,
+     "min": 0.2,
+     "precip": 87,
+     "snowCm": 19,
+     "wetDays": 13
+    },
+    {
+     "max": 18.1,
+     "min": 6.1,
+     "precip": 47,
+     "snowCm": 1,
+     "wetDays": 9
+    },
+    {
+     "max": 23,
+     "min": 11.2,
+     "precip": 62,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 28.9,
+     "min": 15.9,
+     "precip": 22,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 31,
+     "min": 18.2,
+     "precip": 16,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 28.1,
+     "min": 15.9,
+     "precip": 19,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 23.2,
+     "min": 11.3,
+     "precip": 18,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 15.4,
+     "min": 5.3,
+     "precip": 58,
+     "snowCm": 1,
+     "wetDays": 8
+    },
+    {
+     "max": 10.3,
+     "min": 0.8,
+     "precip": 43,
+     "snowCm": 8,
+     "wetDays": 6
+    },
+    {
+     "max": 4.2,
+     "min": -4.1,
+     "precip": 28,
+     "snowCm": 15,
+     "wetDays": 6
+    }
+   ]
+  },
+  "jiydeli": {
+   "period": "2021–2025",
+   "gridElevation": 1112,
+   "months": [
+    {
+     "max": 4.6,
+     "min": -6.6,
+     "precip": 45,
+     "snowCm": 23,
+     "wetDays": 8
+    },
+    {
+     "max": 6.3,
+     "min": -4.2,
+     "precip": 59,
+     "snowCm": 23,
+     "wetDays": 9
+    },
+    {
+     "max": 13.1,
+     "min": 1.5,
+     "precip": 122,
+     "snowCm": 14,
+     "wetDays": 14
+    },
+    {
+     "max": 19.1,
+     "min": 7.2,
+     "precip": 106,
+     "snowCm": 1,
+     "wetDays": 11
+    },
+    {
+     "max": 23,
+     "min": 11.4,
+     "precip": 114,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 27.7,
+     "min": 15.3,
+     "precip": 40,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 30.4,
+     "min": 17.7,
+     "precip": 31,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 28.4,
+     "min": 16.2,
+     "precip": 17,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 24.9,
+     "min": 12,
+     "precip": 26,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 17.8,
+     "min": 6.4,
+     "precip": 78,
+     "snowCm": 1,
+     "wetDays": 10
+    },
+    {
+     "max": 12.3,
+     "min": 0.6,
+     "precip": 65,
+     "snowCm": 7,
+     "wetDays": 7
+    },
+    {
+     "max": 5.9,
+     "min": -4.3,
+     "precip": 57,
+     "snowCm": 25,
+     "wetDays": 8
+    }
+   ]
+  },
+  "zeleny-gai": {
+   "period": "2021–2025",
+   "gridElevation": 1623,
+   "months": [
+    {
+     "max": -1.7,
+     "min": -9.7,
+     "precip": 20,
+     "snowCm": 14,
+     "wetDays": 5
+    },
+    {
+     "max": -0.2,
+     "min": -8.7,
+     "precip": 22,
+     "snowCm": 15,
+     "wetDays": 5
+    },
+    {
+     "max": 6,
+     "min": -3.5,
+     "precip": 48,
+     "snowCm": 23,
+     "wetDays": 10
+    },
+    {
+     "max": 12.2,
+     "min": 1.3,
+     "precip": 58,
+     "snowCm": 8,
+     "wetDays": 10
+    },
+    {
+     "max": 16.8,
+     "min": 6.7,
+     "precip": 120,
+     "snowCm": 6,
+     "wetDays": 13
+    },
+    {
+     "max": 20,
+     "min": 10.6,
+     "precip": 97,
+     "snowCm": 0,
+     "wetDays": 14
+    },
+    {
+     "max": 22.9,
+     "min": 13.8,
+     "precip": 85,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 21.8,
+     "min": 12.8,
+     "precip": 88,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 19.1,
+     "min": 9.2,
+     "precip": 106,
+     "snowCm": 1,
+     "wetDays": 11
+    },
+    {
+     "max": 12.5,
+     "min": 3.2,
+     "precip": 92,
+     "snowCm": 19,
+     "wetDays": 9
+    },
+    {
+     "max": 4.6,
+     "min": -2.8,
+     "precip": 58,
+     "snowCm": 38,
+     "wetDays": 8
+    },
+    {
+     "max": -0.7,
+     "min": -6.8,
+     "precip": 32,
+     "snowCm": 22,
+     "wetDays": 6
+    }
+   ]
+  },
+  "shalba": {
+   "period": "2021–2025",
+   "gridElevation": 1687,
+   "months": [
+    {
+     "max": -2.4,
+     "min": -11.2,
+     "precip": 27,
+     "snowCm": 19,
+     "wetDays": 5
+    },
+    {
+     "max": -0.6,
+     "min": -9.2,
+     "precip": 24,
+     "snowCm": 17,
+     "wetDays": 6
+    },
+    {
+     "max": 6.1,
+     "min": -3.8,
+     "precip": 56,
+     "snowCm": 29,
+     "wetDays": 11
+    },
+    {
+     "max": 12.8,
+     "min": 1,
+     "precip": 53,
+     "snowCm": 9,
+     "wetDays": 8
+    },
+    {
+     "max": 17.1,
+     "min": 6.5,
+     "precip": 115,
+     "snowCm": 6,
+     "wetDays": 13
+    },
+    {
+     "max": 20.2,
+     "min": 10.1,
+     "precip": 82,
+     "snowCm": 0,
+     "wetDays": 15
+    },
+    {
+     "max": 23.3,
+     "min": 12.8,
+     "precip": 74,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 21.8,
+     "min": 11.4,
+     "precip": 76,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 19.1,
+     "min": 8.1,
+     "precip": 98,
+     "snowCm": 3,
+     "wetDays": 11
+    },
+    {
+     "max": 12.2,
+     "min": 1.4,
+     "precip": 86,
+     "snowCm": 14,
+     "wetDays": 10
+    },
+    {
+     "max": 4.4,
+     "min": -5.5,
+     "precip": 44,
+     "snowCm": 27,
+     "wetDays": 6
+    },
+    {
+     "max": -1.2,
+     "min": -10,
+     "precip": 38,
+     "snowCm": 27,
+     "wetDays": 6
+    }
+   ]
+  },
+  "minbulak": {
+   "period": "2021–2025",
+   "gridElevation": 1648,
+   "months": [
+    {
+     "max": -1,
+     "min": -9.9,
+     "precip": 15,
+     "snowCm": 11,
+     "wetDays": 4
+    },
+    {
+     "max": 0.6,
+     "min": -8.9,
+     "precip": 17,
+     "snowCm": 12,
+     "wetDays": 5
+    },
+    {
+     "max": 6.9,
+     "min": -3.3,
+     "precip": 52,
+     "snowCm": 22,
+     "wetDays": 10
+    },
+    {
+     "max": 14.1,
+     "min": 1.7,
+     "precip": 67,
+     "snowCm": 13,
+     "wetDays": 10
+    },
+    {
+     "max": 18.5,
+     "min": 6.9,
+     "precip": 87,
+     "snowCm": 1,
+     "wetDays": 14
+    },
+    {
+     "max": 21.3,
+     "min": 10.5,
+     "precip": 68,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 24.3,
+     "min": 13,
+     "precip": 52,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 23.2,
+     "min": 11.6,
+     "precip": 48,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 20,
+     "min": 8,
+     "precip": 73,
+     "snowCm": 1,
+     "wetDays": 8
+    },
+    {
+     "max": 12.7,
+     "min": 1.5,
+     "precip": 77,
+     "snowCm": 20,
+     "wetDays": 7
+    },
+    {
+     "max": 4.7,
+     "min": -4.2,
+     "precip": 43,
+     "snowCm": 28,
+     "wetDays": 7
+    },
+    {
+     "max": -0.6,
+     "min": -8.8,
+     "precip": 29,
+     "snowCm": 20,
+     "wetDays": 5
+    }
+   ]
+  },
+  "kosh-korgon": {
+   "period": "2021–2025",
+   "gridElevation": 748,
+   "months": [
+    {
+     "max": 4.7,
+     "min": -5.3,
+     "precip": 34,
+     "snowCm": 12,
+     "wetDays": 7
+    },
+    {
+     "max": 8.2,
+     "min": -1.8,
+     "precip": 46,
+     "snowCm": 15,
+     "wetDays": 8
+    },
+    {
+     "max": 14,
+     "min": 3.1,
+     "precip": 105,
+     "snowCm": 6,
+     "wetDays": 13
+    },
+    {
+     "max": 20.6,
+     "min": 9.3,
+     "precip": 83,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 25.2,
+     "min": 13.9,
+     "precip": 90,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 30.8,
+     "min": 18.4,
+     "precip": 23,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 33.6,
+     "min": 20.8,
+     "precip": 18,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 32,
+     "min": 19.1,
+     "precip": 13,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 27.3,
+     "min": 14.4,
+     "precip": 21,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 18.6,
+     "min": 8.1,
+     "precip": 70,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 12.3,
+     "min": 2.1,
+     "precip": 52,
+     "snowCm": 2,
+     "wetDays": 6
+    },
+    {
+     "max": 5.1,
+     "min": -3.6,
+     "precip": 48,
+     "snowCm": 18,
+     "wetDays": 7
+    }
+   ]
+  },
+  "lama": {
+   "period": "2021–2025",
+   "gridElevation": 2178,
+   "months": [
+    {
+     "max": -4,
+     "min": -15.9,
+     "precip": 9,
+     "snowCm": 6,
+     "wetDays": 4
+    },
+    {
+     "max": -2.3,
+     "min": -13,
+     "precip": 21,
+     "snowCm": 14,
+     "wetDays": 6
+    },
+    {
+     "max": 3.1,
+     "min": -6.7,
+     "precip": 32,
+     "snowCm": 12,
+     "wetDays": 9
+    },
+    {
+     "max": 11.5,
+     "min": -0.9,
+     "precip": 56,
+     "snowCm": 2,
+     "wetDays": 12
+    },
+    {
+     "max": 16.9,
+     "min": 4.4,
+     "precip": 77,
+     "snowCm": 0,
+     "wetDays": 14
+    },
+    {
+     "max": 19.9,
+     "min": 8,
+     "precip": 79,
+     "snowCm": 0,
+     "wetDays": 16
+    },
+    {
+     "max": 23.7,
+     "min": 11,
+     "precip": 40,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 22.6,
+     "min": 9.8,
+     "precip": 22,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 18.8,
+     "min": 6.1,
+     "precip": 35,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 10,
+     "min": -0.4,
+     "precip": 32,
+     "snowCm": 1,
+     "wetDays": 7
+    },
+    {
+     "max": 3.3,
+     "min": -5.8,
+     "precip": 14,
+     "snowCm": 7,
+     "wetDays": 4
+    },
+    {
+     "max": -2.5,
+     "min": -12.8,
+     "precip": 12,
+     "snowCm": 8,
+     "wetDays": 4
+    }
+   ]
+  },
+  "chaar-tash": {
+   "period": "2021–2025",
+   "gridElevation": 1654,
+   "months": [
+    {
+     "max": -1.4,
+     "min": -9.2,
+     "precip": 68,
+     "snowCm": 32,
+     "wetDays": 12
+    },
+    {
+     "max": 0.7,
+     "min": -8.4,
+     "precip": 82,
+     "snowCm": 39,
+     "wetDays": 12
+    },
+    {
+     "max": 5.6,
+     "min": -3.7,
+     "precip": 123,
+     "snowCm": 20,
+     "wetDays": 15
+    },
+    {
+     "max": 12.3,
+     "min": 2.2,
+     "precip": 50,
+     "snowCm": 2,
+     "wetDays": 8
+    },
+    {
+     "max": 19.1,
+     "min": 6.8,
+     "precip": 97,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 23.5,
+     "min": 11.5,
+     "precip": 47,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 27,
+     "min": 14.7,
+     "precip": 26,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 25.5,
+     "min": 13,
+     "precip": 22,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 22,
+     "min": 9.2,
+     "precip": 19,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 13.5,
+     "min": 1.8,
+     "precip": 82,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 5.9,
+     "min": -4,
+     "precip": 56,
+     "snowCm": 9,
+     "wetDays": 7
+    },
+    {
+     "max": 0.1,
+     "min": -8.3,
+     "precip": 77,
+     "snowCm": 30,
+     "wetDays": 12
+    }
+   ]
+  },
+  "aravan": {
+   "period": "2021–2025",
+   "gridElevation": 756,
+   "months": [
+    {
+     "max": 5.9,
+     "min": -3.5,
+     "precip": 21,
+     "snowCm": 4,
+     "wetDays": 5
+    },
+    {
+     "max": 9.2,
+     "min": -0.6,
+     "precip": 34,
+     "snowCm": 5,
+     "wetDays": 7
+    },
+    {
+     "max": 15,
+     "min": 3.8,
+     "precip": 63,
+     "snowCm": 2,
+     "wetDays": 11
+    },
+    {
+     "max": 22.4,
+     "min": 9.8,
+     "precip": 44,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 27.8,
+     "min": 14.8,
+     "precip": 55,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 33.4,
+     "min": 19.8,
+     "precip": 14,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 35.8,
+     "min": 22.2,
+     "precip": 11,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 34.1,
+     "min": 20.4,
+     "precip": 9,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 29.2,
+     "min": 15.3,
+     "precip": 15,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 20.1,
+     "min": 8.7,
+     "precip": 51,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 13.1,
+     "min": 2.4,
+     "precip": 34,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 7,
+     "min": -1.7,
+     "precip": 37,
+     "snowCm": 6,
+     "wetDays": 7
+    }
+   ]
+  },
+  "khoshchan": {
+   "period": "2021–2025",
+   "gridElevation": 1081,
+   "months": [
+    {
+     "max": 4.9,
+     "min": -4.8,
+     "precip": 21,
+     "snowCm": 6,
+     "wetDays": 6
+    },
+    {
+     "max": 7.4,
+     "min": -2.4,
+     "precip": 40,
+     "snowCm": 7,
+     "wetDays": 9
+    },
+    {
+     "max": 12.8,
+     "min": 1.8,
+     "precip": 83,
+     "snowCm": 3,
+     "wetDays": 13
+    },
+    {
+     "max": 19.1,
+     "min": 7.3,
+     "precip": 77,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 24,
+     "min": 11.7,
+     "precip": 71,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 29.8,
+     "min": 15.8,
+     "precip": 39,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 32.5,
+     "min": 18.7,
+     "precip": 17,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 30.9,
+     "min": 17.2,
+     "precip": 13,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 26.5,
+     "min": 12.9,
+     "precip": 14,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 17.7,
+     "min": 6.5,
+     "precip": 62,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 11.7,
+     "min": 0.9,
+     "precip": 40,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 5.9,
+     "min": -3.1,
+     "precip": 37,
+     "snowCm": 8,
+     "wetDays": 8
+    }
+   ]
+  },
+  "svetlaya-polyana": {
+   "period": "2021–2025",
+   "gridElevation": 1837,
+   "months": [
+    {
+     "max": -2.8,
+     "min": -11.6,
+     "precip": 27,
+     "snowCm": 19,
+     "wetDays": 5
+    },
+    {
+     "max": -1.1,
+     "min": -9.6,
+     "precip": 24,
+     "snowCm": 17,
+     "wetDays": 6
+    },
+    {
+     "max": 5.6,
+     "min": -4.3,
+     "precip": 56,
+     "snowCm": 29,
+     "wetDays": 11
+    },
+    {
+     "max": 12.4,
+     "min": 0.6,
+     "precip": 53,
+     "snowCm": 9,
+     "wetDays": 8
+    },
+    {
+     "max": 16.7,
+     "min": 6.1,
+     "precip": 115,
+     "snowCm": 6,
+     "wetDays": 13
+    },
+    {
+     "max": 19.8,
+     "min": 9.7,
+     "precip": 82,
+     "snowCm": 0,
+     "wetDays": 15
+    },
+    {
+     "max": 22.9,
+     "min": 12.4,
+     "precip": 74,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 21.4,
+     "min": 10.9,
+     "precip": 76,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 18.6,
+     "min": 7.7,
+     "precip": 98,
+     "snowCm": 3,
+     "wetDays": 11
+    },
+    {
+     "max": 11.7,
+     "min": 1,
+     "precip": 86,
+     "snowCm": 14,
+     "wetDays": 10
+    },
+    {
+     "max": 4,
+     "min": -5.9,
+     "precip": 44,
+     "snowCm": 27,
+     "wetDays": 6
+    },
+    {
+     "max": -1.6,
+     "min": -10.4,
+     "precip": 38,
+     "snowCm": 27,
+     "wetDays": 6
+    }
+   ]
+  },
+  "jenish": {
+   "period": "2021–2025",
+   "gridElevation": 1644,
+   "months": [
+    {
+     "max": -1.1,
+     "min": -8.5,
+     "precip": 24,
+     "snowCm": 17,
+     "wetDays": 5
+    },
+    {
+     "max": 0.1,
+     "min": -7.6,
+     "precip": 20,
+     "snowCm": 14,
+     "wetDays": 6
+    },
+    {
+     "max": 5.4,
+     "min": -3.1,
+     "precip": 47,
+     "snowCm": 20,
+     "wetDays": 10
+    },
+    {
+     "max": 11.9,
+     "min": 1.5,
+     "precip": 45,
+     "snowCm": 5,
+     "wetDays": 8
+    },
+    {
+     "max": 16.5,
+     "min": 7,
+     "precip": 79,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 19.9,
+     "min": 11,
+     "precip": 60,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 22.9,
+     "min": 13.9,
+     "precip": 51,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 21.5,
+     "min": 13.1,
+     "precip": 69,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 18.9,
+     "min": 9.7,
+     "precip": 81,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 12.7,
+     "min": 3.6,
+     "precip": 70,
+     "snowCm": 4,
+     "wetDays": 9
+    },
+    {
+     "max": 6.1,
+     "min": -1.9,
+     "precip": 34,
+     "snowCm": 15,
+     "wetDays": 6
+    },
+    {
+     "max": 1.1,
+     "min": -5.4,
+     "precip": 27,
+     "snowCm": 17,
+     "wetDays": 6
+    }
+   ]
+  },
+  "neldy": {
+   "period": "2021–2025",
+   "gridElevation": 1364,
+   "months": [
+    {
+     "max": 3.6,
+     "min": -6.2,
+     "precip": 10,
+     "snowCm": 6,
+     "wetDays": 3
+    },
+    {
+     "max": 5.2,
+     "min": -5.5,
+     "precip": 20,
+     "snowCm": 9,
+     "wetDays": 5
+    },
+    {
+     "max": 10.4,
+     "min": -1.7,
+     "precip": 54,
+     "snowCm": 12,
+     "wetDays": 10
+    },
+    {
+     "max": 17.9,
+     "min": 3.9,
+     "precip": 32,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 22.4,
+     "min": 8.6,
+     "precip": 52,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 27.6,
+     "min": 13.2,
+     "precip": 12,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 29.8,
+     "min": 15.5,
+     "precip": 11,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 27,
+     "min": 13.4,
+     "precip": 10,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 22.4,
+     "min": 9.4,
+     "precip": 8,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 14.9,
+     "min": 3.6,
+     "precip": 40,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 9.7,
+     "min": -1.2,
+     "precip": 22,
+     "snowCm": 3,
+     "wetDays": 5
+    },
+    {
+     "max": 3.7,
+     "min": -5.7,
+     "precip": 17,
+     "snowCm": 10,
+     "wetDays": 4
+    }
+   ]
+  },
+  "imeni-frunze": {
+   "period": "2021–2025",
+   "gridElevation": 1457,
+   "months": [
+    {
+     "max": 2.2,
+     "min": -4.4,
+     "precip": 17,
+     "snowCm": 9,
+     "wetDays": 5
+    },
+    {
+     "max": 4.7,
+     "min": -2.6,
+     "precip": 32,
+     "snowCm": 12,
+     "wetDays": 7
+    },
+    {
+     "max": 9.8,
+     "min": 1.6,
+     "precip": 62,
+     "snowCm": 6,
+     "wetDays": 10
+    },
+    {
+     "max": 17,
+     "min": 7.1,
+     "precip": 60,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 21.6,
+     "min": 11.2,
+     "precip": 68,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 26.1,
+     "min": 15.6,
+     "precip": 16,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 28.9,
+     "min": 18.1,
+     "precip": 18,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 27.3,
+     "min": 16.5,
+     "precip": 22,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 24,
+     "min": 13.4,
+     "precip": 18,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 15.8,
+     "min": 6.9,
+     "precip": 53,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 9.1,
+     "min": 1.3,
+     "precip": 30,
+     "snowCm": 5,
+     "wetDays": 5
+    },
+    {
+     "max": 3.4,
+     "min": -2.8,
+     "precip": 29,
+     "snowCm": 13,
+     "wetDays": 6
+    }
+   ]
+  },
+  "fedorovka": {
+   "period": "2021–2025",
+   "gridElevation": 734,
+   "months": [
+    {
+     "max": 1.7,
+     "min": -8.1,
+     "precip": 32,
+     "snowCm": 18,
+     "wetDays": 6
+    },
+    {
+     "max": 5.4,
+     "min": -6.1,
+     "precip": 39,
+     "snowCm": 20,
+     "wetDays": 9
+    },
+    {
+     "max": 12,
+     "min": -0.2,
+     "precip": 93,
+     "snowCm": 16,
+     "wetDays": 13
+    },
+    {
+     "max": 19.4,
+     "min": 5.7,
+     "precip": 70,
+     "snowCm": 1,
+     "wetDays": 8
+    },
+    {
+     "max": 24.2,
+     "min": 10.8,
+     "precip": 70,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 30,
+     "min": 16,
+     "precip": 15,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 32.5,
+     "min": 18.3,
+     "precip": 20,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 29.8,
+     "min": 16.3,
+     "precip": 27,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 24.4,
+     "min": 11.3,
+     "precip": 26,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 16.4,
+     "min": 5.2,
+     "precip": 65,
+     "snowCm": 2,
+     "wetDays": 8
+    },
+    {
+     "max": 9.9,
+     "min": -1.4,
+     "precip": 65,
+     "snowCm": 12,
+     "wetDays": 8
+    },
+    {
+     "max": 3.5,
+     "min": -6,
+     "precip": 40,
+     "snowCm": 20,
+     "wetDays": 8
+    }
+   ]
+  },
+  "jon-pervyi": {
+   "period": "2021–2025",
+   "gridElevation": 2036,
+   "months": [
+    {
+     "max": -3,
+     "min": -11.8,
+     "precip": 37,
+     "snowCm": 26,
+     "wetDays": 8
+    },
+    {
+     "max": -0.2,
+     "min": -9.4,
+     "precip": 74,
+     "snowCm": 32,
+     "wetDays": 11
+    },
+    {
+     "max": 5.3,
+     "min": -4.6,
+     "precip": 88,
+     "snowCm": 21,
+     "wetDays": 13
+    },
+    {
+     "max": 11.1,
+     "min": 0.5,
+     "precip": 94,
+     "snowCm": 3,
+     "wetDays": 13
+    },
+    {
+     "max": 17.2,
+     "min": 4.9,
+     "precip": 88,
+     "snowCm": 0,
+     "wetDays": 15
+    },
+    {
+     "max": 20.7,
+     "min": 8.6,
+     "precip": 89,
+     "snowCm": 0,
+     "wetDays": 15
+    },
+    {
+     "max": 24.2,
+     "min": 11.6,
+     "precip": 52,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 23.2,
+     "min": 10.5,
+     "precip": 45,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 20.9,
+     "min": 7,
+     "precip": 46,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 11.9,
+     "min": 0.3,
+     "precip": 90,
+     "snowCm": 2,
+     "wetDays": 11
+    },
+    {
+     "max": 3.5,
+     "min": -6.3,
+     "precip": 59,
+     "snowCm": 23,
+     "wetDays": 7
+    },
+    {
+     "max": -1.8,
+     "min": -10.4,
+     "precip": 54,
+     "snowCm": 32,
+     "wetDays": 8
+    }
+   ]
+  },
+  "almaly": {
+   "period": "2021–2025",
+   "gridElevation": 2100,
+   "months": [
+    {
+     "max": -0.6,
+     "min": -13.7,
+     "precip": 30,
+     "snowCm": 20,
+     "wetDays": 6
+    },
+    {
+     "max": 1,
+     "min": -11.3,
+     "precip": 62,
+     "snowCm": 37,
+     "wetDays": 10
+    },
+    {
+     "max": 5.9,
+     "min": -6,
+     "precip": 81,
+     "snowCm": 28,
+     "wetDays": 13
+    },
+    {
+     "max": 11.7,
+     "min": -1,
+     "precip": 112,
+     "snowCm": 2,
+     "wetDays": 14
+    },
+    {
+     "max": 16.6,
+     "min": 3.6,
+     "precip": 140,
+     "snowCm": 0,
+     "wetDays": 19
+    },
+    {
+     "max": 19.8,
+     "min": 7.2,
+     "precip": 75,
+     "snowCm": 0,
+     "wetDays": 17
+    },
+    {
+     "max": 23,
+     "min": 10,
+     "precip": 43,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 22.1,
+     "min": 8.9,
+     "precip": 37,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 19.9,
+     "min": 5.1,
+     "precip": 31,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 12.5,
+     "min": -0.8,
+     "precip": 69,
+     "snowCm": 3,
+     "wetDays": 10
+    },
+    {
+     "max": 6,
+     "min": -7.5,
+     "precip": 47,
+     "snowCm": 20,
+     "wetDays": 6
+    },
+    {
+     "max": 0.9,
+     "min": -11.9,
+     "precip": 46,
+     "snowCm": 31,
+     "wetDays": 7
+    }
+   ]
+  },
+  "natsionalnoye": {
+   "period": "2021–2025",
+   "gridElevation": 669,
+   "months": [
+    {
+     "max": 2,
+     "min": -7.8,
+     "precip": 30,
+     "snowCm": 17,
+     "wetDays": 7
+    },
+    {
+     "max": 6,
+     "min": -5.4,
+     "precip": 42,
+     "snowCm": 20,
+     "wetDays": 8
+    },
+    {
+     "max": 12.9,
+     "min": 0.7,
+     "precip": 97,
+     "snowCm": 13,
+     "wetDays": 13
+    },
+    {
+     "max": 20,
+     "min": 6.8,
+     "precip": 58,
+     "snowCm": 2,
+     "wetDays": 8
+    },
+    {
+     "max": 24.8,
+     "min": 11.6,
+     "precip": 65,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 30.9,
+     "min": 16.5,
+     "precip": 16,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 33.5,
+     "min": 19.5,
+     "precip": 12,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 31.1,
+     "min": 17.6,
+     "precip": 20,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 25.5,
+     "min": 12.2,
+     "precip": 28,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 17.2,
+     "min": 5.8,
+     "precip": 61,
+     "snowCm": 1,
+     "wetDays": 8
+    },
+    {
+     "max": 10.8,
+     "min": -0.1,
+     "precip": 58,
+     "snowCm": 9,
+     "wetDays": 8
+    },
+    {
+     "max": 3.9,
+     "min": -5.4,
+     "precip": 41,
+     "snowCm": 18,
+     "wetDays": 8
+    }
+   ]
+  },
+  "jolgolot": {
+   "period": "2021–2025",
+   "gridElevation": 1786,
+   "months": [
+    {
+     "max": -2,
+     "min": -9.9,
+     "precip": 27,
+     "snowCm": 19,
+     "wetDays": 5
+    },
+    {
+     "max": -0.6,
+     "min": -8.8,
+     "precip": 33,
+     "snowCm": 23,
+     "wetDays": 6
+    },
+    {
+     "max": 5.8,
+     "min": -3.8,
+     "precip": 64,
+     "snowCm": 36,
+     "wetDays": 11
+    },
+    {
+     "max": 12.8,
+     "min": 0.8,
+     "precip": 82,
+     "snowCm": 13,
+     "wetDays": 11
+    },
+    {
+     "max": 17.1,
+     "min": 6.2,
+     "precip": 134,
+     "snowCm": 10,
+     "wetDays": 15
+    },
+    {
+     "max": 20.1,
+     "min": 9.9,
+     "precip": 95,
+     "snowCm": 0,
+     "wetDays": 16
+    },
+    {
+     "max": 23.2,
+     "min": 12.7,
+     "precip": 74,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 22.1,
+     "min": 11.3,
+     "precip": 67,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 19.2,
+     "min": 7.7,
+     "precip": 99,
+     "snowCm": 5,
+     "wetDays": 12
+    },
+    {
+     "max": 11.7,
+     "min": 1,
+     "precip": 77,
+     "snowCm": 23,
+     "wetDays": 10
+    },
+    {
+     "max": 4.2,
+     "min": -4.6,
+     "precip": 51,
+     "snowCm": 34,
+     "wetDays": 8
+    },
+    {
+     "max": -1.2,
+     "min": -8.6,
+     "precip": 41,
+     "snowCm": 29,
+     "wetDays": 6
+    }
+   ]
+  },
+  "aksay": {
+   "period": "2021–2025",
+   "gridElevation": 1836,
+   "months": [
+    {
+     "max": -1.3,
+     "min": -7,
+     "precip": 16,
+     "snowCm": 11,
+     "wetDays": 4
+    },
+    {
+     "max": -0.7,
+     "min": -5.8,
+     "precip": 22,
+     "snowCm": 15,
+     "wetDays": 6
+    },
+    {
+     "max": 4,
+     "min": -1.3,
+     "precip": 38,
+     "snowCm": 20,
+     "wetDays": 9
+    },
+    {
+     "max": 10.4,
+     "min": 3.7,
+     "precip": 61,
+     "snowCm": 7,
+     "wetDays": 10
+    },
+    {
+     "max": 15.5,
+     "min": 8.3,
+     "precip": 108,
+     "snowCm": 0,
+     "wetDays": 15
+    },
+    {
+     "max": 19.1,
+     "min": 11.7,
+     "precip": 126,
+     "snowCm": 0,
+     "wetDays": 16
+    },
+    {
+     "max": 22,
+     "min": 14.5,
+     "precip": 94,
+     "snowCm": 0,
+     "wetDays": 14
+    },
+    {
+     "max": 20.7,
+     "min": 13,
+     "precip": 100,
+     "snowCm": 0,
+     "wetDays": 14
+    },
+    {
+     "max": 17.6,
+     "min": 9.7,
+     "precip": 86,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 11,
+     "min": 4.2,
+     "precip": 93,
+     "snowCm": 8,
+     "wetDays": 13
+    },
+    {
+     "max": 5.1,
+     "min": -0.4,
+     "precip": 26,
+     "snowCm": 10,
+     "wetDays": 6
+    },
+    {
+     "max": 0.3,
+     "min": -4.9,
+     "precip": 13,
+     "snowCm": 9,
+     "wetDays": 5
+    }
+   ]
+  },
+  "uzbek-abad": {
+   "period": "2021–2025",
+   "gridElevation": 707,
+   "months": [
+    {
+     "max": 5.2,
+     "min": -5.6,
+     "precip": 32,
+     "snowCm": 11,
+     "wetDays": 6
+    },
+    {
+     "max": 8.8,
+     "min": -3,
+     "precip": 49,
+     "snowCm": 13,
+     "wetDays": 8
+    },
+    {
+     "max": 14.8,
+     "min": 2.1,
+     "precip": 107,
+     "snowCm": 4,
+     "wetDays": 13
+    },
+    {
+     "max": 21.1,
+     "min": 7.7,
+     "precip": 82,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 25.4,
+     "min": 12.4,
+     "precip": 78,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 30.6,
+     "min": 16.5,
+     "precip": 25,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 32.9,
+     "min": 18.7,
+     "precip": 17,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 31.4,
+     "min": 17.4,
+     "precip": 10,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 27.3,
+     "min": 13,
+     "precip": 29,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 19.5,
+     "min": 7.3,
+     "precip": 67,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 13.1,
+     "min": 1,
+     "precip": 52,
+     "snowCm": 1,
+     "wetDays": 6
+    },
+    {
+     "max": 5.8,
+     "min": -4,
+     "precip": 54,
+     "snowCm": 18,
+     "wetDays": 8
+    }
+   ]
+  },
+  "vedene": {
+   "period": "2021–2025",
+   "gridElevation": 1791,
+   "months": [
+    {
+     "max": 0.9,
+     "min": -10,
+     "precip": 37,
+     "snowCm": 23,
+     "wetDays": 8
+    },
+    {
+     "max": 2.4,
+     "min": -7.3,
+     "precip": 63,
+     "snowCm": 29,
+     "wetDays": 10
+    },
+    {
+     "max": 7.2,
+     "min": -2.7,
+     "precip": 108,
+     "snowCm": 21,
+     "wetDays": 16
+    },
+    {
+     "max": 13.7,
+     "min": 2.8,
+     "precip": 136,
+     "snowCm": 2,
+     "wetDays": 15
+    },
+    {
+     "max": 18,
+     "min": 7.3,
+     "precip": 135,
+     "snowCm": 0,
+     "wetDays": 20
+    },
+    {
+     "max": 22.2,
+     "min": 11.2,
+     "precip": 73,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 25.1,
+     "min": 13.8,
+     "precip": 36,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 23.5,
+     "min": 12.5,
+     "precip": 31,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 20.7,
+     "min": 8.9,
+     "precip": 27,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 13.6,
+     "min": 2.7,
+     "precip": 84,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 7.8,
+     "min": -3.5,
+     "precip": 60,
+     "snowCm": 12,
+     "wetDays": 8
+    },
+    {
+     "max": 2.7,
+     "min": -7.8,
+     "precip": 57,
+     "snowCm": 28,
+     "wetDays": 9
+    }
+   ]
+  },
+  "ortosu": {
+   "period": "2021–2025",
+   "gridElevation": 1581,
+   "months": [
+    {
+     "max": 1.3,
+     "min": -4.3,
+     "precip": 42,
+     "snowCm": 18,
+     "wetDays": 9
+    },
+    {
+     "max": 2.7,
+     "min": -4,
+     "precip": 64,
+     "snowCm": 27,
+     "wetDays": 11
+    },
+    {
+     "max": 8.2,
+     "min": 0.5,
+     "precip": 117,
+     "snowCm": 13,
+     "wetDays": 13
+    },
+    {
+     "max": 15.2,
+     "min": 6.3,
+     "precip": 70,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 19.9,
+     "min": 10.7,
+     "precip": 95,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 25.1,
+     "min": 14.9,
+     "precip": 22,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 27.6,
+     "min": 17.7,
+     "precip": 16,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 25.6,
+     "min": 15.9,
+     "precip": 20,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 21.4,
+     "min": 12.3,
+     "precip": 16,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 13.6,
+     "min": 6.2,
+     "precip": 80,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 8.4,
+     "min": 1.3,
+     "precip": 47,
+     "snowCm": 3,
+     "wetDays": 6
+    },
+    {
+     "max": 2.7,
+     "min": -3,
+     "precip": 51,
+     "snowCm": 24,
+     "wetDays": 9
+    }
+   ]
+  },
+  "jiyde": {
+   "period": "2021–2025",
+   "gridElevation": 1275,
+   "months": [
+    {
+     "max": 3.6,
+     "min": -5.7,
+     "precip": 43,
+     "snowCm": 27,
+     "wetDays": 6
+    },
+    {
+     "max": 5.4,
+     "min": -3.6,
+     "precip": 62,
+     "snowCm": 30,
+     "wetDays": 9
+    },
+    {
+     "max": 11.4,
+     "min": 1.4,
+     "precip": 138,
+     "snowCm": 23,
+     "wetDays": 14
+    },
+    {
+     "max": 17.6,
+     "min": 7.2,
+     "precip": 132,
+     "snowCm": 2,
+     "wetDays": 12
+    },
+    {
+     "max": 21.5,
+     "min": 11.2,
+     "precip": 129,
+     "snowCm": 0,
+     "wetDays": 14
+    },
+    {
+     "max": 26.1,
+     "min": 15.3,
+     "precip": 56,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 29,
+     "min": 17.8,
+     "precip": 34,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 27.4,
+     "min": 16.4,
+     "precip": 13,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 23.9,
+     "min": 12.6,
+     "precip": 31,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 16.5,
+     "min": 6.5,
+     "precip": 75,
+     "snowCm": 3,
+     "wetDays": 8
+    },
+    {
+     "max": 10.8,
+     "min": 0.6,
+     "precip": 63,
+     "snowCm": 16,
+     "wetDays": 6
+    },
+    {
+     "max": 4.6,
+     "min": -3.9,
+     "precip": 59,
+     "snowCm": 32,
+     "wetDays": 7
+    }
+   ]
+  },
+  "altyn-kyya": {
+   "period": "2021–2025",
+   "gridElevation": 1289,
+   "months": [
+    {
+     "max": 3.8,
+     "min": -7.2,
+     "precip": 53,
+     "snowCm": 34,
+     "wetDays": 7
+    },
+    {
+     "max": 4.9,
+     "min": -5.7,
+     "precip": 81,
+     "snowCm": 41,
+     "wetDays": 9
+    },
+    {
+     "max": 10.5,
+     "min": -0.7,
+     "precip": 160,
+     "snowCm": 38,
+     "wetDays": 15
+    },
+    {
+     "max": 17.3,
+     "min": 4.3,
+     "precip": 140,
+     "snowCm": 3,
+     "wetDays": 14
+    },
+    {
+     "max": 21.3,
+     "min": 8.3,
+     "precip": 116,
+     "snowCm": 0,
+     "wetDays": 15
+    },
+    {
+     "max": 25.7,
+     "min": 11.9,
+     "precip": 36,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 28.7,
+     "min": 14.6,
+     "precip": 39,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 27.3,
+     "min": 13.3,
+     "precip": 31,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 23.9,
+     "min": 9.4,
+     "precip": 31,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 16.8,
+     "min": 4.1,
+     "precip": 99,
+     "snowCm": 5,
+     "wetDays": 10
+    },
+    {
+     "max": 11.1,
+     "min": -1.6,
+     "precip": 90,
+     "snowCm": 26,
+     "wetDays": 8
+    },
+    {
+     "max": 5.1,
+     "min": -5.8,
+     "precip": 79,
+     "snowCm": 46,
+     "wetDays": 9
+    }
+   ]
+  },
+  "lenin-jol": {
+   "period": "2021–2025",
+   "gridElevation": 689,
+   "months": [
+    {
+     "max": 5.6,
+     "min": -4.4,
+     "precip": 22,
+     "snowCm": 7,
+     "wetDays": 6
+    },
+    {
+     "max": 9.3,
+     "min": -0.9,
+     "precip": 37,
+     "snowCm": 9,
+     "wetDays": 7
+    },
+    {
+     "max": 15.1,
+     "min": 4,
+     "precip": 77,
+     "snowCm": 3,
+     "wetDays": 11
+    },
+    {
+     "max": 21.9,
+     "min": 10.4,
+     "precip": 52,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 26.7,
+     "min": 15.2,
+     "precip": 65,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 32.4,
+     "min": 20.1,
+     "precip": 19,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 35.2,
+     "min": 22.4,
+     "precip": 14,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 33.4,
+     "min": 20.4,
+     "precip": 10,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 28.7,
+     "min": 15.4,
+     "precip": 15,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 19.7,
+     "min": 8.8,
+     "precip": 51,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 13,
+     "min": 2.4,
+     "precip": 38,
+     "snowCm": 1,
+     "wetDays": 5
+    },
+    {
+     "max": 5.8,
+     "min": -2.9,
+     "precip": 41,
+     "snowCm": 15,
+     "wetDays": 7
+    }
+   ]
+  },
+  "khojayar": {
+   "period": "2021–2025",
+   "gridElevation": 1782,
+   "months": [
+    {
+     "max": -1.4,
+     "min": -9.4,
+     "precip": 18,
+     "snowCm": 12,
+     "wetDays": 5
+    },
+    {
+     "max": -0.3,
+     "min": -7.9,
+     "precip": 18,
+     "snowCm": 12,
+     "wetDays": 5
+    },
+    {
+     "max": 4.7,
+     "min": -3.1,
+     "precip": 47,
+     "snowCm": 21,
+     "wetDays": 9
+    },
+    {
+     "max": 11,
+     "min": 1.3,
+     "precip": 43,
+     "snowCm": 4,
+     "wetDays": 8
+    },
+    {
+     "max": 15.6,
+     "min": 6.7,
+     "precip": 72,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 19,
+     "min": 10.5,
+     "precip": 72,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 21.9,
+     "min": 13.2,
+     "precip": 73,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 20.5,
+     "min": 12.1,
+     "precip": 100,
+     "snowCm": 0,
+     "wetDays": 15
+    },
+    {
+     "max": 17.7,
+     "min": 8.8,
+     "precip": 93,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 11.5,
+     "min": 2.7,
+     "precip": 93,
+     "snowCm": 8,
+     "wetDays": 11
+    },
+    {
+     "max": 4.6,
+     "min": -3.7,
+     "precip": 57,
+     "snowCm": 27,
+     "wetDays": 7
+    },
+    {
+     "max": -0.1,
+     "min": -7.5,
+     "precip": 31,
+     "snowCm": 21,
+     "wetDays": 5
+    }
+   ]
+  },
+  "orto-say": {
+   "period": "2021–2025",
+   "gridElevation": 931,
+   "months": [
+    {
+     "max": 4.1,
+     "min": -3.4,
+     "precip": 19,
+     "snowCm": 11,
+     "wetDays": 5
+    },
+    {
+     "max": 5.6,
+     "min": -2.6,
+     "precip": 33,
+     "snowCm": 11,
+     "wetDays": 8
+    },
+    {
+     "max": 10.9,
+     "min": 1.7,
+     "precip": 84,
+     "snowCm": 7,
+     "wetDays": 13
+    },
+    {
+     "max": 18.4,
+     "min": 8.3,
+     "precip": 77,
+     "snowCm": 1,
+     "wetDays": 9
+    },
+    {
+     "max": 22.9,
+     "min": 12.3,
+     "precip": 81,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 29,
+     "min": 17.2,
+     "precip": 23,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 31.4,
+     "min": 20,
+     "precip": 22,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 28.7,
+     "min": 18.1,
+     "precip": 29,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 23.5,
+     "min": 13.7,
+     "precip": 39,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 15.7,
+     "min": 7.3,
+     "precip": 50,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 10.7,
+     "min": 1.9,
+     "precip": 47,
+     "snowCm": 6,
+     "wetDays": 8
+    },
+    {
+     "max": 5.2,
+     "min": -2.4,
+     "precip": 29,
+     "snowCm": 10,
+     "wetDays": 7
+    }
+   ]
+  },
+  "uzunbulak": {
+   "period": "2021–2025",
+   "gridElevation": 2291,
+   "months": [
+    {
+     "max": -1.7,
+     "min": -14.4,
+     "precip": 11,
+     "snowCm": 7,
+     "wetDays": 4
+    },
+    {
+     "max": -0.6,
+     "min": -13.1,
+     "precip": 19,
+     "snowCm": 11,
+     "wetDays": 7
+    },
+    {
+     "max": 4.4,
+     "min": -6.8,
+     "precip": 37,
+     "snowCm": 14,
+     "wetDays": 9
+    },
+    {
+     "max": 11.4,
+     "min": -2,
+     "precip": 46,
+     "snowCm": 2,
+     "wetDays": 9
+    },
+    {
+     "max": 16.2,
+     "min": 2.6,
+     "precip": 82,
+     "snowCm": 0,
+     "wetDays": 15
+    },
+    {
+     "max": 18.7,
+     "min": 6.3,
+     "precip": 86,
+     "snowCm": 0,
+     "wetDays": 18
+    },
+    {
+     "max": 22.3,
+     "min": 9.1,
+     "precip": 65,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 21.5,
+     "min": 7.8,
+     "precip": 56,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 18.5,
+     "min": 4.3,
+     "precip": 43,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 10.2,
+     "min": -2.1,
+     "precip": 41,
+     "snowCm": 4,
+     "wetDays": 8
+    },
+    {
+     "max": 4.4,
+     "min": -6.8,
+     "precip": 18,
+     "snowCm": 8,
+     "wetDays": 5
+    },
+    {
+     "max": -0.7,
+     "min": -12.1,
+     "precip": 10,
+     "snowCm": 7,
+     "wetDays": 3
+    }
+   ]
+  },
+  "itagar": {
+   "period": "2021–2025",
+   "gridElevation": 1179,
+   "months": [
+    {
+     "max": 2.8,
+     "min": -4,
+     "precip": 47,
+     "snowCm": 13,
+     "wetDays": 8
+    },
+    {
+     "max": 4.8,
+     "min": -2.6,
+     "precip": 61,
+     "snowCm": 12,
+     "wetDays": 9
+    },
+    {
+     "max": 10.1,
+     "min": 1.2,
+     "precip": 123,
+     "snowCm": 7,
+     "wetDays": 15
+    },
+    {
+     "max": 17.7,
+     "min": 6.3,
+     "precip": 97,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 21.8,
+     "min": 10.4,
+     "precip": 118,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 25.8,
+     "min": 13.9,
+     "precip": 24,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 28.4,
+     "min": 16.8,
+     "precip": 28,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 27.4,
+     "min": 15.6,
+     "precip": 34,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 23.8,
+     "min": 12.3,
+     "precip": 34,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 16.5,
+     "min": 6.6,
+     "precip": 98,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 10.9,
+     "min": 1,
+     "precip": 57,
+     "snowCm": 2,
+     "wetDays": 7
+    },
+    {
+     "max": 5.4,
+     "min": -2.5,
+     "precip": 47,
+     "snowCm": 12,
+     "wetDays": 8
+    }
+   ]
+  },
+  "shamal-terek": {
+   "period": "2021–2025",
+   "gridElevation": 1294,
+   "months": [
+    {
+     "max": 3.7,
+     "min": -8,
+     "precip": 42,
+     "snowCm": 27,
+     "wetDays": 6
+    },
+    {
+     "max": 5.1,
+     "min": -5.5,
+     "precip": 58,
+     "snowCm": 28,
+     "wetDays": 8
+    },
+    {
+     "max": 11.6,
+     "min": -0.4,
+     "precip": 114,
+     "snowCm": 24,
+     "wetDays": 12
+    },
+    {
+     "max": 17.8,
+     "min": 5.5,
+     "precip": 102,
+     "snowCm": 2,
+     "wetDays": 11
+    },
+    {
+     "max": 21.5,
+     "min": 10,
+     "precip": 87,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 26.2,
+     "min": 14.1,
+     "precip": 34,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 29.2,
+     "min": 16.7,
+     "precip": 21,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 27.5,
+     "min": 15.3,
+     "precip": 12,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 24,
+     "min": 11,
+     "precip": 16,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 16.9,
+     "min": 5.3,
+     "precip": 65,
+     "snowCm": 4,
+     "wetDays": 7
+    },
+    {
+     "max": 11,
+     "min": -1.2,
+     "precip": 63,
+     "snowCm": 16,
+     "wetDays": 6
+    },
+    {
+     "max": 5,
+     "min": -5.7,
+     "precip": 57,
+     "snowCm": 31,
+     "wetDays": 7
+    }
+   ]
+  },
+  "kuturgan": {
+   "period": "2021–2025",
+   "gridElevation": 1303,
+   "months": [
+    {
+     "max": 3.3,
+     "min": -7.5,
+     "precip": 47,
+     "snowCm": 21,
+     "wetDays": 6
+    },
+    {
+     "max": 5.1,
+     "min": -5.1,
+     "precip": 60,
+     "snowCm": 20,
+     "wetDays": 9
+    },
+    {
+     "max": 11,
+     "min": 0,
+     "precip": 132,
+     "snowCm": 11,
+     "wetDays": 13
+    },
+    {
+     "max": 17.4,
+     "min": 5.7,
+     "precip": 119,
+     "snowCm": 2,
+     "wetDays": 12
+    },
+    {
+     "max": 21.2,
+     "min": 10.1,
+     "precip": 111,
+     "snowCm": 0,
+     "wetDays": 15
+    },
+    {
+     "max": 25.7,
+     "min": 14.1,
+     "precip": 48,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 29,
+     "min": 16.7,
+     "precip": 34,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 27.6,
+     "min": 15.5,
+     "precip": 15,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 24.2,
+     "min": 11.4,
+     "precip": 23,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 16.8,
+     "min": 5.5,
+     "precip": 76,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 10.8,
+     "min": -0.8,
+     "precip": 68,
+     "snowCm": 6,
+     "wetDays": 7
+    },
+    {
+     "max": 4.6,
+     "min": -5.3,
+     "precip": 60,
+     "snowCm": 24,
+     "wetDays": 7
+    }
+   ]
+  },
+  "pyldyrak": {
+   "period": "2021–2025",
+   "gridElevation": 853,
+   "months": [
+    {
+     "max": 6,
+     "min": -1.4,
+     "precip": 13,
+     "snowCm": 2,
+     "wetDays": 5
+    },
+    {
+     "max": 8.7,
+     "min": 0.4,
+     "precip": 33,
+     "snowCm": 3,
+     "wetDays": 6
+    },
+    {
+     "max": 14.3,
+     "min": 4.7,
+     "precip": 60,
+     "snowCm": 1,
+     "wetDays": 9
+    },
+    {
+     "max": 21.3,
+     "min": 10.1,
+     "precip": 60,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 26.6,
+     "min": 14.6,
+     "precip": 54,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 32.5,
+     "min": 18.8,
+     "precip": 20,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 35,
+     "min": 21.8,
+     "precip": 14,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 32.9,
+     "min": 20.1,
+     "precip": 6,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 28.2,
+     "min": 16.2,
+     "precip": 12,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 19.3,
+     "min": 9.7,
+     "precip": 47,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 12.7,
+     "min": 4.2,
+     "precip": 34,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 6.9,
+     "min": 0,
+     "precip": 25,
+     "snowCm": 3,
+     "wetDays": 6
+    }
+   ]
+  },
+  "uchbay": {
+   "period": "2021–2025",
+   "gridElevation": 1284,
+   "months": [
+    {
+     "max": 3.9,
+     "min": -4.4,
+     "precip": 24,
+     "snowCm": 13,
+     "wetDays": 6
+    },
+    {
+     "max": 6.1,
+     "min": -2.9,
+     "precip": 41,
+     "snowCm": 16,
+     "wetDays": 8
+    },
+    {
+     "max": 11.7,
+     "min": 1.2,
+     "precip": 81,
+     "snowCm": 11,
+     "wetDays": 13
+    },
+    {
+     "max": 18,
+     "min": 6.5,
+     "precip": 70,
+     "snowCm": 1,
+     "wetDays": 12
+    },
+    {
+     "max": 22.3,
+     "min": 10.6,
+     "precip": 77,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 27.9,
+     "min": 14.6,
+     "precip": 29,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 30.6,
+     "min": 17.4,
+     "precip": 17,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 28.6,
+     "min": 15.9,
+     "precip": 8,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 24.7,
+     "min": 11.9,
+     "precip": 13,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 16.7,
+     "min": 6.1,
+     "precip": 49,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 10.8,
+     "min": 0.7,
+     "precip": 36,
+     "snowCm": 3,
+     "wetDays": 5
+    },
+    {
+     "max": 5.1,
+     "min": -2.9,
+     "precip": 34,
+     "snowCm": 14,
+     "wetDays": 7
+    }
+   ]
+  },
+  "tokoy": {
+   "period": "2021–2025",
+   "gridElevation": 911,
+   "months": [
+    {
+     "max": 4.7,
+     "min": -2,
+     "precip": 26,
+     "snowCm": 2,
+     "wetDays": 6
+    },
+    {
+     "max": 7.1,
+     "min": 0,
+     "precip": 40,
+     "snowCm": 2,
+     "wetDays": 9
+    },
+    {
+     "max": 12.6,
+     "min": 4.3,
+     "precip": 66,
+     "snowCm": 1,
+     "wetDays": 10
+    },
+    {
+     "max": 20.3,
+     "min": 10.2,
+     "precip": 62,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 26,
+     "min": 15,
+     "precip": 63,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 32,
+     "min": 19.7,
+     "precip": 23,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 34.3,
+     "min": 22.6,
+     "precip": 19,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 32.3,
+     "min": 21.1,
+     "precip": 15,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 27.6,
+     "min": 16.5,
+     "precip": 10,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 18.2,
+     "min": 9.5,
+     "precip": 41,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 11.4,
+     "min": 3.7,
+     "precip": 40,
+     "snowCm": 0,
+     "wetDays": 6
+    },
+    {
+     "max": 6.1,
+     "min": -0.3,
+     "precip": 31,
+     "snowCm": 1,
+     "wetDays": 6
+    }
+   ]
+  },
+  "gulcha": {
+   "period": "2021–2025",
+   "gridElevation": 1545,
+   "months": [
+    {
+     "max": 2.5,
+     "min": -9.8,
+     "precip": 31,
+     "snowCm": 17,
+     "wetDays": 7
+    },
+    {
+     "max": 4.5,
+     "min": -7.7,
+     "precip": 64,
+     "snowCm": 18,
+     "wetDays": 10
+    },
+    {
+     "max": 9.3,
+     "min": -2.6,
+     "precip": 86,
+     "snowCm": 8,
+     "wetDays": 15
+    },
+    {
+     "max": 16,
+     "min": 2.6,
+     "precip": 124,
+     "snowCm": 1,
+     "wetDays": 15
+    },
+    {
+     "max": 20.5,
+     "min": 6.6,
+     "precip": 131,
+     "snowCm": 0,
+     "wetDays": 19
+    },
+    {
+     "max": 23.9,
+     "min": 10.1,
+     "precip": 69,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 27.1,
+     "min": 13,
+     "precip": 41,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 26,
+     "min": 12,
+     "precip": 24,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 23.6,
+     "min": 8,
+     "precip": 23,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 16.4,
+     "min": 2.4,
+     "precip": 71,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 9.8,
+     "min": -3.2,
+     "precip": 52,
+     "snowCm": 5,
+     "wetDays": 7
+    },
+    {
+     "max": 3.9,
+     "min": -8.6,
+     "precip": 53,
+     "snowCm": 17,
+     "wetDays": 8
+    }
+   ]
+  },
+  "chirlykty": {
+   "period": "2021–2025",
+   "gridElevation": 2752,
+   "months": [
+    {
+     "max": -7.6,
+     "min": -23,
+     "precip": 18,
+     "snowCm": 12,
+     "wetDays": 5
+    },
+    {
+     "max": -5.4,
+     "min": -19.6,
+     "precip": 32,
+     "snowCm": 23,
+     "wetDays": 8
+    },
+    {
+     "max": -0.2,
+     "min": -13.5,
+     "precip": 42,
+     "snowCm": 25,
+     "wetDays": 10
+    },
+    {
+     "max": 5.9,
+     "min": -7.3,
+     "precip": 54,
+     "snowCm": 16,
+     "wetDays": 12
+    },
+    {
+     "max": 12.6,
+     "min": -1.3,
+     "precip": 95,
+     "snowCm": 2,
+     "wetDays": 15
+    },
+    {
+     "max": 15.2,
+     "min": 2.7,
+     "precip": 96,
+     "snowCm": 0,
+     "wetDays": 18
+    },
+    {
+     "max": 19.3,
+     "min": 5.8,
+     "precip": 55,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 18.5,
+     "min": 4.6,
+     "precip": 44,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 15.4,
+     "min": 0.5,
+     "precip": 35,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 6.5,
+     "min": -6.3,
+     "precip": 36,
+     "snowCm": 11,
+     "wetDays": 7
+    },
+    {
+     "max": -1.3,
+     "min": -15.9,
+     "precip": 27,
+     "snowCm": 17,
+     "wetDays": 7
+    },
+    {
+     "max": -6.7,
+     "min": -21.2,
+     "precip": 21,
+     "snowCm": 14,
+     "wetDays": 5
+    }
+   ]
+  },
+  "akshar": {
+   "period": "2021–2025",
+   "gridElevation": 1067,
+   "months": [
+    {
+     "max": 4.9,
+     "min": -3.2,
+     "precip": 19,
+     "snowCm": 5,
+     "wetDays": 5
+    },
+    {
+     "max": 7.4,
+     "min": -1,
+     "precip": 36,
+     "snowCm": 5,
+     "wetDays": 8
+    },
+    {
+     "max": 12.8,
+     "min": 3,
+     "precip": 72,
+     "snowCm": 3,
+     "wetDays": 13
+    },
+    {
+     "max": 19.2,
+     "min": 8,
+     "precip": 78,
+     "snowCm": 0,
+     "wetDays": 12
+    },
+    {
+     "max": 24.1,
+     "min": 12.2,
+     "precip": 85,
+     "snowCm": 0,
+     "wetDays": 15
+    },
+    {
+     "max": 29.9,
+     "min": 16.1,
+     "precip": 46,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 32.7,
+     "min": 19.4,
+     "precip": 25,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 30.8,
+     "min": 18,
+     "precip": 12,
+     "snowCm": 0,
+     "wetDays": 4
+    },
+    {
+     "max": 26.3,
+     "min": 14,
+     "precip": 13,
+     "snowCm": 0,
+     "wetDays": 2
+    },
+    {
+     "max": 17.7,
+     "min": 7.6,
+     "precip": 51,
+     "snowCm": 0,
+     "wetDays": 9
+    },
+    {
+     "max": 11.6,
+     "min": 2.4,
+     "precip": 34,
+     "snowCm": 0,
+     "wetDays": 5
+    },
+    {
+     "max": 6,
+     "min": -1.6,
+     "precip": 32,
+     "snowCm": 7,
+     "wetDays": 7
+    }
+   ]
+  },
+  "jargylchakty": {
+   "period": "2021–2025",
+   "gridElevation": 1367,
+   "months": [
+    {
+     "max": 0.5,
+     "min": -6.8,
+     "precip": 56,
+     "snowCm": 24,
+     "wetDays": 8
+    },
+    {
+     "max": 2.4,
+     "min": -4.9,
+     "precip": 79,
+     "snowCm": 26,
+     "wetDays": 10
+    },
+    {
+     "max": 7.4,
+     "min": -0.3,
+     "precip": 161,
+     "snowCm": 16,
+     "wetDays": 15
+    },
+    {
+     "max": 15.6,
+     "min": 4.7,
+     "precip": 94,
+     "snowCm": 1,
+     "wetDays": 13
+    },
+    {
+     "max": 20.2,
+     "min": 9.8,
+     "precip": 183,
+     "snowCm": 0,
+     "wetDays": 14
+    },
+    {
+     "max": 23.8,
+     "min": 12.9,
+     "precip": 47,
+     "snowCm": 0,
+     "wetDays": 8
+    },
+    {
+     "max": 26.4,
+     "min": 15.5,
+     "precip": 86,
+     "snowCm": 0,
+     "wetDays": 10
+    },
+    {
+     "max": 25.1,
+     "min": 14.1,
+     "precip": 71,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 22.2,
+     "min": 10.9,
+     "precip": 64,
+     "snowCm": 0,
+     "wetDays": 7
+    },
+    {
+     "max": 14.5,
+     "min": 5,
+     "precip": 158,
+     "snowCm": 0,
+     "wetDays": 13
+    },
+    {
+     "max": 7.7,
+     "min": -1,
+     "precip": 78,
+     "snowCm": 5,
+     "wetDays": 8
+    },
+    {
+     "max": 2.1,
+     "min": -5.3,
+     "precip": 66,
+     "snowCm": 22,
+     "wetDays": 10
+    }
+   ]
+  },
+  "chogon": {
+   "period": "2021–2025",
+   "gridElevation": 2302,
+   "months": [
+    {
+     "max": -1.3,
+     "min": -9.7,
+     "precip": 56,
+     "snowCm": 39,
+     "wetDays": 10
+    },
+    {
+     "max": -0.2,
+     "min": -8.2,
+     "precip": 109,
+     "snowCm": 69,
+     "wetDays": 15
+    },
+    {
+     "max": 4.1,
+     "min": -4.5,
+     "precip": 149,
+     "snowCm": 52,
+     "wetDays": 18
+    },
+    {
+     "max": 8.4,
+     "min": -0.3,
+     "precip": 165,
+     "snowCm": 8,
+     "wetDays": 17
+    },
+    {
+     "max": 12.4,
+     "min": 3,
+     "precip": 223,
+     "snowCm": 1,
+     "wetDays": 22
+    },
+    {
+     "max": 17.3,
+     "min": 6.6,
+     "precip": 230,
+     "snowCm": 0,
+     "wetDays": 26
+    },
+    {
+     "max": 20.1,
+     "min": 10.6,
+     "precip": 191,
+     "snowCm": 0,
+     "wetDays": 20
+    },
+    {
+     "max": 18.8,
+     "min": 9,
+     "precip": 149,
+     "snowCm": 0,
+     "wetDays": 20
+    },
+    {
+     "max": 16.5,
+     "min": 5.5,
+     "precip": 112,
+     "snowCm": 1,
+     "wetDays": 13
+    },
+    {
+     "max": 9.3,
+     "min": -0.7,
+     "precip": 161,
+     "snowCm": 10,
+     "wetDays": 17
+    },
+    {
+     "max": 3.9,
+     "min": -6,
+     "precip": 83,
+     "snowCm": 35,
+     "wetDays": 9
+    },
+    {
+     "max": 0,
+     "min": -9.1,
+     "precip": 64,
+     "snowCm": 41,
+     "wetDays": 11
+    }
+   ]
+  },
+  "predtechenka": {
+   "period": "2021–2025",
+   "gridElevation": 636,
+   "months": [
+    {
+     "max": 2.1,
+     "min": -8.7,
+     "precip": 28,
+     "snowCm": 15,
+     "wetDays": 6
+    },
+    {
+     "max": 6.1,
+     "min": -5.8,
+     "precip": 38,
+     "snowCm": 17,
+     "wetDays": 8
+    },
+    {
+     "max": 12.8,
+     "min": 0.2,
+     "precip": 94,
+     "snowCm": 11,
+     "wetDays": 14
+    },
+    {
+     "max": 20.2,
+     "min": 6.6,
+     "precip": 62,
+     "snowCm": 1,
+     "wetDays": 8
+    },
+    {
+     "max": 25.1,
+     "min": 11.9,
+     "precip": 63,
+     "snowCm": 0,
+     "wetDays": 11
+    },
+    {
+     "max": 31.4,
+     "min": 17,
+     "precip": 17,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 34.1,
+     "min": 19.9,
+     "precip": 13,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 31.7,
+     "min": 17.7,
+     "precip": 23,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 25.9,
+     "min": 12,
+     "precip": 29,
+     "snowCm": 0,
+     "wetDays": 3
+    },
+    {
+     "max": 17.4,
+     "min": 5.3,
+     "precip": 64,
+     "snowCm": 2,
+     "wetDays": 8
+    },
+    {
+     "max": 10.8,
+     "min": -0.6,
+     "precip": 58,
+     "snowCm": 7,
+     "wetDays": 8
+    },
+    {
+     "max": 3.8,
+     "min": -5.9,
+     "precip": 33,
+     "snowCm": 14,
+     "wetDays": 7
     }
    ]
   }

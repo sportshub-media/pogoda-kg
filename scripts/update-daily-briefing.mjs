@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { KYRGYZSTAN_CITIES } from '../src/js/config.js';
+import { ALL_LOCATIONS } from '../src/js/config.js';
 import { KYRGYZSTAN_PASSES } from '../src/js/passes-data.js';
 
 const cities = [
@@ -33,23 +33,23 @@ const brief = {
 const output = `// Generated at ${brief.generatedAt}; do not edit by hand.\nexport const DAILY_BRIEFING = ${JSON.stringify(brief, null, 2)};\n`;
 await writeFile(new URL('../src/js/daily-briefing-data.js', import.meta.url), output);
 
-// 7-day forecast for every city page. build.js renders it into the HTML so the
+// 7-day forecast for every city and village page. build.js renders it into the HTML so the
 // forecast can be read without JavaScript (SEO audit C2); the browser replaces it
 // with live data. Best-effort: on failure the previous snapshot is kept rather
 // than blocking the daily briefing.
 try {
   const snapshotParams = new URLSearchParams({
-    latitude: KYRGYZSTAN_CITIES.map(city => city.lat).join(','), longitude: KYRGYZSTAN_CITIES.map(city => city.lon).join(','),
+    latitude: ALL_LOCATIONS.map(city => city.lat).join(','), longitude: ALL_LOCATIONS.map(city => city.lon).join(','),
     daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max', forecast_days: '7', timezone: 'Asia/Bishkek'
   });
   const snapshotResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${snapshotParams}`);
   if (!snapshotResponse.ok) throw new Error(`Open-Meteo returned ${snapshotResponse.status}`);
   const snapshotJson = await snapshotResponse.json();
   const forecasts = Array.isArray(snapshotJson) ? snapshotJson : [snapshotJson];
-  if (forecasts.length !== KYRGYZSTAN_CITIES.length || forecasts.some(record => !record.daily?.time?.length)) throw new Error('Incomplete forecast data');
+  if (forecasts.length !== ALL_LOCATIONS.length || forecasts.some(record => !record.daily?.time?.length)) throw new Error('Incomplete forecast data');
   const snapshot = {
     generatedAt: brief.generatedAt,
-    cities: Object.fromEntries(KYRGYZSTAN_CITIES.map((city, index) => {
+    cities: Object.fromEntries(ALL_LOCATIONS.map((city, index) => {
       const daily = forecasts[index].daily;
       return [city.id, daily.time.map((date, day) => ({
         date, code: daily.weather_code[day],

@@ -140,6 +140,61 @@ export const KYRGYZSTAN_CITIES = [
   { id: "razzakov", name: "Razzakov", nativeName: "Раззаков", region: "Batken Region", regionKey: "batken", lat: 39.8389, lon: 69.5306, isCapital: false, population: "28,000", elevation: "1,328 m", image: "assets/images/generated/cities/razzakov.jpg" }
 ];
 
+// Villages and smaller settlements (coordinates and elevation from GeoNames). Each gets
+// its own forecast page like a city, but no photo and no hand-written FAQ: build.js
+// generates their FAQ from data. akaRu/akaEn: the other name the place is known by
+// (often its current official name where the listed one is the Soviet-era name).
+// Russian names are only nominative, so pages say "в селе X" instead of declining them.
+export const KYRGYZSTAN_VILLAGES = [
+  { id: "otukchu", name: "Otukchu", nativeName: "Өтүкчү", ruName: "Отукчу", region: "Batken Region", regionKey: "batken", lat: 40.1137, lon: 71.0927, elevation: "956 m", kind: "village" },
+  { id: "nichke-suu", name: "Nichke-Suu", nativeName: "Ничке-Суу", ruName: "Ничке-Суу", region: "Osh Region", regionKey: "osh", lat: 40.5356, lon: 73.7957, elevation: "1,610 m", kind: "village" },
+  { id: "tabylgany", name: "Tabylgany", nativeName: "Табылганы", ruName: "Табылганы", region: "Issyk-Kul Region", regionKey: "issykkul", lat: 42.7565, lon: 78.8061, elevation: "1,995 m", kind: "village" },
+  { id: "namatbek", name: "Namatbek", nativeName: "Наматбек", ruName: "Наматбек", region: "Talas Region", regionKey: "talas", lat: 42.5131, lon: 71.8728, elevation: "1,113 m", kind: "village" },
+  { id: "jiydeli", name: "Jiydeli", nativeName: "Жийдели", ruName: "Джийдели", region: "Osh Region", regionKey: "osh", lat: 40.6742, lon: 73.3898, elevation: "1,113 m", kind: "village" },
+  { id: "zeleny-gai", name: "Zeleny Gai", nativeName: "Зеленый Гай", ruName: "Зеленый Гай", akaRu: "Койсары", akaEn: "Koysary", region: "Issyk-Kul Region", regionKey: "issykkul", lat: 42.5504, lon: 78.1679, elevation: "1,622 m", kind: "village" },
+  { id: "shalba", name: "Shalba", nativeName: "Шалба", ruName: "Шалба", akaRu: "Тилекмат", akaEn: "Tilekmat", region: "Issyk-Kul Region", regionKey: "issykkul", lat: 42.4342, lon: 78.1542, elevation: "1,687 m", kind: "village" },
+  { id: "minbulak", name: "Minbulak", nativeName: "Миң-Булак", ruName: "Минбулак", region: "Issyk-Kul Region", regionKey: "issykkul", lat: 42.7282, lon: 78.5143, elevation: "1,648 m", kind: "village" },
+  { id: "kosh-korgon", name: "Kosh-Korgon", nativeName: "Кош-Коргон", ruName: "Кош-Коргон", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.0175, lon: 72.7893, elevation: "744 m", kind: "village" },
+  { id: "lama", name: "Lama", nativeName: "Лама", ruName: "Лама", region: "Naryn Region", regionKey: "naryn", lat: 42.0401, lon: 74.9132, elevation: "2,179 m", kind: "village" },
+  { id: "chaar-tash", name: "Chaar-Tash", nativeName: "Чаар-Таш", ruName: "Чаар-Таш", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.7392, lon: 71.0221, elevation: "1,658 m", kind: "village" },
+  { id: "aravan", name: "Aravan", nativeName: "Араван", ruName: "Араван", region: "Osh Region", regionKey: "osh", lat: 40.5161, lon: 72.4996, elevation: "760 m", kind: "village" },
+  { id: "khoshchan", name: "Khoshchan", nativeName: "Хошчан", ruName: "Хошчан", region: "Osh Region", regionKey: "osh", lat: 40.3502, lon: 72.6159, elevation: "1,086 m", kind: "village" },
+  { id: "svetlaya-polyana", name: "Svetlaya Polyana", nativeName: "Светлая Поляна", ruName: "Светлая Поляна", region: "Issyk-Kul Region", regionKey: "issykkul", lat: 42.3513, lon: 78.0674, elevation: "1,837 m", kind: "village" },
+  { id: "jenish", name: "Jenish", nativeName: "Жеңиш", ruName: "Жениш", akaRu: "Чычкан", akaEn: "Chychkan", region: "Issyk-Kul Region", regionKey: "issykkul", lat: 42.2748, lon: 77.7852, elevation: "1,643 m", kind: "village" },
+  { id: "neldy", name: "Neldy", nativeName: "Нельды", ruName: "Нельды", region: "Talas Region", regionKey: "talas", lat: 42.6221, lon: 72.0826, elevation: "1,366 m", kind: "village" },
+  { id: "imeni-frunze", name: "Imeni Frunze", nativeName: "Фрунзе атындагы", ruName: "Имени Фрунзе", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.65, lon: 72.6667, elevation: "1,429 m", kind: "village" },
+  { id: "fedorovka", name: "Fedorovka", nativeName: "Федоровка", ruName: "Федоровка", region: "Chuy Region", regionKey: "chuy", lat: 42.8528, lon: 73.8835, elevation: "734 m", kind: "village" },
+  { id: "jon-pervyi", name: "Jon Pervyi", nativeName: "Джон Первый", ruName: "Джон Первый", akaRu: "Чоң-Жон", akaEn: "Chong-Jon", region: "Osh Region", regionKey: "osh", lat: 40.4313, lon: 74.0895, elevation: "2,032 m", kind: "village" },
+  { id: "almaly", name: "Almaly", nativeName: "Алмалы", ruName: "Алмалы", region: "Osh Region", regionKey: "osh", lat: 40.2433, lon: 73.5993, elevation: "2,102 m", kind: "village" },
+  { id: "natsionalnoye", name: "Natsionalnoye", nativeName: "Национальное", ruName: "Национальное", region: "Chuy Region", regionKey: "chuy", lat: 42.9407, lon: 74.2833, elevation: "669 m", kind: "village" },
+  { id: "jolgolot", name: "Jolgolot", nativeName: "Жолголот", ruName: "Жолголот", region: "Issyk-Kul Region", regionKey: "issykkul", lat: 42.4769, lon: 78.4234, elevation: "1,787 m", kind: "village" },
+  { id: "aksay", name: "Aksay", nativeName: "Аксай", ruName: "Аксай", akaRu: "Ак-Сай, Совхоз Аксай", akaEn: "Ak-Say", region: "Issyk-Kul Region", regionKey: "issykkul", lat: 42.1341, lon: 76.8366, elevation: "1,835 m", kind: "village" },
+  { id: "uzbek-abad", name: "Uzbek-Abad", nativeName: "Өзбек-Абад", ruName: "Узбек-Авад", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 40.8585, lon: 72.9456, elevation: "708 m", kind: "village" },
+  { id: "vedene", name: "Vedene", nativeName: "Ведене", ruName: "Ведене", region: "Osh Region", regionKey: "osh", lat: 40.2077, lon: 72.9884, elevation: "1,777 m", kind: "village" },
+  { id: "ortosu", name: "Ortosu", nativeName: "Орто-Суу", ruName: "Ортосу", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.2184, lon: 71.0143, elevation: "1,568 m", kind: "village" },
+  { id: "jiyde", name: "Jiyde", nativeName: "Жийде", ruName: "Джийде", region: "Osh Region", regionKey: "osh", lat: 40.9549, lon: 73.3569, elevation: "1,276 m", kind: "village" },
+  { id: "altyn-kyya", name: "Altyn-Kyya", nativeName: "Алтын-Кыя", ruName: "Алтын-Кыя", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.3947, lon: 73.0638, elevation: "1,296 m", kind: "village" },
+  { id: "lenin-jol", name: "Lenin-Jol", nativeName: "Ленин-Жол", ruName: "Ленин-Джол", akaRu: "Масы", akaEn: "Massy", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.0601, lon: 72.6329, elevation: "690 m", kind: "village" },
+  { id: "khojayar", name: "Khojayar", nativeName: "Ходжаяр", ruName: "Ходжаяр", akaRu: "Кой-Жар", akaEn: "Koy-Jar", region: "Issyk-Kul Region", regionKey: "issykkul", lat: 42.7306, lon: 77.5336, elevation: "1,783 m", kind: "village" },
+  { id: "orto-say", name: "Orto-Say", nativeName: "Орто-Сай", ruName: "Орто-Сай", region: "Chuy Region", regionKey: "chuy", lat: 42.8034, lon: 74.592, elevation: "934 m", kind: "district" },
+  { id: "uzunbulak", name: "Uzunbulak", nativeName: "Узун-Булак", ruName: "Узунбулак", region: "Naryn Region", regionKey: "naryn", lat: 42.1305, lon: 75.2673, elevation: "2,291 m", kind: "village" },
+  { id: "itagar", name: "Itagar", nativeName: "Ит-Агар", ruName: "Итагар", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.6373, lon: 71.8523, elevation: "1,182 m", kind: "village" },
+  { id: "shamal-terek", name: "Shamal-Terek", nativeName: "Шамал-Терек", ruName: "Шамал-Терек", region: "Osh Region", regionKey: "osh", lat: 40.7944, lon: 73.5761, elevation: "1,285 m", kind: "village" },
+  { id: "kuturgan", name: "Kuturgan", nativeName: "Кутурган", ruName: "Кутурган", region: "Osh Region", regionKey: "osh", lat: 40.9117, lon: 73.5035, elevation: "1,304 m", kind: "village" },
+  { id: "pyldyrak", name: "Pyldyrak", nativeName: "Пылдырак", ruName: "Пылдырак", region: "Batken Region", regionKey: "batken", lat: 40.2346, lon: 71.963, elevation: "860 m", kind: "village" },
+  { id: "uchbay", name: "Uchbay", nativeName: "Учбай", ruName: "Учбай", region: "Osh Region", regionKey: "osh", lat: 40.3032, lon: 72.7123, elevation: "1,292 m", kind: "village" },
+  { id: "tokoy", name: "Tokoy", nativeName: "Токой", ruName: "Токой", region: "Batken Region", regionKey: "batken", lat: 40.1382, lon: 71.0833, elevation: "919 m", kind: "village" },
+  { id: "gulcha", name: "Gulcha", nativeName: "Гүлчө", ruName: "Гульча", region: "Osh Region", regionKey: "osh", lat: 40.3138, lon: 73.4442, elevation: "1,546 m", kind: "village" },
+  { id: "chirlykty", name: "Chirlykty", nativeName: "Чирлыкты", ruName: "Чирлыкты", region: "Naryn Region", regionKey: "naryn", lat: 41.5469, lon: 76.5321, elevation: "2,748 m", kind: "village" },
+  { id: "akshar", name: "Akshar", nativeName: "Акшар", ruName: "Акшар", region: "Osh Region", regionKey: "osh", lat: 40.3937, lon: 72.5519, elevation: "1,073 m", kind: "village" },
+  { id: "jargylchakty", name: "Jargylchakty", nativeName: "Жаргылчакты", ruName: "Джаргылчакты", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.9855, lon: 72.5279, elevation: "1,368 m", kind: "village" },
+  { id: "chogon", name: "Chogon", nativeName: "Чогон", ruName: "Чогон", region: "Osh Region", regionKey: "osh", lat: 40.048, lon: 72.8619, elevation: "2,301 m", kind: "village" },
+  { id: "predtechenka", name: "Predtechenka", nativeName: "Предтеченка", ruName: "Предтеченка", region: "Chuy Region", regionKey: "chuy", lat: 42.954, lon: 74.0554, elevation: "636 m", kind: "village" }
+];
+
+// Every place with its own page: the 17 cities first, then the villages.
+export const ALL_LOCATIONS = [...KYRGYZSTAN_CITIES, ...KYRGYZSTAN_VILLAGES];
+
 export const DEFAULT_CITY = KYRGYZSTAN_CITIES[0]; // Bishkek
 
 export const WMO_WEATHER_CODES = {
