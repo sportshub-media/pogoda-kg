@@ -324,6 +324,22 @@ function updateCityInfoDisplay(city) {
 }
 
 // Render Hero Section Weather Card
+// First phone screen (audit 8.7): the next six hours and tomorrow inside the hero
+// card, as build.js writes them from the morning snapshot.
+const signedTemp = value => `${value > 0 ? '+' : ''}${value}°`;
+function nextHoursHTML(hourly, t) {
+  const hours = (hourly || []).slice(1, 7);
+  if (!hours.length) return '';
+  const icon = svg => svg.replace('<img ', '<img loading="lazy" ').replace(/ alt="[^"]*"/, ' alt=""');
+  return `<ul class="card-next-hours" aria-label="${t.next_hours}">${hours.map(h => `<li><span class="nh-time">${h.time}</span>${icon(h.svg)}<span class="nh-temp">${signedTemp(h.temp)}</span></li>`).join('')}</ul>`;
+}
+function tomorrowChipHTML(city, day, t, lang) {
+  if (!day || !Number.isFinite(day.maxTemp)) return '';
+  const text = `${t.tomorrow}: ${signedTemp(day.maxTemp)} / ${signedTemp(day.minTemp)}`;
+  if (city.kind) return `<p class="card-tomorrow">${text}</p>`;
+  return `<a class="card-tomorrow" href="${lang === 'KG' ? '' : `/${lang.toLowerCase()}`}/${city.id}/tomorrow">${text} →</a>`;
+}
+
 function renderHeroCard(city, data) {
   const current = data.current;
   const today = data.weekly[0]; // Assuming weekly[0] is today to get Min/Max and Precip
@@ -349,6 +365,8 @@ function renderHeroCard(city, data) {
         <div class="feels-like-new">${t.feels_like || 'Feels like'} &approx; ${current.feelsLike > 0 ? '+' : ''}${current.feelsLike}°</div>
       </div>
     </div>
+    ${nextHoursHTML(data.hourly, t)}
+    ${tomorrowChipHTML(city, data.weekly && data.weekly[1], t, lang)}
 
     <div class="card-divider"></div>
 

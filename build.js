@@ -885,6 +885,17 @@ function withTodaySnapshot(html, lang, city) {
     const day = FORECAST_SNAPSHOT && snapshotDay(FORECAST_SNAPSHOT.cities[city.id]);
     if (!place || !day || day.date !== place.now.time.slice(0, 10)) return html;
     const t = TRANSLATIONS[lang], now = place.now, info = conditionInfo(now.code, now.isDay === 1);
+    // First phone screen (audit 8.7): the next six hours and tomorrow inside the card.
+    const nowHour = Number(now.time.slice(11, 13));
+    const nextHours = [];
+    for (let i = nowHour + 1; i <= nowHour + 6 && i < place.temp.length; i++) {
+        const hour = conditionInfo(place.code[i], place.isDay[i] !== 0);
+        nextHours.push(`<li><span class="nh-time">${String(i % 24).padStart(2, '0')}:00</span>${lazyIcon(hour.svg)}<span class="nh-temp">${plusTemp(place.temp[i])}°</span></li>`);
+    }
+    const snapDays = FORECAST_SNAPSHOT.cities[city.id];
+    const next = snapDays[snapDays.indexOf(day) + 1];
+    const nextText = next && `${t.tomorrow}: ${plusTemp(next.max)}° / ${plusTemp(next.min)}°`;
+    const tomorrowChip = !next ? '' : city.kind ? `<p class="card-tomorrow">${nextText}</p>` : `<a class="card-tomorrow" href="${langUrl(lang, `/${city.id}/tomorrow`)}">${nextText} →</a>`;
     const hero = `
         <p class="weather-status" role="status">${DATA_STAMP_WORD[lang]}: ${stampText(lang, now.time)} (UTC+6)</p>
         <div class="card-top-row"><div class="city-title-new">${cityDisplayName(lang, city)}</div></div>
@@ -895,6 +906,8 @@ function withTodaySnapshot(html, lang, city) {
             <div class="feels-like-new">${t.feels_like} &approx; ${plusTemp(now.feels)}°</div>
           </div>
         </div>
+        ${nextHours.length ? `<ul class="card-next-hours" aria-label="${t.next_hours}">${nextHours.join('')}</ul>` : ''}
+        ${tomorrowChip}
         <div class="card-divider"></div>
         <div class="card-minmax-row">
           <div class="minmax-col">
