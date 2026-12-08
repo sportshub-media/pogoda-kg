@@ -23,6 +23,21 @@ export const TRANSLATIONS = {
     other_cities_desc: "Check current conditions in other Kyrgyzstan cities and villages without leaving this page.",
     see_all: "See All",
     today: "Today",
+    tomorrow: "Tomorrow",
+    tomorrow_link: "Weather tomorrow",
+    tomorrow_parts_title: "Tomorrow by time of day",
+    tomorrow_hourly_title: "Tomorrow hour by hour",
+    tomorrow_other_title: "Weather tomorrow in other cities",
+    part_night: "Night",
+    part_morning: "Morning",
+    part_day: "Afternoon",
+    part_evening: "Evening",
+    col_time: "Time",
+    col_weather: "Weather",
+    col_temp: "Temperature",
+    col_precip: "Chance of precipitation",
+    col_wind: "Wind",
+    dark_mode_label: "Dark mode",
     hero_subtitle: "Weather and Forecast",
     hero_title: "Weather in Kyrgyzstan Today",
     hero_desc: "Live weather and 7-day forecasts for cities, towns and villages in all seven regions of Kyrgyzstan. The card shows the weather in Bishkek right now.",
@@ -210,6 +225,21 @@ export const TRANSLATIONS = {
     other_cities_desc: "Кыргызстандын башка шаарларындагы жана айылдарындагы аба ырайын ушул эле баракта көрүп алыңыз.",
     see_all: "Баарын көрүү",
     today: "Бүгүн",
+    tomorrow: "Эртең",
+    tomorrow_link: "Эртеңки аба ырайы",
+    tomorrow_parts_title: "Эртең күндүн убактысы боюнча",
+    tomorrow_hourly_title: "Эртең саат боюнча",
+    tomorrow_other_title: "Башка шаарлардагы эртеңки аба ырайы",
+    part_night: "Түн",
+    part_morning: "Эртең менен",
+    part_day: "Күндүз",
+    part_evening: "Кечинде",
+    col_time: "Убакыт",
+    col_weather: "Аба ырайы",
+    col_temp: "Температура",
+    col_precip: "Жаан-чачын ыктымалдыгы",
+    col_wind: "Шамал",
+    dark_mode_label: "Караңгы режим",
     hero_subtitle: "Аба ырайы жана божомол",
     hero_title: "Кыргызстандагы аба ырайы бүгүн",
     hero_desc: "Кыргызстандын жети облусундагы шаарлар жана айылдар үчүн азыркы аба ырайы жана 7 күндүк божомол. Карточкада Бишкектеги азыркы аба ырайы көрсөтүлгөн.",
@@ -397,6 +427,21 @@ export const TRANSLATIONS = {
     other_cities_desc: "Смотрите актуальную погоду в других городах и сёлах Кыргызстана, не покидая эту страницу.",
     see_all: "Смотреть все",
     today: "Сегодня",
+    tomorrow: "Завтра",
+    tomorrow_link: "Погода на завтра",
+    tomorrow_parts_title: "Завтра по времени суток",
+    tomorrow_hourly_title: "Завтра по часам",
+    tomorrow_other_title: "Погода на завтра в других городах",
+    part_night: "Ночь",
+    part_morning: "Утро",
+    part_day: "День",
+    part_evening: "Вечер",
+    col_time: "Время",
+    col_weather: "Погода",
+    col_temp: "Температура",
+    col_precip: "Вероятность осадков",
+    col_wind: "Ветер",
+    dark_mode_label: "Тёмная тема",
     hero_subtitle: "Погода и прогноз",
     hero_title: "Погода в Кыргызстане сегодня",
     hero_desc: "Текущая погода и прогноз на 7 дней для городов и сёл во всех семи областях Кыргызстана. На карточке — погода в Бишкеке прямо сейчас.",
@@ -668,35 +713,40 @@ export function applyTranslations(lang = getCurrentLang()) {
   updateLinksForLang(lang);
 }
 
-// One shared navigation category makes the practical weather services easy to
-// discover from every page without copying the same markup into every template.
+// "Weather services" menu (daily briefing, mountain passes). build.js writes it into
+// every page's HTML so crawlers see the links; this only binds the dropdown, and
+// still creates the items on a page that lacks them.
 export function initWeatherToolsNav(lang = getCurrentLang()) {
   const dict = TRANSLATIONS[lang] || TRANSLATIONS.KG;
+  const prefix = lang === 'KG' ? '' : `/${lang.toLowerCase()}`;
   document.querySelectorAll('.main-nav ul').forEach(list => {
+    if (list.classList.contains('nav-tools-menu')) return;
     let item = list.querySelector('.nav-tools');
     if (!item) {
       item = document.createElement('li');
       item.className = 'nav-tools';
-      item.innerHTML = '<button class="nav-tools-toggle" type="button" aria-expanded="false" aria-haspopup="true"></button><ul class="nav-tools-menu"></ul>';
+      item.innerHTML = `<button class="nav-tools-toggle" type="button" aria-expanded="false" aria-haspopup="true">${dict.nav_tools}</button><ul class="nav-tools-menu"><li><a href="${prefix}/daily">${dict.nav_daily_briefing}</a></li><li><a href="${prefix}/passes">${dict.nav_mountain_passes}</a></li></ul>`;
       const before = [...list.children].find(child => child.querySelector('a[href*="map"]'));
       list.insertBefore(item, before || null);
-      const button = item.querySelector('.nav-tools-toggle');
-      button.addEventListener('click', event => {
-        event.stopPropagation();
-        const open = item.classList.toggle('is-open');
-        button.setAttribute('aria-expanded', String(open));
-      });
-      item.addEventListener('keydown', event => {
-        if (event.key === 'Escape') { item.classList.remove('is-open'); button.setAttribute('aria-expanded', 'false'); button.focus(); }
-      });
     }
-    item.querySelector('.nav-tools-toggle').textContent = dict.nav_tools;
-    item.querySelector('.nav-tools-menu').innerHTML = `<li><a href="/daily">${dict.nav_daily_briefing}</a></li><li><a href="/passes">${dict.nav_mountain_passes}</a></li>`;
+    if (item.dataset.bound) return;
+    item.dataset.bound = 'true';
+    const button = item.querySelector('.nav-tools-toggle');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = item.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    item.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { item.classList.remove('is-open'); button.setAttribute('aria-expanded', 'false'); button.focus(); }
+    });
   });
   document.querySelectorAll('.mobile-nav ul').forEach(list => {
-    let item = list.querySelector('.mobile-tools-links');
-    if (!item) { item = document.createElement('li'); item.className = 'mobile-tools-links'; list.append(item); }
-    item.innerHTML = `<span class="mobile-tools-title">${dict.nav_tools}</span><a href="/daily">${dict.nav_daily_briefing}</a><a href="/passes">${dict.nav_mountain_passes}</a>`;
+    if (list.querySelector('.mobile-tools-links')) return;
+    const item = document.createElement('li');
+    item.className = 'mobile-tools-links';
+    item.innerHTML = `<span class="mobile-tools-title">${dict.nav_tools}</span><a href="${prefix}/daily">${dict.nav_daily_briefing}</a><a href="${prefix}/passes">${dict.nav_mountain_passes}</a>`;
+    list.append(item);
   });
   if (!document.documentElement.dataset.weatherToolsCloseListener) {
     document.documentElement.dataset.weatherToolsCloseListener = 'true';
@@ -704,7 +754,6 @@ export function initWeatherToolsNav(lang = getCurrentLang()) {
       item.classList.remove('is-open'); item.querySelector('.nav-tools-toggle').setAttribute('aria-expanded', 'false');
     }));
   }
-  updateLinksForLang(lang);
 }
 
 export function initLangSwitcher() {

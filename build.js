@@ -79,6 +79,17 @@ for (const [code, equivalent] of Object.entries(WMO_EQUIVALENTS)) WMO_WEATHER_CO
 // 7-day forecast for every city, saved each morning by scripts/update-daily-briefing.mjs.
 const SNAPSHOT_PATH = path.join(SRC_DIR, 'data', 'forecast-snapshot.json');
 const FORECAST_SNAPSHOT = fs.existsSync(SNAPSHOT_PATH) ? JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8')) : null;
+// Conditions at the morning run and 48 hourly steps (today and tomorrow) per place.
+const HOURLY_PATH = path.join(SRC_DIR, 'data', 'hourly-snapshot.json');
+const HOURLY = fs.existsSync(HOURLY_PATH) ? JSON.parse(fs.readFileSync(HOURLY_PATH, 'utf8')) : null;
+// Import-free ES modules from src/js, loaded so the server-rendered HTML uses the
+// same code as the browser (units, the "tomorrow" view).
+function loadPlainModule(file, names) {
+    const source = fs.readFileSync(path.join(SRC_DIR, 'js', file), 'utf8').replace(/^export /gm, '');
+    return new Function(`${source}\nreturn { ${names.join(', ')} };`)();
+}
+const UNITS = loadPlainModule('units.js', ['formatWind', 'formatVisibility', 'formatPressure']);
+const TOMORROW_VIEW = loadPlainModule('tomorrow-view.js', ['addDays', 'tomorrowBlocks']);
 // Bishkek calendar day of an ISO timestamp (or undefined).
 const isoDay = value => value && new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bishkek' }).format(new Date(value));
 const { OFFICIAL_ROAD_STATUS_URL, OFFICIAL_CAMERAS_URL } = Object.fromEntries(
@@ -294,6 +305,8 @@ function localiseHref(href, lang, baseDir) {
     if (post) return langUrl(lang, `/blog/${post[1]}`) + suffix;
     const segment = p.slice(1);
     if (PAGE_SLUGS.has(segment) || CITY_IDS.has(segment)) return langUrl(lang, p) + suffix;
+    const tomorrow = segment.match(/^([^/]+)\/tomorrow$/);
+    if (tomorrow && CITY_IDS.has(tomorrow[1])) return langUrl(lang, p) + suffix;
     return p + suffix;
 }
 
@@ -325,6 +338,25 @@ function finalisePage(html, lang, basePath, baseDir = '/') {
             (m, space, contact) => `${space}<li><a href="${langUrl(lang, '/about')}" data-i18n="nav_about">${TRANSLATIONS[lang].nav_about}</a></li>${space}${contact}`);
         out = out.slice(0, footerAt) + footer;
     }
+
+    // Daily briefing and passes in the menu as real links (audit: i18n.js added them,
+    // so crawlers never saw them). i18n.js only binds the dropdown.
+    const t = TRANSLATIONS[lang];
+    const toolLinks = [['/daily', t.nav_daily_briefing], ['/passes', t.nav_mountain_passes]];
+    out = out.replace(/(<nav class="main-nav">\s*<ul>[\s\S]*?)(\s*<li><a href="[^"]*"[^>]*data-i18n="nav_map">)/, (m, before, mapItem) =>
+        `${before}\n          <li class="nav-tools"><button class="nav-tools-toggle" type="button" aria-expanded="false" aria-haspopup="true">${t.nav_tools}</button><ul class="nav-tools-menu">${toolLinks.map(([href, label]) => `<li><a href="${langUrl(lang, href)}">${label}</a></li>`).join('')}</ul></li>${mapItem}`);
+    out = out.replace(/(<nav class="mobile-nav">\s*<ul>[\s\S]*?)(\n\s*<\/ul>)/, (m, items, close) =>
+        `${items}\n          <li class="mobile-tools-links"><span class="mobile-tools-title">${t.nav_tools}</span>${toolLinks.map(([href, label]) => `<a href="${langUrl(lang, href)}">${label}</a>`).join('')}</li>${close}`);
+
+    // Dark mode as an icon button in the header, and the Bishkek mini widget docked next
+    // to it (audit R5, R6: both floated over page content). theme.js and
+    // mini-weather.js find them by the same id and class.
+    out = out.replace(/\s*<!-- Floating Dark Mode Toggle Widget -->/, '')
+        .replace(/\s*<div class="floating-dark-toggle">[\s\S]*?<\/label>\s*<\/div>/, '');
+    const hasMini = /<div class="mini-weather-widget" id="miniWeatherWidget"><\/div>/.test(out);
+    out = out.replace(/\s*<div class="mini-weather-widget" id="miniWeatherWidget"><\/div>/, '');
+    const themeButton = `<label class="theme-toggle-btn" title="${t.dark_mode_label}"><input type="checkbox" id="darkModeToggle" class="theme-toggle-input" aria-label="${t.dark_mode_label}"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>`;
+    out = out.replace(/(<div class="header-actions">)/, `$1\n        ${hasMini ? '<div class="mini-weather-widget" id="miniWeatherWidget"></div>\n        ' : ''}${themeButton}`);
 
     // Copyright line in the page's language (audit R3: it was English everywhere).
     out = out.replace(/(?:©|&copy;) 2026 Pogoda Kg(?: \(pogoda\.kg\))?\. All rights reserved\./g, TRANSLATIONS[lang].footer_rights);
@@ -572,7 +604,7 @@ const decimalText = (value, digits, lang) => lang === 'EN' ? value.toFixed(digit
 const localElevation = (elevation, lang) => lang === 'EN' ? elevation : elevation.replace(',', '\u00a0').replace(/ m$/, ' м');
 const conditionLabel = (lang, code) => TRANSLATIONS[lang][(WMO_WEATHER_CODES[code] || {}).labelKey] || '';
 // Same unit rules as src/js/units.js: m/s on Russian and Kyrgyz pages, km/h in English.
-const windText = (kmh, lang) => lang === 'EN' ? `${Math.round(kmh)} km/h` : `${Math.round(kmh / 3.6)} м/с`;
+const windText = (kmh, lang) => UNITS.formatWind(kmh, lang);
 // "22 November" / "22 ноября" / "22-ноябрь" for an ISO date.
 function dayMonth(lang, iso) {
     if (lang === 'KG') return `${Number(iso.slice(8))}-${KG_MONTHS[Number(iso.slice(5, 7)) - 1]}`;
@@ -804,6 +836,225 @@ function withOtherCards(html, lang, currentId) {
         () => `<div id="otherCountriesContainer" class="other-countries-container" data-snapshot="true">\n    ${cards}\n    </div>`);
 }
 
+// ---- Today's values, the 24-hour strip and the "tomorrow" pages in the HTML (audit:
+// /ru/bishkek showed "—" for wind, humidity and visibility and no hourly forecast
+// until JavaScript ran). From the morning hourly snapshot; app.js and tomorrow.js
+// replace them with live data. ----
+const DATA_STAMP_WORD = { EN: 'Weather data', RU: 'Данные погоды', KG: 'Аба ырайы маалыматы' };
+// Same night icons as api.js condition().
+function conditionInfo(code, isDay = true) {
+    const info = WMO_WEATHER_CODES[code] || { labelKey: 'cond_unknown', svg: '<span aria-hidden="true">—</span>' };
+    if (isDay || ![0, 1, 2].includes(code)) return info;
+    const file = code === 0 ? 'night' : `cloudy-night-${code}`;
+    return { ...info, labelKey: code === 0 ? 'cond_clear_night' : info.labelKey, svg: `<img src="/assets/animated/${file}.svg" class="weather-anim-icon" width="64" height="64" alt="">` };
+}
+// The place's hourly record, only when it was issued today (Bishkek time): an older
+// one would put yesterday's hours on the page.
+function hourlyToday(id) {
+    const place = HOURLY && HOURLY.places[id];
+    return place && place.now.time.slice(0, 10) === bishkekToday() ? place : null;
+}
+// "8 дек., 19:00", the same stamp weather-status.js shows for live data.
+function stampText(lang, localIso) {
+    const locale = { KG: 'ky-KG', RU: 'ru-RU', EN: 'en-GB' }[lang];
+    return new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Bishkek', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(`${localIso}:00+06:00`));
+}
+const plusTemp = value => `${value > 0 ? '+' : ''}${value}`;
+// "693 мм рт. ст.": the number large, the unit small, as app.js setDetailValue().
+const detailValue = text => { const m = text.match(/^(\S+)\s(.+)$/); return m ? `${m[1]}<small class="detail-unit"> ${m[2]}</small>` : text; };
+
+function withTodaySnapshot(html, lang, city) {
+    const place = hourlyToday(city.id);
+    const day = FORECAST_SNAPSHOT && snapshotDay(FORECAST_SNAPSHOT.cities[city.id]);
+    if (!place || !day || day.date !== place.now.time.slice(0, 10)) return html;
+    const t = TRANSLATIONS[lang], now = place.now, info = conditionInfo(now.code, now.isDay === 1);
+    const hero = `
+        <p class="weather-status" role="status">${DATA_STAMP_WORD[lang]}: ${stampText(lang, now.time)} (UTC+6)</p>
+        <div class="card-top-row"><div class="city-title-new">${cityDisplayName(lang, city)}</div></div>
+        <div class="card-main-row">
+          <div class="weather-icon-new">${info.svg}</div>
+          <div class="card-temp-col">
+            <div class="big-temp-new">${plusTemp(now.temp)}°</div>
+            <div class="feels-like-new">${t.feels_like} &approx; ${plusTemp(now.feels)}°</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-minmax-row">
+          <div class="minmax-col">
+            <div class="minmax-label"><svg class="icon" style="color:#93C5FD; margin-right:4px;"><use href="#icon-moon"></use></svg>${t.min_temp}</div>
+            <div class="minmax-value">${plusTemp(day.min)}°</div>
+          </div>
+          <div class="minmax-vert-divider"></div>
+          <div class="minmax-col">
+            <div class="minmax-label"><svg class="icon" style="color:#FF9F43; margin-right:4px;"><use href="#icon-sun"></use></svg>${t.max_temp}</div>
+            <div class="minmax-value">${plusTemp(day.max)}°</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-metrics-row">
+          <div class="metric-left"><svg class="icon" style="color:#00A2FF;"><use href="#icon-droplet"></use></svg> <span>${t.precip_label}</span></div>
+          <div class="metric-right">${day.precip}%</div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-metrics-row">
+          <div class="metric-left"><svg class="icon" style="color:#94A3B8;"><use href="#icon-wind"></use></svg> <span>${t.wind_label}</span></div>
+          <div class="metric-right">${windText(now.wind, lang)}</div>
+        </div>
+      `;
+    let out = replaceDivInner(html, '<div id="heroWeatherCard"', hero)
+        .replace('<div id="heroWeatherCard" class="hero-weather-card">', '<div id="heroWeatherCard" class="hero-weather-card" data-snapshot="true">');
+
+    const first = Number(now.time.slice(11, 13));
+    const cards = [];
+    for (let i = first; i < Math.min(first + 24, place.temp.length); i++) {
+        const hour = conditionInfo(place.code[i], place.isDay[i] !== 0);
+        cards.push(`<div class="hourly-card"><div class="hourly-time">${String(i % 24).padStart(2, '0')}:00</div><div class="hourly-icon">${lazyIcon(hour.svg)}</div><div class="hourly-temp">${place.temp[i]}°</div><div class="hourly-condition">${t[hour.labelKey] || ''}</div><div class="hourly-details"><span>💧 ${place.precip[i]}%</span><span>💨 ${windText(place.wind[i], lang)}</span></div></div>`);
+    }
+    out = out.replace('<div id="hourlyCardsContainer" class="hourly-cards-container"></div>',
+        () => `<div id="hourlyCardsContainer" class="hourly-cards-container" data-snapshot="true">${cards.join('')}</div>`);
+
+    const details = {
+        detailWindValue: windText(now.wind, lang), detailHumidityValue: `${now.humidity}%`,
+        detailVisibilityValue: UNITS.formatVisibility(now.visibility, lang), detailPressureValue: UNITS.formatPressure(now.pressure, lang)
+    };
+    for (const [id, text] of Object.entries(details)) {
+        out = out.replace(`<div id="${id}" class="detail-value">—</div>`, () => `<div id="${id}" class="detail-value" data-snapshot="true">${detailValue(text)}</div>`);
+    }
+    return out;
+}
+
+// One day of hourly data for a place, as tomorrow-view.js expects it, or null when
+// the snapshot doesn't cover that date.
+function snapshotHours(id, date) {
+    const place = HOURLY && HOURLY.places[id];
+    if (!place) return null;
+    const offset = (Date.parse(`${date}T00:00Z`) - Date.parse(`${place.start}Z`)) / 3600000;
+    if (offset < 0 || offset + 24 > place.temp.length) return null;
+    return {
+        hours: Array.from({ length: 24 }, (_, h) => ({ temp: place.temp[offset + h], code: place.code[offset + h], precip: place.precip[offset + h], wind: place.wind[offset + h], isDay: place.isDay[offset + h] })),
+        sun: place.sun[offset / 24] || null
+    };
+}
+
+const TOMORROW_COPY = {
+    EN: {
+        meta: city => ({ title: `${city.name} Weather Tomorrow: Hourly Forecast`, description: `Tomorrow's weather in ${city.name}, Kyrgyzstan: daytime high and night low, chance of rain or snow and wind hour by hour. Open-Meteo data, updated every morning.` }),
+        h1: city => `${city.name} weather tomorrow`,
+        today: city => `${city.name} weather today and for 7 days`,
+        note: time => `Open-Meteo forecast issued ${time} (UTC+6). The page is rebuilt every morning, and the latest forecast loads in your browser.`
+    },
+    RU: {
+        meta: city => ({ title: `Погода в ${ruCity(city).prep} на завтра по часам`, description: `Прогноз погоды в ${ruCity(city).prep} на завтра: температура днём и ночью, вероятность осадков и ветер по часам. Данные Open-Meteo, обновление каждое утро.` }),
+        h1: city => `Погода в ${ruCity(city).prep} на завтра`,
+        today: city => `Погода в ${ruCity(city).prep} сегодня и на 7 дней`,
+        note: time => `Прогноз Open-Meteo от ${time} (UTC+6). Страница обновляется каждое утро, свежий прогноз загружается в браузере.`
+    },
+    KG: {
+        meta: city => ({ title: `${city.nativeName}: эртеңки аба ырайы саат боюнча`, description: `${city.nativeName} үчүн эртеңки аба ырайы: күндүзгү жана түнкү температура, жаан-чачын ыктымалдыгы жана шамал саат боюнча. Open-Meteo маалыматы, ар күнү эртең менен жаңыланат.` }),
+        h1: city => `${city.nativeName}: эртеңки аба ырайы`,
+        today: city => `${city.nativeName}: бүгүнкү жана 7 күндүк аба ырайы`,
+        note: time => `Open-Meteo божомолу, ${time} (UTC+6) берилген. Барак ар күнү эртең менен жаңыланат, акыркы божомол браузерде жүктөлөт.`
+    }
+};
+
+// Cities on the pass roads link to /passes with today's weather on the nearest pass
+// (audit: /passes had almost no internal links). Never says whether a road is open.
+const CITY_PASSES = { naryn: ['dolon', 'tuz-bel'], toktogul: ['too-ashuu', 'ala-bel'], 'jalal-abad': ['ala-bel', 'too-ashuu'], osh: ['ala-bel', 'too-ashuu'], talas: ['otmok'] };
+const CITY_PASSES_COPY = {
+    EN: { title: 'Mountain passes on the way', roads: (name, list, n) => `Roads from ${name} cross the ${list} ${n > 1 ? 'passes' : 'pass'}.`, today: (pass, d) => `Today on ${pass}: high ${d.max}°, low ${d.min}°${d.snowCm ? `, ${d.snowCm} cm of snow` : ''}. The forecast is for the model grid cell around the pass, which lies lower, so the top is often colder.`, more: url => `See the 3-day forecast for all passes on the <a href="${url}">mountain passes page</a>.`, road: url => `Whether a road is open is confirmed only by the <a href="${url}" rel="noopener">Ministry of Transport</a>.` },
+    RU: { title: 'Перевалы по дороге', roads: (name, list, n) => `Дороги из ${name} проходят через ${n > 1 ? 'перевалы' : 'перевал'} ${list}.`, today: (pass, d) => `Сегодня на перевале ${pass}: днём ${d.max}°, ночью ${d.min}°${d.snowCm ? `, снег ${String(d.snowCm).replace('.', ',')} см` : ''}. Прогноз дан для ячейки погодной модели, которая ниже самого перевала, поэтому наверху обычно холоднее.`, more: url => `Прогноз на 3 дня для всех перевалов — на странице <a href="${url}">«Горные перевалы»</a>.`, road: url => `Открыта ли дорога, подтверждает только <a href="${url}" rel="noopener">Министерство транспорта</a>.` },
+    KG: { title: 'Жолдогу ашуулар', roads: (name, list) => `${name}: жакынкы ашуулар — ${list}.`, today: (pass, d) => `Бүгүн ${pass} ашуусунда: күндүз ${d.max}°, түнкүсүн ${d.min}°${d.snowCm ? `, кар ${String(d.snowCm).replace('.', ',')} см` : ''}. Божомол ашуунун тегерегиндеги модель торчосу үчүн берилген, ал ашуудан төмөн жатат, ошондуктан ашуунун үстү көбүнчө суугураак болот.`, more: url => `Бардык ашуулар үчүн 3 күндүк божомол — <a href="${url}">«Тоо ашуулары»</a> барагында.`, road: url => `Жолдун ачыктыгын <a href="${url}" rel="noopener">Транспорт министрлиги</a> гана ырастайт.` }
+};
+function cityPassesSection(lang, city) {
+    const ids = CITY_PASSES[city.id];
+    if (!ids) return '';
+    const t = CITY_PASSES_COPY[lang];
+    const passName = id => { const pass = KYRGYZSTAN_PASSES.find(p => p.id === id); return lang === 'EN' ? pass.en : lang === 'RU' ? pass.ru : pass.name; };
+    const names = ids.map(passName);
+    const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} ${{ EN: 'and', RU: 'и', KG: 'жана' }[lang]} ${names[names.length - 1]}` : names[0];
+    const snapshot = FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.passes && FORECAST_SNAPSHOT.passes[ids[0]];
+    const today = snapshot && snapshot.days.find(d => d.date === bishkekToday());
+    const name = lang === 'RU' ? RU_GENITIVE[city.id] : cityDisplayName(lang, city);
+    return `<section class="section-wrapper defer-render city-passes">
+    <div class="section-header"><h2 class="section-title">${t.title}</h2></div>
+    <p class="section-desc">${t.roads(name, list, names.length)} ${today ? t.today(names[0], today) : ''} ${t.more(langUrl(lang, '/passes'))} ${t.road(OFFICIAL_ROAD_STATUS_URL)}</p>
+  </section>
+
+  `;
+}
+const RU_GENITIVE = { naryn: 'Нарына', toktogul: 'Токтогула', 'jalal-abad': 'Джалал-Абада', osh: 'Оша', talas: 'Таласа' };
+
+// /bishkek/tomorrow etc. for the 17 cities, built from the /daily page's header and
+// footer. tomorrow.js refreshes the blocks with live data (and with the right day
+// when the page was built the day before).
+function renderTomorrowPage(shell, lang, city) {
+    const t = TRANSLATIONS[lang], copy = TOMORROW_COPY[lang];
+    const today = bishkekToday(), date = TOMORROW_VIEW.addDays(today, 1);
+    const days = (FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.cities[city.id]) || [];
+    const day = days.find(d => d.date === date) || null;
+    const todayDay = days.find(d => d.date === today);
+    const data = snapshotHours(city.id, date);
+    const name = cityDisplayName(lang, city), prep = ruCity(city).prep;
+    const blocks = TOMORROW_VIEW.tomorrowBlocks({
+        lang, t, place: { name, prep }, date, day, todayMax: todayDay ? todayDay.max : NaN,
+        hours: data && data.hours, sun: data && data.sun,
+        condition: (code, isDay) => { const info = conditionInfo(code, isDay); return { label: t[info.labelKey] || '', svg: lazyIcon(info.svg) }; },
+        wind: kmh => windText(kmh, lang)
+    });
+    const url = langUrl(lang, `/${city.id}/tomorrow`);
+    const head = cols => `<thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>`;
+    const others = CITIES.filter(other => other.id !== city.id).map(other => {
+        const d = ((FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.cities[other.id]) || []).find(x => x.date === date);
+        return `<li><a href="${langUrl(lang, `/${other.id}/tomorrow`)}">${cityDisplayName(lang, other)}</a>${d ? ` <span>${plusTemp(d.max)}° / ${plusTemp(d.min)}°</span>` : ''}</li>`;
+    }).join('');
+    const main = `<main id="tomorrowPage" data-city="${city.id}" data-lat="${city.lat}" data-lon="${city.lon}" data-name="${escAttr(name)}" data-prep="${escAttr(prep)}" data-date="${date}">
+    <section class="service-hero daily-hero"><div class="service-hero-content">
+      <p class="hero-kicker" id="tomorrowDate">${blocks.date}</p>
+      <h1>${copy.h1(city)}</h1>
+      <p id="tomorrowSummary">${blocks.summary}</p>
+      <a class="hero-city-link" href="${langUrl(lang, `/${city.id}`)}">${copy.today(city)} →</a>
+    </div></section>
+    <section class="section-wrapper tomorrow-section">
+      <h2 class="section-title">${t.tomorrow_parts_title}</h2>
+      <div class="table-scroll"><table class="forecast-table tomorrow-table">${head(['', t.col_weather, t.col_temp, t.col_precip, t.col_wind])}<tbody id="tomorrowParts">${blocks.parts}</tbody></table></div>
+      <h2 class="section-title">${t.tomorrow_hourly_title}</h2>
+      <div class="table-scroll"><table class="forecast-table tomorrow-table">${head([t.col_time, t.col_weather, t.col_temp, t.col_precip, t.col_wind])}<tbody id="tomorrowHourly">${blocks.hourly}</tbody></table></div>
+      <p class="section-desc table-source" id="tomorrowNote">${copy.note(formatBriefingTime(HOURLY ? HOURLY.generatedAt : FORECAST_SNAPSHOT.generatedAt, lang))}</p>
+    </section>
+    <section class="section-wrapper tomorrow-section">
+      <h2 class="section-title">${t.tomorrow_other_title}</h2>
+      <ul class="tomorrow-other">${others}</ul>
+    </section>
+  </main>`;
+    const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.nav_home, item: `https://pogoda.kg${langUrl(lang, '/')}` },
+        { '@type': 'ListItem', position: 2, name, item: `https://pogoda.kg${langUrl(lang, `/${city.id}`)}` },
+        { '@type': 'ListItem', position: 3, name: t.tomorrow, item: `https://pogoda.kg${url}` }
+    ] };
+    let out = withHeadMeta(shell, normaliseMeta(copy.meta(city), lang))
+        .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="https://pogoda.kg${url}">`)
+        .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${url}">`)
+        .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+"\s*\/>\n?/g, '')
+        .replace(/daily-briefing\.js\?v=\d+/, 'tomorrow.js?v=1')
+        .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs)}</script>\n</head>`)
+        .replace(/<div class="breadcrumbs-container"([^>]*)>[\s\S]*?<\/div>\n/, (m, attrs) => `<div class="breadcrumbs-container"${attrs}>
+    <a href="${langUrl(lang, '/')}" style="color:var(--text-sub); text-decoration:none;"><svg class="icon"><use href="#icon-house"></use></svg> <span data-i18n="nav_home">${t.nav_home}</span></a>
+    <span style="margin: 0 8px;">/</span>
+    <a href="${langUrl(lang, `/${city.id}`)}" style="color:var(--text-sub); text-decoration:none;">${name}</a>
+    <span style="margin: 0 8px;">/</span>
+    <span>${t.tomorrow}</span>
+  </div>\n`)
+        .replace(/<main>[\s\S]*<\/main>/, () => main);
+    const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, `/${city.id}/tomorrow`)}" />`).join('')
+        + `\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg/${city.id}/tomorrow" />`;
+    out = out.replace(/(<link rel="canonical" href="[^"]+">)/, `$1${alternates}`);
+    if (city.image) {
+        out = out.replace(/<meta property="og:image" content="[^"]+">/, `<meta property="og:image" content="https://pogoda.kg/${city.image}">`)
+            .replace(/<meta name="twitter:image" content="[^"]+">/, `<meta name="twitter:image" content="https://pogoda.kg/${city.image}">`);
+    }
+    return out;
+}
+
 // Russian noun form for a count: 1 село, 2–4 села, 5+ сёл (11–14 take the last form).
 const ruPlural = (n, [one, few, many]) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
 const DAILY_TABLE_COPY = {
@@ -823,9 +1074,11 @@ function renderDailyExtras(lang) {
             if (!day) return '';
             const next = days[days.indexOf(day) + 1];
             const range = d => d ? `${signedTemp(d.max, lang)}° / ${signedTemp(d.min, lang)}°` : '—';
-            return `<tr><th scope="row"><a href="${langUrl(lang, `/${city.id}`)}">${cityDisplayName(lang, city)}</a></th><td>${TRANSLATIONS[lang][`region_${city.regionKey}`]}</td><td>${range(day)}, ${conditionLabel(lang, day.code).toLowerCase()}</td><td>${range(next)}</td><td>${day.precip ?? 0}%</td></tr>`;
+            // The 17 cities' "tomorrow" values link to their tomorrow page.
+            const tomorrow = next && !city.kind ? `<a href="${langUrl(lang, `/${city.id}/tomorrow`)}">${range(next)}</a>` : range(next);
+            return `<tr><th scope="row"><a href="${langUrl(lang, `/${city.id}`)}">${cityDisplayName(lang, city)}</a></th><td class="col-region">${TRANSLATIONS[lang][`region_${city.regionKey}`]}</td><td>${range(day)}, ${conditionLabel(lang, day.code).toLowerCase()}</td><td>${tomorrow}</td><td>${day.precip ?? 0}%</td></tr>`;
         }).join('');
-        if (rows) table = `<h2 class="section-title">${t.title}</h2><div class="table-scroll"><table class="forecast-table"><thead><tr>${t.cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+        if (rows) table = `<h2 class="section-title">${t.title}</h2><div class="table-scroll"><table class="forecast-table"><thead><tr>${t.cols.map((c, i) => `<th scope="col"${i === 1 ? ' class="col-region"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
     }
     const recent = DAILY_SLUGS.slice(-7).reverse().map(slug => {
         const date = slug.match(DAILY_POST_RE)[1];
@@ -1107,6 +1360,15 @@ htmlFiles.forEach(file => {
         const rawPageMeta = PAGE_META[file] && PAGE_META[file][lang];
         if (rawPageMeta) translated = withHeadMeta(translated, normaliseMeta(rawPageMeta, lang));
 
+        // The "tomorrow" pages reuse /daily's header and footer.
+        if (file === 'daily.html') {
+            CITIES.forEach(city => {
+                const tomorrowPath = path.join(OUT_DIR, prefix, city.id, 'tomorrow.html');
+                fs.mkdirSync(path.dirname(tomorrowPath), { recursive: true });
+                fs.writeFileSync(tomorrowPath, finalisePage(renderTomorrowPage(translated, lang, city), lang, `/${city.id}/tomorrow`));
+                sitemapUrls.push({ loc: langUrl(lang, `/${city.id}/tomorrow`), sources: ['src/js/tomorrow-view.js'], dates: [isoDay(HOURLY && HOURLY.generatedAt)] });
+            });
+        }
         if (file === 'daily.html') translated = renderDailyPage(translated, lang);
         if (file === 'passes.html') translated = renderPassesPage(translated, lang);
         if (file === 'daily.html') translated = insertBefore(translated, '<h2 class="section-title" data-i18n="daily_plan_title">', renderDailyExtras(lang));
@@ -1150,7 +1412,7 @@ htmlFiles.forEach(file => {
         // rich results too, without touching the visible markup.
         // The homepage shows Bishkek, so it gets Bishkek's 7-day snapshot.
         let pageOutput = file === 'index.html'
-            ? withOtherCards(withWeeklySnapshot(withFAQ(translated, HOME_FAQ[lang] || HOME_FAQ.EN), lang, 'bishkek'), lang, 'bishkek')
+            ? withTodaySnapshot(withOtherCards(withWeeklySnapshot(withFAQ(translated, HOME_FAQ[lang] || HOME_FAQ.EN), lang, 'bishkek'), lang, 'bishkek'), lang, CITIES.find(city => city.id === 'bishkek'))
             : translated;
         if (file === 'index.html') {
             // Country page: overview of all regions, plus a clear way to the Bishkek page
@@ -1281,8 +1543,13 @@ htmlFiles.forEach(file => {
                 // City-specific weather FAQ (real regional climate facts, not
                 // templated stat-swapping) plus matching FAQPage schema.
                 const cityFaqList = CITY_FAQ[city.id] ? (CITY_FAQ[city.id][lang] || CITY_FAQ[city.id].EN) : villageFaq(lang, city);
-                cityHtml = withOtherCards(withWeeklySnapshot(withFAQ(cityHtml, cityFaqList), lang, city.id), lang, city.id);
-                cityHtml = insertBefore(cityHtml, '<!-- Weather FAQ Section -->', cityClimateSection(lang, city) + nearbySection(lang, city));
+                cityHtml = withTodaySnapshot(withOtherCards(withWeeklySnapshot(withFAQ(cityHtml, cityFaqList), lang, city.id), lang, city.id), lang, city);
+                // The 17 cities have a "tomorrow" page; link it from the hero.
+                if (!city.kind) {
+                    cityHtml = cityHtml.replace(/(<p class="hero-desc">[\s\S]*?<\/p>)/,
+                        (m, desc) => `${desc}\n        <a class="hero-city-link" href="${langUrl(lang, `/${city.id}/tomorrow`)}">${dict.tomorrow_link} →</a>`);
+                }
+                cityHtml = insertBefore(cityHtml, '<!-- Weather FAQ Section -->', cityClimateSection(lang, city) + cityPassesSection(lang, city) + nearbySection(lang, city));
 
                 // Write city file
                 const cityOutPath = path.join(OUT_DIR, prefix, `${city.id}.html`);

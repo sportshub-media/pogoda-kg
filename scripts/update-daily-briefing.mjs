@@ -86,3 +86,43 @@ try {
 } catch (error) {
   console.warn(`Forecast snapshot not updated: ${error.message}`);
 }
+
+// Conditions at the time of the run plus 48 hourly steps (today and tomorrow) for
+// every place, so build.js can put today's values, the 24-hour strip and the
+// "tomorrow" pages in the HTML (audit: they were drawn only by JavaScript). One
+// compact line per place keeps the daily diff readable. Best-effort, like above.
+try {
+  const hourlyParams = new URLSearchParams({
+    latitude: ALL_LOCATIONS.map(city => city.lat).join(','), longitude: ALL_LOCATIONS.map(city => city.lon).join(','),
+    current: 'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m,surface_pressure',
+    hourly: 'temperature_2m,weather_code,precipitation_probability,wind_speed_10m,visibility,is_day',
+    daily: 'sunrise,sunset', forecast_days: '2', timezone: 'Asia/Bishkek', wind_speed_unit: 'kmh'
+  });
+  const hourlyResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${hourlyParams}`);
+  if (!hourlyResponse.ok) throw new Error(`Open-Meteo returned ${hourlyResponse.status}`);
+  const hourlyJson = await hourlyResponse.json();
+  const records = Array.isArray(hourlyJson) ? hourlyJson : [hourlyJson];
+  if (records.length !== ALL_LOCATIONS.length || records.some(record => record.hourly?.time?.length !== 48 || !record.current)) throw new Error('Incomplete hourly data');
+  const round = value => (Number.isFinite(value) ? Math.round(value) : null);
+  const places = ALL_LOCATIONS.map((city, index) => {
+    const { current, hourly, daily } = records[index];
+    const hour = Math.max(0, hourly.time.findIndex(time => time.slice(0, 13) === current.time.slice(0, 13)));
+    return [city.id, {
+      now: {
+        time: current.time, temp: round(current.temperature_2m), feels: round(current.apparent_temperature),
+        humidity: round(current.relative_humidity_2m), code: current.weather_code, isDay: current.is_day,
+        wind: round(current.wind_speed_10m), pressure: round(current.surface_pressure), visibility: round(hourly.visibility[hour])
+      },
+      start: hourly.time[0],
+      temp: hourly.temperature_2m.map(round), code: hourly.weather_code, precip: hourly.precipitation_probability.map(round),
+      wind: hourly.wind_speed_10m.map(round), isDay: hourly.is_day,
+      sun: daily.time.map((date, day) => [daily.sunrise[day].slice(11), daily.sunset[day].slice(11)])
+    }];
+  });
+  const lines = places.map(([id, place]) => `  ${JSON.stringify(id)}: ${JSON.stringify(place)}`);
+  await mkdir(new URL('../src/data/', import.meta.url), { recursive: true });
+  await writeFile(new URL('../src/data/hourly-snapshot.json', import.meta.url),
+    `{\n "generatedAt": ${JSON.stringify(brief.generatedAt)},\n "places": {\n${lines.join(',\n')}\n }\n}\n`);
+} catch (error) {
+  console.warn(`Hourly snapshot not updated: ${error.message}`);
+}

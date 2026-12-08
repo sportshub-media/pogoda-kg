@@ -12,7 +12,7 @@
 - [Homepage (Kyrgyz)](https://pogoda.kg/): Weather across Kyrgyzstan: today's forecast for each region, live weather for Bishkek and links to every place.
 - [Homepage (English)](https://pogoda.kg/en/): English-language homepage.
 - [Homepage (Russian)](https://pogoda.kg/ru/): Russian-language homepage.
-- [Daily Briefing](https://pogoda.kg/daily): Today's and tomorrow's forecast for all 17 cities, updated every morning, with links to the dated daily forecast articles.
+- [Daily Briefing](https://pogoda.kg/daily): Today's and tomorrow's forecast for every city, town and village, updated every morning, with links to the dated daily forecast articles.
 - [Mountain Passes](https://pogoda.kg/passes): Weather at Too-Ashuu, Ala-Bel, Dolon, Otmek and Tuz-Bel. Road access is confirmed only by the Ministry of Transport.
 - [Interactive Weather Map](https://pogoda.kg/map): Live temperature markers for all 17 cities and the villages on a map of Kyrgyzstan, with a forecast list by region.
 - [Weather News](https://pogoda.kg/blog): Kyrgyzstan weather articles, mountain pass conditions and seasonal guides.
@@ -34,6 +34,10 @@ Toktogul, Razzakov.
 
 Example: https://pogoda.kg/bishkek (Kyrgyz), https://pogoda.kg/ru/bishkek
 (Russian), https://pogoda.kg/en/bishkek (English).
+
+Each city also has a "weather tomorrow" page at /{city}/tomorrow: a summary
+compared with today, the four parts of the day and an hour-by-hour table.
+Example: https://pogoda.kg/ru/bishkek/tomorrow.
 
 ## Town and Village Forecast Pages
 

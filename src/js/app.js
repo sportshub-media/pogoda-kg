@@ -119,12 +119,15 @@ export async function loadCityWeather(city) {
   renderWeeklyForecast(data.weekly);
   renderRecentSearches();
   } catch {
-    showWeatherError(document.getElementById('heroWeatherCard'), () => loadCityWeather(city));
-    for (const id of ['hourlyCardsContainer', 'sunArcContainer']) document.getElementById(id)?.replaceChildren();
+    // build.js put the morning snapshot (labelled with its time) into the page: keep
+    // it when the live request fails, and only clear what has no snapshot behind it.
+    const hasSnapshot = id => document.getElementById(id)?.dataset.snapshot === 'true';
+    if (!hasSnapshot('heroWeatherCard')) showWeatherError(document.getElementById('heroWeatherCard'), () => loadCityWeather(city));
+    for (const id of ['hourlyCardsContainer', 'sunArcContainer']) if (!hasSnapshot(id)) document.getElementById(id)?.replaceChildren();
     // Keep the build-time 7-day snapshot (still labelled with its issue time) if live data never loaded.
     if (!document.getElementById('weeklySnapshotNote')) document.getElementById('weeklyForecastContainer')?.replaceChildren();
-    for (const id of ['detailWindValue', 'detailHumidityValue', 'detailVisibilityValue']) {
-      const el = document.getElementById(id); if (el) el.textContent = '—';
+    for (const id of ['detailWindValue', 'detailHumidityValue', 'detailVisibilityValue', 'detailPressureValue']) {
+      const el = document.getElementById(id); if (el && !hasSnapshot(id)) el.textContent = '—';
     }
     delete weatherCache[city.id];
     renderRecentSearches();
@@ -393,6 +396,7 @@ function renderHourlyForecast(hourlyList) {
     const card = document.createElement('div');
     card.className = 'hourly-card';
     card.innerHTML = `
+      <div class="hourly-time">${index === 0 ? weatherText('now') : item.time}</div>
       <div class="hourly-icon">${item.svg}</div>
       <div class="hourly-temp">${item.temp}°</div>
       <div class="hourly-condition">${getConditionStr(item.conditionKey)}</div>
@@ -400,7 +404,6 @@ function renderHourlyForecast(hourlyList) {
         <span>💧 ${item.precip}%</span>
         <span>💨 ${windText(item.wind)}</span>
       </div>
-      <div class="hourly-time">${index === 0 ? weatherText('now') : item.time}</div>
     `;
     container.appendChild(card);
   });
