@@ -304,6 +304,8 @@ function localiseHref(href, lang, baseDir) {
     const tomorrow = segment.match(/^([^/]+)\/tomorrow$/);
     if (tomorrow && CITY_IDS.has(tomorrow[1])) return langUrl(lang, p) + suffix;
     if (/^daily\/\d{4}-\d{2}$/.test(segment)) return langUrl(lang, p) + suffix;
+    const region = segment.match(/^region\/([a-z-]+)$/);
+    if (region && REGION_KEY_BY_SLUG[region[1]]) return langUrl(lang, p) + suffix;
     return p + suffix;
 }
 
@@ -325,6 +327,9 @@ function finalisePage(html, lang, basePath, baseDir = '/') {
     const cityLinks = CITIES.map(city =>
         `<li><a href="${langUrl(lang, `/${city.id}`)}" class="footer-city-link" data-city-id="${city.id}">${cityDisplayName(lang, city)}</a></li>`).join('\n          ');
     out = out.replace(/<ul[^>]*>(\s*<li><a href="[^"]*" class="footer-city-link"[\s\S]*?)<\/ul>/, `<ul class="footer-city-list">\n          ${cityLinks}\n        </ul>`);
+    // ...and the seven region hubs under them.
+    const regionLinks = REGION_ORDER.map(key => `<li><a href="${langUrl(lang, regionPath(key))}">${regionName(lang, key)}</a></li>`).join('\n          ');
+    out = out.replace(/(<ul class="footer-city-list">[\s\S]*?<\/ul>)/, `$1\n        <p class="footer-heading footer-subheading">${REGION_COPY[lang].regions}</p>\n        <ul class="footer-region-list">\n          ${regionLinks}\n        </ul>`);
 
     // Cloudflare Email Obfuscation rewrites the address into a /cdn-cgi/l/email-protection
     // link that 404s (audit H2); these comments opt the page out of it.
@@ -772,7 +777,7 @@ function renderMapCityList(lang) {
             const weather = day ? `: ${signedTemp(day.max, lang)}° / ${signedTemp(day.min, lang)}°, ${conditionLabel(lang, day.code).toLowerCase()}` : '';
             return `<li><a href="${langUrl(lang, `/${city.id}`)}">${cityDisplayName(lang, city)}</a>${weather}</li>`;
         }).join('');
-        return items ? `<div class="region-group"><h3>${TRANSLATIONS[lang][`region_${key}`]}</h3><ul>${items}</ul></div>` : '';
+        return items ? `<div class="region-group"><h3><a href="${langUrl(lang, regionPath(key))}">${TRANSLATIONS[lang][`region_${key}`]}</a></h3><ul>${items}</ul></div>` : '';
     }).join('');
     return `
     <section class="map-city-forecast">
@@ -1166,6 +1171,194 @@ function placeGuidesSection(lang, city) {
   `;
 }
 
+// Region hubs: /region/<slug>, one per region (audit section 7). Each lists every
+// place in the region with today's and tomorrow's forecast from the morning
+// snapshot, compares the places' climate, and sits between Home and the place
+// pages in the breadcrumbs.
+const REGION_SLUGS = { chuy: 'chuy', issykkul: 'issyk-kul', naryn: 'naryn', talas: 'talas', jalalabad: 'jalal-abad', osh: 'osh', batken: 'batken' };
+const REGION_KEY_BY_SLUG = Object.fromEntries(Object.entries(REGION_SLUGS).map(([key, slug]) => [slug, key]));
+const regionPath = key => `/region/${REGION_SLUGS[key]}`;
+const regionName = (lang, key) => TRANSLATIONS[lang][`region_${key}`];
+// RU "в Чуйской области"; KG genitive "Чүй облусунун" (locative -нда, attributive -ндагы).
+const REGION_RU_PREP = { chuy: 'в Чуйской области', issykkul: 'в Иссык-Кульской области', naryn: 'в Нарынской области', talas: 'в Таласской области', jalalabad: 'в Джалал-Абадской области', osh: 'в Ошской области', batken: 'в Баткенской области' };
+const regionKgGen = key => regionName('KG', key).replace(/облусу$/, 'облусунун');
+const regionKgAttr = key => regionName('KG', key).replace(/облусу$/, 'облусундагы');
+const isVillage = city => city.kind === 'village' || city.kind === 'district';
+const REGION_COPY = {
+    EN: {
+        meta: (key, n) => ({ title: `${regionName('EN', key)} Weather: All ${n} Places Today and Tomorrow`, description: `Today's and tomorrow's weather for every city, town and village in ${regionName('EN', key)}, Kyrgyzstan (${n} places), and how their climate differs: January nights and July days.` }),
+        h1: key => `Weather in ${regionName('EN', key)}`,
+        kicker: key => `${regionName('EN', key)}, Kyrgyzstan`,
+        intro: (key, n, towns, villages) => `Forecasts for ${n} places in ${regionName('EN', key)}: ${towns} ${towns === 1 ? 'city' : 'cities and towns'}${villages ? ` and ${villages} ${villages === 1 ? 'village' : 'villages'}` : ''}.`,
+        spread: (low, lowName, high, highName, deg) => ` They lie between ${low} (${lowName}) and ${high} (${highName}) above sea level${deg >= 2 ? `; the height difference alone makes the highest place about ${deg}°C colder on average` : ''}.`,
+        tableTitle: key => `Today and tomorrow in ${regionName('EN', key)}`,
+        cols: ['Place', 'Today', 'Tomorrow', 'Rain chance today'],
+        note: time => `Morning forecast from Open-Meteo, issued ${time}. Open a place for its live, hourly and 7-day forecast.`,
+        climateTitle: 'Climate: how the places compare',
+        climateCols: ['Place', 'Elevation', 'January: night low', 'July: day high'],
+        period: ps => (ps.length === 1 ? `Averages for ${ps[0]}.` : `Averages for ${ps.join(' or ')}, depending on the place.`),
+        extremes: (warm, warmV, cold, coldV) => `The warmest summer days are in ${warm} (July highs ${warmV}°C), the coldest winter nights in ${cold} (January lows ${coldV}°C).`,
+        source: 'Climate values come from the ERA5 reanalysis via Open-Meteo. They describe a model grid area rather than a single point, so in the mountains they can differ from a weather station.',
+        more: 'More for this region', passes: 'Mountain passes: snow and wind forecast', warnings: 'Weather warnings', map: 'Weather map', daily: 'Daily briefing',
+        others: 'Other regions', regions: 'Regions'
+    },
+    RU: {
+        meta: (key, n) => key === 'issykkul'
+            ? { title: 'Погода на Иссык-Куле: все города и сёла области', description: `Прогноз погоды на сегодня и завтра для всех ${n} населённых пунктов Иссык-Кульской области и климат каждого: январские ночи и июльские дни.` }
+            : { title: `Погода ${REGION_RU_PREP[key]}: все города и сёла`, description: `Прогноз погоды на сегодня и завтра для всех населённых пунктов ${REGION_RU_PREP[key]} (${n}) и климат каждого: январские ночи и июльские дни.` },
+        h1: key => key === 'issykkul' ? 'Погода на Иссык-Куле и в Иссык-Кульской области' : `Погода ${REGION_RU_PREP[key]}`,
+        kicker: key => `${regionName('RU', key)}, Кыргызстан`,
+        intro: (key, n, towns, villages) => `Прогноз для ${n} ${ruPlural(n, ['населённого пункта', 'населённых пунктов', 'населённых пунктов'])} ${REGION_RU_PREP[key]}: ${towns} ${ruPlural(towns, ['город', 'города', 'городов'])}${villages ? ` и ${villages} ${ruPlural(villages, ['село', 'села', 'сёл'])}` : ''}.`,
+        spread: (low, lowName, high, highName, deg) => ` Они лежат на высоте от ${low} (${lowName}) до ${high} (${highName}) над уровнем моря${deg >= 2 ? `; уже из-за разницы высот в самом высоком из них в среднем примерно на ${deg}°C холоднее` : ''}.`,
+        tableTitle: key => key === 'issykkul' ? 'Сегодня и завтра на Иссык-Куле' : `Сегодня и завтра ${REGION_RU_PREP[key]}`,
+        cols: ['Населённый пункт', 'Сегодня', 'Завтра', 'Осадки сегодня'],
+        note: time => `Утренний прогноз Open-Meteo, выпущен ${time}. Откройте населённый пункт, чтобы увидеть погоду сейчас, почасовой прогноз и прогноз на 7 дней.`,
+        climateTitle: 'Климат: чем отличаются населённые пункты',
+        climateCols: ['Населённый пункт', 'Высота', 'Январь: ночью', 'Июль: днём'],
+        period: ps => (ps.length === 1 ? `Средние за ${ps[0]} годы.` : `Средние за ${ps.join(' или ')} годы, в зависимости от населённого пункта.`),
+        extremes: (warm, warmV, cold, coldV) => `Самые тёплые летние дни — в ${warm} (в июле днём ${warmV}°C), самые холодные зимние ночи — в ${cold} (в январе ночью ${coldV}°C).`,
+        source: 'Климатические значения взяты из реанализа ERA5 через Open-Meteo. Они описывают ячейку модели, а не одну точку, поэтому в горах могут отличаться от показаний метеостанции.',
+        more: 'Ещё по области', passes: 'Перевалы: прогноз снега и ветра', warnings: 'Штормовые предупреждения', map: 'Карта погоды', daily: 'Ежедневная сводка',
+        others: 'Другие области', regions: 'Области'
+    },
+    KG: {
+        meta: (key, n) => ({ title: `${regionKgGen(key)} аба ырайы: бардык шаарлар жана айылдар`, description: `${regionKgAttr(key)} бардык ${n} жер үчүн бүгүнкү жана эртеңки аба ырайы жана ар биринин климаты: январдын түндөрү жана июлдун күндөрү.` }),
+        h1: key => `${regionKgGen(key)} аба ырайы`,
+        kicker: key => `${regionName('KG', key)}, Кыргызстан`,
+        intro: (key, n, towns, villages) => `${regionKgAttr(key)} ${n} жер үчүн божомол: ${towns} шаар${villages ? ` жана ${villages} айыл` : ''}.`,
+        spread: (low, lowName, high, highName, deg) => ` Алар деңиз деңгээлинен ${low} (${lowName}) менен ${high} (${highName}) бийиктиктин ортосунда жайгашкан${deg >= 2 ? `; бийиктиктин айырмасы эле эң бийик жерди орточо эсеп менен ${deg}°C суугураак кылат` : ''}.`,
+        tableTitle: () => 'Бүгүн жана эртең',
+        cols: ['Жер', 'Бүгүн', 'Эртең', 'Бүгүн жаан-чачын'],
+        note: time => `Open-Meteo эртең мененки божомолу, ${time} чыгарылган. Азыркы аба ырайын, сааттык жана 7 күндүк божомолду көрүү үчүн жерди ачыңыз.`,
+        climateTitle: 'Климат: жерлер бири-биринен кантип айырмаланат',
+        climateCols: ['Жер', 'Бийиктик', 'Январь: түнкүсүн', 'Июль: күндүз'],
+        period: ps => (ps.length === 1 ? `${ps[0]}-жылдардын орточо маанилери.` : `${ps.join(' же ')}-жылдардын орточо маанилери (жерге жараша).`),
+        extremes: (warm, warmV, cold, coldV) => `Жайкы эң ысык күндөр: ${warm} (июлда күндүз ${warmV}°C); кышкы эң суук түндөр: ${cold} (январда түнкүсүн ${coldV}°C).`,
+        source: 'Климаттык маанилер Open-Meteo аркылуу ERA5 реанализинен алынган. Алар бир чекитти эмес, моделдин торчосун сүрөттөйт, ошондуктан тоолордо метеостанциянын көрсөткүчүнөн айырмаланышы мүмкүн.',
+        more: 'Облус боюнча дагы', passes: 'Ашуулар: кар жана шамал божомолу', warnings: 'Бороон эскертүүлөрү', map: 'Аба ырайы картасы', daily: 'Күндөлүк маалымат',
+        others: 'Башка облустар', regions: 'Облустар'
+    }
+};
+
+// Cities first (in config order), then towns and villages alphabetically.
+function regionPlaces(lang, key) {
+    const byName = (a, b) => cityDisplayName(lang, a).localeCompare(cityDisplayName(lang, b), LANG_CODES[lang]);
+    const inRegion = LOCATIONS.filter(city => city.regionKey === key);
+    return [...inRegion.filter(c => !c.kind), ...inRegion.filter(c => c.kind === 'town').sort(byName), ...inRegion.filter(isVillage).sort(byName)];
+}
+
+// "Home / Chuy Region / Kant" (and "/ Tomorrow" on tomorrow pages), visible and as BreadcrumbList.
+function placeCrumbs(lang, city, extra) {
+    const t = TRANSLATIONS[lang];
+    const items = [
+        { name: t.nav_home, path: '/' },
+        { name: regionName(lang, city.regionKey), path: regionPath(city.regionKey) },
+        { name: cityDisplayName(lang, city), path: `/${city.id}` },
+        ...(extra ? [extra] : [])
+    ];
+    const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: `https://pogoda.kg${langUrl(lang, item.path)}` })) };
+    const sep = '\n    <span style="margin: 0 8px;">/</span>\n    ';
+    const html = items.map((item, i) => {
+        if (i === items.length - 1) return `<span aria-current="page">${item.name}</span>`;
+        const label = i === 0 ? `<svg class="icon"><use href="#icon-house"></use></svg> <span data-i18n="nav_home">${item.name}</span>` : item.name;
+        return `<a href="${langUrl(lang, item.path)}" style="color:var(--text-sub); text-decoration:none;">${label}</a>`;
+    }).join(sep);
+    return { schema, html };
+}
+const CRUMBS_STYLE = 'max-width:1320px; margin: 20px auto 0; padding: 0 40px; font-size: 14px; color: var(--text-sub);';
+
+function renderRegionHub(shell, lang, key) {
+    const t = TRANSLATIONS[lang], copy = REGION_COPY[lang];
+    const places = regionPlaces(lang, key);
+    const url = langUrl(lang, regionPath(key));
+    const villages = places.filter(isVillage).length, towns = places.length - villages;
+    const byHeight = [...places].sort((a, b) => elevationMetres(a) - elevationMetres(b));
+    const low = byHeight[0], high = byHeight[byHeight.length - 1];
+    const deg = Math.round((elevationMetres(high) - elevationMetres(low)) * 0.0065);
+    const link = city => `<a href="${langUrl(lang, `/${city.id}`)}">${cityDisplayName(lang, city)}</a>`;
+    let intro = copy.intro(key, places.length, towns, villages);
+    if (places.length > 1) intro += copy.spread(localElevation(low.elevation, lang), link(low), localElevation(high.elevation, lang), link(high), deg);
+
+    let table = '';
+    if (FORECAST_SNAPSHOT) {
+        const range = d => (d ? `${signedTemp(d.max, lang)}° / ${signedTemp(d.min, lang)}°` : '—');
+        const rows = places.map(city => {
+            const days = FORECAST_SNAPSHOT.cities[city.id] || [];
+            const day = snapshotDay(days);
+            if (!day) return '';
+            const next = days[days.indexOf(day) + 1];
+            const tomorrow = next && !city.kind ? `<a href="${langUrl(lang, `/${city.id}/tomorrow`)}">${range(next)}</a>` : range(next);
+            return `<tr><th scope="row">${link(city)}</th><td>${range(day)}, ${conditionLabel(lang, day.code).toLowerCase()}</td><td>${tomorrow}</td><td>${day.precip ?? 0}%</td></tr>`;
+        }).join('');
+        if (rows) table = `<h2 class="section-title">${copy.tableTitle(key)}</h2>
+      <div class="table-scroll"><table class="forecast-table region-table"><thead><tr>${copy.cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="section-desc table-source">${copy.note(formatBriefingTime(FORECAST_SNAPSHOT.generatedAt, lang))}</p>`;
+    }
+
+    let climate = '';
+    const withClimate = CLIMATE ? places.filter(city => CLIMATE.cities[city.id]) : [];
+    if (withClimate.length) {
+        const m = city => CLIMATE.cities[city.id].months;
+        const rows = withClimate.map(city => `<tr><th scope="row">${link(city)}</th><td>${localElevation(city.elevation, lang)}</td><td>${signedTemp(m(city)[0].min, lang, 1)}°C</td><td>${signedTemp(m(city)[6].max, lang, 1)}°C</td></tr>`).join('');
+        const warm = withClimate.reduce((a, b) => (m(b)[6].max > m(a)[6].max ? b : a));
+        const cold = withClimate.reduce((a, b) => (m(b)[0].min < m(a)[0].min ? b : a));
+        const where = city => (lang === 'RU' ? `<a href="${langUrl(lang, `/${city.id}`)}">${ruCity(city).prep}</a>` : link(city));
+        const periods = [...new Set(withClimate.map(city => CLIMATE.cities[city.id].period || CLIMATE.period))].sort();
+        const extremes = `<p class="section-desc">${copy.period(periods)}${withClimate.length > 1 ? ` ${copy.extremes(where(warm), signedTemp(m(warm)[6].max, lang, 1), where(cold), signedTemp(m(cold)[0].min, lang, 1))}` : ''}</p>`;
+        climate = `<h2 class="section-title">${copy.climateTitle}</h2>
+      ${extremes}
+      <div class="table-scroll"><table class="forecast-table region-table"><thead><tr>${copy.climateCols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="section-desc table-source">${copy.source}</p>`;
+    }
+
+    const guides = PLACE_GUIDES.filter(g => (g.regions || []).includes(key) || (g.places || []).some(id => places.some(city => city.id === id)))
+        .map(g => BLOG_POSTS.find(post => post.slug === g.slug)).filter(Boolean)
+        .map(post => `<li><a href="${langUrl(lang, `/blog/${post.slug}`)}">${(post.translations[lang] || post.translations.EN).title}</a></li>`).join('');
+    const hasPasses = places.some(city => CITY_PASSES[city.id]);
+    const more = [
+        hasPasses ? `<li><a href="${langUrl(lang, '/passes')}">${copy.passes}</a></li>` : '',
+        `<li><a href="${langUrl(lang, '/warnings')}">${copy.warnings}</a></li>`,
+        `<li><a href="${langUrl(lang, '/map')}">${copy.map}</a></li>`,
+        `<li><a href="${langUrl(lang, '/daily')}">${copy.daily}</a></li>`
+    ].join('');
+    const others = REGION_ORDER.filter(other => other !== key).map(other => `<li><a href="${langUrl(lang, regionPath(other))}">${regionName(lang, other)}</a></li>`).join('');
+
+    const main = `<main>
+    <section class="service-hero daily-hero"><div class="service-hero-content">
+      <p class="hero-kicker">${copy.kicker(key)}</p>
+      <h1>${copy.h1(key)}</h1>
+      <p>${intro}</p>
+    </div></section>
+    <section class="section-wrapper tomorrow-section region-section">
+      ${table}
+      ${climate}
+      ${guides ? `<h2 class="section-title">${PLACE_GUIDES_TITLE[lang]}</h2><ul class="place-guides-list">${guides}</ul>` : ''}
+      <h2 class="section-title">${copy.more}</h2>
+      <ul class="place-guides-list">${more}</ul>
+      <h2 class="section-title">${copy.others}</h2>
+      <ul class="region-links">${others}</ul>
+    </section>
+  </main>`;
+    const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.nav_home, item: `https://pogoda.kg${langUrl(lang, '/')}` },
+        { '@type': 'ListItem', position: 2, name: regionName(lang, key), item: `https://pogoda.kg${url}` }
+    ] };
+    const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, regionPath(key))}" />`).join('')
+        + `\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg${regionPath(key)}" />`;
+    return withHeadMeta(shell, normaliseMeta(copy.meta(key, places.length), lang))
+        .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+"\s*\/>\n?/g, '')
+        .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="https://pogoda.kg${url}">${alternates}`)
+        .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${url}">`)
+        .replace(/<script type="module" src="[^"]*daily-briefing\.js\?v=\d+" defer><\/script>/, '<script type="module" src="/js/warnings.js?v=1" defer></script>')
+        .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs)}</script>\n</head>`)
+        .replace(/<div class="breadcrumbs-container"([^>]*)>[\s\S]*?<\/div>\n/, (m, attrs) => `<div class="breadcrumbs-container"${attrs}>
+    <a href="${langUrl(lang, '/')}" style="color:var(--text-sub); text-decoration:none;"><svg class="icon"><use href="#icon-house"></use></svg> <span data-i18n="nav_home">${t.nav_home}</span></a>
+    <span style="margin: 0 8px;">/</span>
+    <span aria-current="page">${regionName(lang, key)}</span>
+  </div>\n`)
+        .replace(/<main>[\s\S]*<\/main>/, () => warningStrip(lang, key) + main);
+}
+
 // /bishkek/tomorrow etc. for the 17 cities, built from the /daily page's header and
 // footer. tomorrow.js refreshes the blocks with live data (and with the right day
 // when the page was built the day before).
@@ -1208,24 +1401,14 @@ function renderTomorrowPage(shell, lang, city) {
       <ul class="tomorrow-other">${others}</ul>
     </section>
   </main>`;
-    const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: t.nav_home, item: `https://pogoda.kg${langUrl(lang, '/')}` },
-        { '@type': 'ListItem', position: 2, name, item: `https://pogoda.kg${langUrl(lang, `/${city.id}`)}` },
-        { '@type': 'ListItem', position: 3, name: t.tomorrow, item: `https://pogoda.kg${url}` }
-    ] };
+    const crumbs = placeCrumbs(lang, city, { name: t.tomorrow, path: `/${city.id}/tomorrow` });
     let out = withHeadMeta(shell, normaliseMeta(copy.meta(city), lang))
         .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="https://pogoda.kg${url}">`)
         .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${url}">`)
         .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+"\s*\/>\n?/g, '')
         .replace(/daily-briefing\.js\?v=\d+/, 'tomorrow.js?v=1')
-        .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs)}</script>\n</head>`)
-        .replace(/<div class="breadcrumbs-container"([^>]*)>[\s\S]*?<\/div>\n/, (m, attrs) => `<div class="breadcrumbs-container"${attrs}>
-    <a href="${langUrl(lang, '/')}" style="color:var(--text-sub); text-decoration:none;"><svg class="icon"><use href="#icon-house"></use></svg> <span data-i18n="nav_home">${t.nav_home}</span></a>
-    <span style="margin: 0 8px;">/</span>
-    <a href="${langUrl(lang, `/${city.id}`)}" style="color:var(--text-sub); text-decoration:none;">${name}</a>
-    <span style="margin: 0 8px;">/</span>
-    <span>${t.tomorrow}</span>
-  </div>\n`)
+        .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs.schema)}</script>\n</head>`)
+        .replace(/<div class="breadcrumbs-container"([^>]*)>[\s\S]*?<\/div>\n/, (m, attrs) => `<div class="breadcrumbs-container"${attrs}>\n    ${crumbs.html}\n  </div>\n`)
         .replace(/<main>[\s\S]*<\/main>/, () => warningStrip(lang, city.regionKey) + main);
     const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, `/${city.id}/tomorrow`)}" />`).join('')
         + `\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg/${city.id}/tomorrow" />`;
@@ -1258,7 +1441,7 @@ function renderDailyExtras(lang) {
             const range = d => d ? `${signedTemp(d.max, lang)}° / ${signedTemp(d.min, lang)}°` : '—';
             // The 17 cities' "tomorrow" values link to their tomorrow page.
             const tomorrow = next && !city.kind ? `<a href="${langUrl(lang, `/${city.id}/tomorrow`)}">${range(next)}</a>` : range(next);
-            return `<tr><th scope="row"><a href="${langUrl(lang, `/${city.id}`)}">${cityDisplayName(lang, city)}</a></th><td class="col-region">${TRANSLATIONS[lang][`region_${city.regionKey}`]}</td><td>${range(day)}, ${conditionLabel(lang, day.code).toLowerCase()}</td><td>${tomorrow}</td><td>${day.precip ?? 0}%</td></tr>`;
+            return `<tr><th scope="row"><a href="${langUrl(lang, `/${city.id}`)}">${cityDisplayName(lang, city)}</a></th><td class="col-region"><a href="${langUrl(lang, regionPath(city.regionKey))}">${TRANSLATIONS[lang][`region_${city.regionKey}`]}</a></td><td>${range(day)}, ${conditionLabel(lang, day.code).toLowerCase()}</td><td>${tomorrow}</td><td>${day.precip ?? 0}%</td></tr>`;
         }).join('');
         if (rows) table = `<h2 class="section-title">${t.title}</h2><div class="table-scroll"><table class="forecast-table"><thead><tr>${t.cols.map((c, i) => `<th scope="col"${i === 1 ? ' class="col-region"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
     }
@@ -1751,6 +1934,12 @@ htmlFiles.forEach(file => {
                 fs.writeFileSync(archivePath, finalisePage(renderArchiveMonth(translated, lang, month), lang, `/daily/${month}`));
                 sitemapUrls.push({ loc: langUrl(lang, `/daily/${month}`), sources: [`src/data/daily-archive/${month}.json`], dates: [Object.keys(DAILY_ARCHIVE[month]).sort().pop()] });
             });
+            REGION_ORDER.forEach(key => {
+                const hubPath = path.join(OUT_DIR, prefix, 'region', `${REGION_SLUGS[key]}.html`);
+                fs.mkdirSync(path.dirname(hubPath), { recursive: true });
+                fs.writeFileSync(hubPath, finalisePage(renderRegionHub(translated, lang, key), lang, regionPath(key)));
+                sitemapUrls.push({ loc: langUrl(lang, regionPath(key)), sources: ['src/js/config.js', 'src/data/climate-normals.json'], dates: [isoDay(FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.generatedAt)] });
+            });
         }
         if (file === 'daily.html') translated = renderDailyPage(translated, lang);
         if (file === 'passes.html') translated = renderPassesPage(translated, lang);
@@ -1847,15 +2036,10 @@ htmlFiles.forEach(file => {
                 cityHtml = withHeadMeta(cityHtml, normaliseMeta(getCityMeta(lang, city), lang));
                 cityHtml = cityHtml.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${cityUrl}">`);
 
-                // BreadcrumbList: Home > City (audit check 32).
-                const breadcrumb = {
-                    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-                    itemListElement: [
-                        { '@type': 'ListItem', position: 1, name: dict.nav_home, item: `https://pogoda.kg${langUrl(lang, '/')}` },
-                        { '@type': 'ListItem', position: 2, name: cityDisplayName(lang, city), item: `https://pogoda.kg${cityUrl}` }
-                    ]
-                };
-                cityHtml = cityHtml.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>\n</head>`);
+                // Breadcrumbs Home > Region > Place, visible and as BreadcrumbList (audit section 7).
+                const crumbs = placeCrumbs(lang, city);
+                cityHtml = cityHtml.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs.schema)}</script>\n</head>`);
+                cityHtml = mustReplace(cityHtml, /(<\/header>\n)/, (m, close) => `${close}\n  <div class="breadcrumbs-container place-crumbs" style="${CRUMBS_STYLE}">\n    ${crumbs.html}\n  </div>\n`, 'place breadcrumbs', city.id);
 
                 // Replace the hero heading/intro with real, unique on-page content for this
                 // city (not just meta tags) — this is what makes it a genuine dedicated page
@@ -2066,12 +2250,13 @@ if (!lastModified) console.warn('Sitemap: no full git history available, <lastmo
 // Sitemaps: one file per page type under a sitemap index at /sitemap.xml (the URL
 // robots.txt and Search Console already use), so each type's indexed share shows
 // on its own in Search Console (audit: villages in their own file).
-const SITEMAP_GROUPS = ['pages', 'cities', 'towns', 'villages', 'daily-archive', 'news'];
+const SITEMAP_GROUPS = ['pages', 'regions', 'cities', 'towns', 'villages', 'daily-archive', 'news'];
 const placeGroup = new Map([...CITIES.map(c => [c.id, 'cities']), ...TOWNS.map(c => [c.id, 'towns']), ...VILLAGES.map(c => [c.id, 'villages'])]);
 function sitemapGroup(loc) {
     const p = loc.replace(/^\/(?:ru|en)(?=\/|$)/, '') || '/';
     if (/^\/blog(?:\/|$)/.test(p)) return 'news';
     if (/^\/daily\/\d{4}-\d{2}$/.test(p)) return 'daily-archive';
+    if (/^\/region\//.test(p)) return 'regions';
     const place = p.match(/^\/([^/]+)(?:\/tomorrow)?$/);
     return (place && placeGroup.get(place[1])) || 'pages';
 }
