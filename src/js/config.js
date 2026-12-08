@@ -191,10 +191,26 @@ export const KYRGYZSTAN_VILLAGES = [
 
 // Towns (шаар / город) that are not among the 17 main cities. ruPrep is the
 // Russian prepositional form ("в Гульче"); villages read "в селе X" instead.
-// Gulcha became a town of district significance in autumn 2025.
+// Gulcha became a town of district significance in autumn 2025. The rest are the
+// towns from Wikipedia's list of cities in Kyrgyzstan; coordinates and elevation
+// from GeoNames (via the Open-Meteo geocoding API).
 export const KYRGYZSTAN_TOWNS = [
   { id: "gulcha", name: "Gulcha", nativeName: "Гүлчө", ruName: "Гульча", ruPrep: "Гульче", region: "Osh Region", regionKey: "osh", lat: 40.3138, lon: 73.4442, elevation: "1,546 m", kind: "town" },
-  { id: "kara-kul", name: "Kara-Kul", nativeName: "Кара-Көл", ruName: "Кара-Куль", ruPrep: "Кара-Куле", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.6283, lon: 72.6703, elevation: "942 m", kind: "town" }
+  { id: "kara-kul", name: "Kara-Kul", nativeName: "Кара-Көл", ruName: "Кара-Куль", ruPrep: "Кара-Куле", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.6283, lon: 72.6703, elevation: "942 m", kind: "town" },
+  { id: "bazar-korgon", name: "Bazar-Korgon", nativeName: "Базар-Коргон", ruName: "Базар-Коргон", ruPrep: "Базар-Коргоне", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.0376, lon: 72.7459, elevation: "729 m", kind: "town" },
+  { id: "kara-suu", name: "Kara-Suu", nativeName: "Кара-Суу", ruName: "Кара-Суу", ruPrep: "Кара-Суу", region: "Osh Region", regionKey: "osh", lat: 40.7046, lon: 72.8667, elevation: "744 m", kind: "town" },
+  { id: "kerben", name: "Kerben", nativeName: "Кербен", ruName: "Кербен", ruPrep: "Кербене", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.494, lon: 71.7583, elevation: "1,307 m", kind: "town" },
+  { id: "mailuu-suu", name: "Mailuu-Suu", nativeName: "Майлуу-Суу", ruName: "Майлуу-Суу", ruPrep: "Майлуу-Суу", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.2492, lon: 72.4559, elevation: "931 m", kind: "town" },
+  { id: "tash-kumyr", name: "Tash-Kumyr", nativeName: "Таш-Көмүр", ruName: "Таш-Кумыр", ruPrep: "Таш-Кумыре", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.3461, lon: 72.2171, elevation: "612 m", kind: "town" },
+  { id: "kochkor-ata", name: "Kochkor-Ata", nativeName: "Кочкор-Ата", ruName: "Кочкор-Ата", ruPrep: "Кочкор-Ате", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.0371, lon: 72.4832, elevation: "618 m", kind: "town" },
+  { id: "nookat", name: "Nookat", nativeName: "Ноокат", ruName: "Ноокат", ruPrep: "Ноокате", region: "Osh Region", regionKey: "osh", lat: 40.266, lon: 72.6183, elevation: "1,295 m", kind: "town" },
+  { id: "kadamjay", name: "Kadamjay", nativeName: "Кадамжай", ruName: "Кадамжай", ruPrep: "Кадамжае", region: "Batken Region", regionKey: "batken", lat: 40.1277, lon: 71.7235, elevation: "1,027 m", kind: "town" },
+  { id: "sulukta", name: "Sulukta", nativeName: "Сүлүктү", ruName: "Сулюкта", ruPrep: "Сулюкте", region: "Batken Region", regionKey: "batken", lat: 39.9365, lon: 69.5678, elevation: "1,251 m", kind: "town" },
+  { id: "kok-janggak", name: "Kok-Janggak", nativeName: "Көк-Жаңгак", ruName: "Кок-Джангак", ruPrep: "Кок-Джангаке", region: "Jalal-Abad Region", regionKey: "jalalabad", lat: 41.0303, lon: 73.1961, elevation: "1,315 m", kind: "town" },
+  { id: "aidarken", name: "Aidarken", nativeName: "Айдаркен", ruName: "Айдаркен", ruPrep: "Айдаркене", akaRu: "Хайдаркан", akaEn: "Khaydarkan", region: "Batken Region", regionKey: "batken", lat: 39.9432, lon: 71.3418, elevation: "1,928 m", kind: "town" },
+  { id: "kaindy", name: "Kaindy", nativeName: "Кайыңды", ruName: "Каинды", ruPrep: "Каинды", region: "Chuy Region", regionKey: "chuy", lat: 42.8247, lon: 73.6759, elevation: "738 m", kind: "town" },
+  { id: "shopokov", name: "Shopokov", nativeName: "Шопоков", ruName: "Шопоков", ruPrep: "Шопокове", region: "Chuy Region", regionKey: "chuy", lat: 42.8547, lon: 74.3422, elevation: "745 m", kind: "town" },
+  { id: "orlovka", name: "Orlovka", nativeName: "Орловка", ruName: "Орловка", ruPrep: "Орловке", region: "Chuy Region", regionKey: "chuy", lat: 42.7471, lon: 75.5923, elevation: "1,112 m", kind: "town" }
 ];
 
 // Every place with its own page: the 17 cities first, then towns, then villages.

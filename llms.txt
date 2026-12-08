@@ -1,6 +1,6 @@
 # Pogoda.kg
 
-> Pogoda.kg publishes weather forecasts for 17 cities, 2 towns and 41 villages
+> Pogoda.kg publishes weather forecasts for 17 cities, 16 towns and 41 villages
 > in Kyrgyzstan: current conditions, an hourly forecast, a 7-day outlook and the
 > moon phase for each place, plus a daily briefing and weather for five
 > mountain passes. Forecast data comes from the Open-Meteo API and is refreshed
@@ -43,12 +43,12 @@ Example: https://pogoda.kg/ru/bishkek/tomorrow.
 
 ## Town and Village Forecast Pages
 
-2 towns and 41 villages have pages in the same format, at the same URL pattern
+16 towns and 41 villages have pages in the same format, at the same URL pattern
 (e.g. https://pogoda.kg/aravan, /ru/aravan, /en/aravan). A second name in
 brackets is another name the place is known by. These pages also list the
 nearest places with today's forecast.
 
-Towns: Gulcha, Kara-Kul.
+Towns: Gulcha, Kara-Kul, Bazar-Korgon, Kara-Suu, Kerben, Mailuu-Suu, Tash-Kumyr, Kochkor-Ata, Nookat, Kadamjay, Sulukta, Kok-Janggak, Aidarken, Kaindy, Shopokov, Orlovka.
 
 Villages: Otukchu, Nichke-Suu, Tabylgany, Namatbek, Jiydeli, Zeleny Gai (Koysary),
 Shalba (Tilekmat), Minbulak, Kosh-Korgon, Lama, Chaar-Tash, Aravan, Khoshchan,
