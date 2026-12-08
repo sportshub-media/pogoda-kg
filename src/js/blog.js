@@ -24,10 +24,11 @@ function renderBlogPosts(posts, lang = 'KG') {
     return;
   }
 
+  const prefix = lang === 'KG' ? '' : `/${lang.toLowerCase()}`;
   container.innerHTML = posts.map(post => {
     const data = post.translations[lang] || post.translations.EN;
     return `
-      <a href="/blog/${post.slug}" style="text-decoration: none; color: inherit;">
+      <a href="${prefix}/blog/${post.slug}" style="text-decoration: none; color: inherit;">
         <div class="news-card" style="min-height: 220px;">
           <img src="${post.image.replace(/\.jpg$/, ".webp")}" alt="${data.title}" class="news-card-img" loading="lazy" width="1536" height="1024">
           <div class="news-card-overlay">
@@ -47,10 +48,19 @@ function renderBlogPosts(posts, lang = 'KG') {
 
 // Search input handler on blog.html
 const searchInput = document.getElementById('blogSearchInput');
+// The list is paged at build time; an empty search box puts this page's cards back
+// instead of every post, and the pager is hidden while search results are shown.
+const pagedList = document.getElementById('blogCardsGrid')?.innerHTML;
 if (searchInput) {
   searchInput.addEventListener('input', () => {
     const query = searchInput.value.trim().toLowerCase();
     const lang = getCurrentLang() || 'KG';
+    const pager = document.querySelector('.blog-pager');
+    if (pager) pager.hidden = query !== '';
+    if (!query) {
+      document.getElementById('blogCardsGrid').innerHTML = pagedList;
+      return;
+    }
     const filtered = BLOG_POSTS.filter(post => {
       const data = post.translations[lang] || post.translations.EN;
       return data.title.toLowerCase().includes(query) || data.excerpt.toLowerCase().includes(query);

@@ -304,7 +304,7 @@ function localiseHref(href, lang, baseDir) {
     if (PAGE_SLUGS.has(segment) || CITY_IDS.has(segment)) return langUrl(lang, p) + suffix;
     const tomorrow = segment.match(/^([^/]+)\/(?:tomorrow|14-days|climate(?:\/[a-z]+)?)$/);
     if (tomorrow && CITY_IDS.has(tomorrow[1])) return langUrl(lang, p) + suffix;
-    if (/^daily\/\d{4}-\d{2}$/.test(segment)) return langUrl(lang, p) + suffix;
+    if (/^daily\/\d{4}-\d{2}$/.test(segment) || /^blog\/page\/\d+$/.test(segment)) return langUrl(lang, p) + suffix;
     const region = segment.match(/^region\/([a-z-]+)$/);
     if (region && REGION_KEY_BY_SLUG[region[1]]) return langUrl(lang, p) + suffix;
     return p + suffix;
@@ -2011,18 +2011,57 @@ const BLOG_SECTIONS_COPY = {
     RU: { guides: 'Гиды: поездки и сезонная погода', reports: 'Обзоры и прогнозы погоды', archive: url => `Ежедневные прогнозы с сентября 2026 года хранятся в <a href="${url}">архиве по месяцам: прогноз и факт</a>.` },
     KG: { guides: 'Колдонмолор: саякат жана мезгилдик аба ырайы', reports: 'Аба ырайы боюнча баяндамалар жана божомолдор', archive: url => `2026-жылдын сентябрынан бери күнүмдүк божомолдор <a href="${url}">айлар боюнча архивде (божомол жана факт)</a> сакталат.` }
 };
-function renderBlogSections(lang) {
-    const t = BLOG_SECTIONS_COPY[lang];
+// Reports are paged with real URLs (/blog, /blog/page/2, ...) so the list stays short
+// as articles are added (audit R13: 103 cards on one page). Guides stay on page 1.
+const BLOG_PAGE_SIZE = 12;
+const BLOG_PAGER_COPY = {
+    EN: { label: 'Report pages', prev: '← Previous', next: 'Next →', page: n => `page ${n}` },
+    RU: { label: 'Страницы обзоров', prev: '← Предыдущая', next: 'Следующая →', page: n => `страница ${n}` },
+    KG: { label: 'Баяндамалардын барактары', prev: '← Мурунку', next: 'Кийинки →', page: n => `${n}-бет` }
+};
+function blogLists() {
     const guideSlugs = new Set(PLACE_GUIDES.filter(g => g.regions || g.slug !== 'first-snow-watch-kyrgyzstan-high-passes-october').map(g => g.slug));
     const guides = BLOG_POSTS.filter(post => guideSlugs.has(post.slug));
     const reports = BLOG_POSTS.filter(post => !guideSlugs.has(post.slug));
-    const latestMonth = ARCHIVE_MONTHS[ARCHIVE_MONTHS.length - 1];
-    return `<h2 class="section-title">${t.guides}</h2>
-    <div class="blog-grid">${renderBlogListHTML(lang, guides)}\n    </div>
-    <h2 class="section-title blog-reports-title">${t.reports}</h2>
-    ${latestMonth ? `<p class="section-desc">${t.archive(langUrl(lang, `/daily/${latestMonth}`))}</p>` : ''}
-    <div id="blogCardsGrid" class="blog-grid">${renderBlogListHTML(lang, reports)}\n    </div>`;
+    return { guides, reports, pages: Math.max(1, Math.ceil(reports.length / BLOG_PAGE_SIZE)) };
 }
+const blogPagePath = n => (n === 1 ? '/blog' : `/blog/page/${n}`);
+function blogPager(lang, page, pages) {
+    if (pages < 2) return '';
+    const t = BLOG_PAGER_COPY[lang];
+    const link = (n, text, rel) => `<a href="${langUrl(lang, blogPagePath(n))}"${rel ? ` rel="${rel}"` : ''}>${text}</a>`;
+    const numbers = Array.from({ length: pages }, (_, i) => i + 1)
+        .map(n => (n === page ? `<span aria-current="page">${n}</span>` : link(n, n))).join('');
+    return `<nav class="blog-pager" aria-label="${t.label}">${page > 1 ? link(page - 1, t.prev, 'prev') : ''}${numbers}${page < pages ? link(page + 1, t.next, 'next') : ''}</nav>`;
+}
+function renderBlogSections(lang, page = 1) {
+    const t = BLOG_SECTIONS_COPY[lang];
+    const { guides, reports, pages } = blogLists();
+    const shown = reports.slice((page - 1) * BLOG_PAGE_SIZE, page * BLOG_PAGE_SIZE);
+    const latestMonth = ARCHIVE_MONTHS[ARCHIVE_MONTHS.length - 1];
+    return `${page === 1 ? `<h2 class="section-title">${t.guides}</h2>
+    <div class="blog-grid">${renderBlogListHTML(lang, guides)}\n    </div>
+    ` : ''}<h2 class="section-title blog-reports-title">${t.reports}${page > 1 ? ` — ${BLOG_PAGER_COPY[lang].page(page)}` : ''}</h2>
+    ${latestMonth ? `<p class="section-desc">${t.archive(langUrl(lang, `/daily/${latestMonth}`))}</p>` : ''}
+    <div id="blogCardsGrid" class="blog-grid">${renderBlogListHTML(lang, shown)}\n    </div>
+    ${blogPager(lang, page, pages)}`;
+}
+// Page 2+ of /blog: same shell, its own title, canonical and hreflang.
+function renderBlogPage(shell, lang, page) {
+    const suffix = ` — ${BLOG_PAGER_COPY[lang].page(page)}`;
+    const url = langUrl(lang, blogPagePath(page));
+    const title = (shell.match(/<title>(.*?)<\/title>/) || [])[1] || '';
+    const description = (shell.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
+    const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, blogPagePath(page))}" />`).join('')
+        + `\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg${blogPagePath(page)}" />`;
+    return withHeadMeta(shell, { title: title.replace(/( \| Pogoda\.kg)?$/, `${suffix}$1`), description: description && `${description.replace(/\.$/, '')}${suffix}.` })
+        .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+"\s*\/>\n?/g, '')
+        .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="https://pogoda.kg${url}">${alternates}`)
+        .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${url}">`)
+        .replace(/(<h1\b[^>]*?) data-i18n="news_title"([^>]*>)([^<]*)/, (m, open, close, text) => `${open}${close}${text.trim()}${suffix}`)
+        .replace(BLOG_GRID_RE, () => renderBlogSections(lang, page));
+}
+const BLOG_GRID_RE = /<h2 class="section-title" data-i18n="news_latest_heading">[^<]*<\/h2>\s*<div id="blogCardsGrid" class="blog-grid"><\/div>/;
 
 function renderBlogListHTML(lang, posts = BLOG_POSTS) {
     return posts.map(post => {
@@ -2270,8 +2309,14 @@ htmlFiles.forEach(file => {
 </head>`);
         }
         if (file === 'blog.html') {
-            translated = mustReplace(translated, /<h2 class="section-title" data-i18n="news_latest_heading">[^<]*<\/h2>\s*<div id="blogCardsGrid" class="blog-grid"><\/div>/, () => renderBlogSections(lang), 'blog sections', 'blog.html');
-            translated = translated.replace('"url": "https://pogoda.kg/blog"', `"url": "https://pogoda.kg${fullUrl}"`);
+            const blogShell = translated.replace('"url": "https://pogoda.kg/blog"', `"url": "https://pogoda.kg${fullUrl}"`);
+            translated = mustReplace(blogShell, BLOG_GRID_RE, () => renderBlogSections(lang, 1), 'blog sections', 'blog.html');
+            for (let page = 2; page <= blogLists().pages; page++) {
+                const pagePath = path.join(OUT_DIR, prefix, 'blog', 'page', `${page}.html`);
+                fs.mkdirSync(path.dirname(pagePath), { recursive: true });
+                fs.writeFileSync(pagePath, finalisePage(renderBlogPage(blogShell, lang, page), lang, blogPagePath(page)));
+                sitemapUrls.push({ loc: langUrl(lang, blogPagePath(page)), sources: ['src/blog.html', 'src/js/blog-posts-data.js'] });
+            }
         }
 
         // Fill in the homepage's news grid with the current top 5 blog posts, in

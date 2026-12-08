@@ -2763,3 +2763,9 @@ a.card-tomorrow:hover { text-decoration: underline; }
   .ten-day-day { font-size: 14px; }
   .ten-day-temp { font-size: 16px; white-space: normal; text-align: center; }
 }
+/* /blog pager (audit R13) */
+.blog-pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 32px 0 0; }
+.blog-pager a, .blog-pager span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-main); font-weight: 600; text-decoration: none; }
+.blog-pager a:hover { border-color: var(--primary); color: var(--primary); }
+.blog-pager span[aria-current] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.blog-pager[hidden] { display: none; }
