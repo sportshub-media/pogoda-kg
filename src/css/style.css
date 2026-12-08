@@ -2769,3 +2769,29 @@ a.card-tomorrow:hover { text-decoration: underline; }
 .blog-pager a:hover { border-color: var(--primary); color: var(--primary); }
 .blog-pager span[aria-current] { background: var(--primary); border-color: var(--primary); color: #fff; }
 .blog-pager[hidden] { display: none; }
+/* One card system (audit 8.6). Two variants share radius, shadow and padding:
+   data cards (weather values: hero, hourly, days, details, other places, news) are
+   navy glass; content cards (passes, warnings, regions, FAQ, contact) use the page
+   surface. Only the shape tokens live here; colours stay with each variant. */
+:root { --card-radius: 20px; --card-radius-sm: 14px; --card-pad: 24px; }
+@media (max-width: 640px) { :root { --card-radius: 16px; --card-radius-sm: 12px; } }
+.hero-weather-card, .detail-card, .other-country-card, .ten-day-pill, .news-card, .region-card,
+.travel-card, .warning-region, .contact-card, .weekly-card, .map-view-box, .faq-item { border-radius: var(--card-radius); box-shadow: var(--shadow); }
+.hourly-card, .table-scroll { border-radius: var(--card-radius-sm); }
+@media (min-width: 641px) { .detail-card, .travel-card, .weekly-card, .warning-region, .region-card { padding: var(--card-pad); } }
+/* Text and table sections on place pages: heading, intro, table and notes share one
+   left edge in a centred 900 px column (audit 8.6: centred headings sat over
+   left-aligned content at three different indents). */
+.city-climate, .place-guides, .nearby-places, .city-passes { max-width: 980px; }
+.city-climate .section-header, .place-guides .section-header, .nearby-places .section-header, .city-passes .section-header,
+.city-climate .section-title, .place-guides .section-title, .nearby-places .section-title, .city-passes .section-title { text-align: left; }
+.city-climate .section-desc, .place-guides .section-desc, .nearby-places .section-desc, .city-passes .section-desc,
+.city-climate > p, .nearby-places > p, .city-passes > p { max-width: none; margin-left: 0; margin-right: 0; text-align: left; }
+.city-climate .forecast-table { max-width: none; width: 100%; }
+.place-guides-list { margin: 8px 0 0; max-width: none; }
+.city-climate .section-header, .place-guides .section-header, .nearby-places .section-header, .city-passes .section-header { margin-bottom: 16px; }
+.place-guides-list a { padding-left: 0; padding-right: 0; }
+/* Same rule on the derived pages (region hubs, tomorrow, 14 days, climate, warnings,
+   archive): their tables and lists are left-aligned, so the headings and intros are too. */
+.tomorrow-section .section-title, .tomorrow-section h2, .tomorrow-section h3 { text-align: left; }
+.tomorrow-section .section-desc { text-align: left; max-width: 900px; margin-left: 0; margin-right: 0; }
