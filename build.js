@@ -307,6 +307,8 @@ function localiseHref(href, lang, baseDir) {
     return p + suffix;
 }
 
+const AI_IMAGE_NOTE = { EN: 'AI-generated illustration', RU: 'Иллюстрация создана ИИ', KG: 'Иллюстрация ЖИ менен түзүлгөн' };
+
 // Everything every generated page needs once its own content is in place.
 function finalisePage(html, lang, basePath, baseDir = '/') {
     let out = html.replace(/(<a\b[^>]*?\shref=")([^"]*)(")/g, (m, open, href, close) => open + localiseHref(href, lang, baseDir) + close);
@@ -361,6 +363,15 @@ function finalisePage(html, lang, basePath, baseDir = '/') {
     // Generated photos are served as WebP (~50% smaller, audit L1); the JPEGs stay
     // only for og:image / JSON-LD, where some social networks still expect JPEG.
     out = out.replace(/((?:src|href)="|url\(')([^"')]*\/images\/generated\/[^"')]+)\.jpg(?=["'])/g, '$1$2.webp');
+
+    // Images in images/generated/ are AI-made; say so where they are shown large
+    // (audit: they were presented as photos). Heroes get a corner note, article
+    // images a caption; small card thumbnails are left alone.
+    const aiNote = `<span class="ai-image-note">${AI_IMAGE_NOTE[lang]}</span>`;
+    out = out.replace(/(<section class="hero-section"[^>]*\/images\/generated\/[^>]*>|<(?:section|div) class="[^"]*\b(?:daily-hero|passes-hero|page-banner--(?:news|map|support))\b[^"]*"[^>]*>)/g, `$1${aiNote}`);
+    if (basePath.startsWith('/blog/')) {
+        out = out.replace(/(<img [^>]*src="[^"]*\/images\/generated\/[^"]*"[^>]*>)/g, `<figure class="ai-figure">$1<figcaption class="ai-image-caption">${AI_IMAGE_NOTE[lang]}</figcaption></figure>`);
+    }
 
     return out.replace(/"https:\/\/pogoda\.kg\/assets\/favicon\.svg"/g, '"https://pogoda.kg/assets/apple-touch-icon.png"');
 }
@@ -1840,14 +1851,10 @@ htmlFiles.forEach(file => {
                     `<p class="section-desc" id="weeklyForecastDesc">${citySections.weeklyDesc}</p>`
                 );
 
-                // Use the city's own dedicated photo instead of the generic homepage
-                // hero image, for the background, preload hint, and social share previews.
-                // Villages have no photo of their own and keep the generic mountain hero.
+                // Social share previews use the city's own image; the hero keeps the
+                // homepage background (and its preload). Villages have no image of their own.
                 if (city.image) {
-                const cityImagePath = `/${city.image}`;
-                const cityImageUrl = `https://pogoda.kg${cityImagePath}`;
-                cityHtml = cityHtml.replace(/url\('\/assets\/images\/hero_mountains\.webp'\)/, `url('${cityImagePath}')`);
-                cityHtml = cityHtml.replace(/<link rel="preload" as="image" href="\/assets\/images\/hero_mountains\.webp" fetchpriority="high">/, `<link rel="preload" as="image" href="${cityImagePath}" fetchpriority="high">`);
+                const cityImageUrl = `https://pogoda.kg/${city.image}`;
                 cityHtml = cityHtml.replace(/<meta property="og:image" content="[^"]+">/, `<meta property="og:image" content="${cityImageUrl}">`);
                 cityHtml = cityHtml.replace(/<meta name="twitter:image" content="[^"]+">/, `<meta name="twitter:image" content="${cityImageUrl}">`);
                 }
