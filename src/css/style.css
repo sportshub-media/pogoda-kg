@@ -2667,3 +2667,24 @@ nav.main-nav ul.nav-tools-menu { background: #ffffff; backdrop-filter: none; -we
   .breadcrumbs-container { padding: 0 16px !important; margin-top: 12px !important; font-size: 13px !important; line-height: 1.7; }
   .breadcrumbs-container > span[style*="margin"] { margin: 0 4px !important; }
 }
+
+/* Climate by month (/bishkek/climate, /bishkek/climate/january) */
+.climate-facts-table { max-width: 640px; }
+.climate-facts-table th[scope="row"] { text-align: left; font-weight: 500; color: var(--text-sub); white-space: normal; }
+.climate-facts-table td { font-weight: 600; }
+.climate-page .section-desc { text-align: left; }
+.month-links span[aria-current] { display: inline-block; padding: 10px 16px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 15px; }
+.section-more-link { font-weight: 600; text-decoration: none; }
+@media (max-width: 640px) {
+  .climate-months-table { min-width: 0; }
+  .climate-months-table .col-extra { display: none; }
+  .climate-facts-table { min-width: 0; }
+  .climate-facts-table td, .climate-facts-table th { white-space: normal; }
+}
+@media (max-width: 640px) {
+  .region-table { min-width: 0; font-size: 13px; }
+  .region-table td, .region-table th { white-space: normal; padding: 9px 6px; }
+}
+@media (max-width: 640px) {
+  .region-table thead th, .long-table thead th, .climate-months-table thead th { white-space: normal; }
+}

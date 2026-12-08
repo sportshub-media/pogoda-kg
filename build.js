@@ -302,7 +302,7 @@ function localiseHref(href, lang, baseDir) {
     if (post) return langUrl(lang, `/blog/${post[1]}`) + suffix;
     const segment = p.slice(1);
     if (PAGE_SLUGS.has(segment) || CITY_IDS.has(segment)) return langUrl(lang, p) + suffix;
-    const tomorrow = segment.match(/^([^/]+)\/(?:tomorrow|14-days)$/);
+    const tomorrow = segment.match(/^([^/]+)\/(?:tomorrow|14-days|climate(?:\/[a-z]+)?)$/);
     if (tomorrow && CITY_IDS.has(tomorrow[1])) return langUrl(lang, p) + suffix;
     if (/^daily\/\d{4}-\d{2}$/.test(segment)) return langUrl(lang, p) + suffix;
     const region = segment.match(/^region\/([a-z-]+)$/);
@@ -670,12 +670,15 @@ function cityClimateSection(lang, city) {
         warm: MONTH_NAMES[lang][warm], warmMax: signedTemp(months[warm].max, lang, 1),
         cold: MONTH_NAMES[lang][cold], coldMin: signedTemp(months[cold].min, lang, 1)
     };
-    const rows = months.map((m, i) => `<tr><th scope="row">${MONTH_NAMES[lang][i]}</th><td>${signedTemp(m.max, lang, 1)}°C</td><td>${signedTemp(m.min, lang, 1)}°C</td></tr>`).join('');
+    const pages = hasClimatePages(city);
+    const monthCell = i => (pages ? `<a href="${langUrl(lang, climatePath(city, i))}">${MONTH_NAMES[lang][i]}</a>` : MONTH_NAMES[lang][i]);
+    const rows = months.map((m, i) => `<tr><th scope="row">${monthCell(i)}</th><td>${signedTemp(m.max, lang, 1)}°C</td><td>${signedTemp(m.min, lang, 1)}°C</td></tr>`).join('');
     return `<section class="section-wrapper defer-render city-climate">
     <div class="section-header"><h2 class="section-title">${t.title(city)}</h2></div>
     <p class="section-desc">${t.facts(f)}</p>
     <div class="table-scroll"><table class="forecast-table"><thead><tr>${t.cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="section-desc table-source">${t.source(f)}</p>
+    <p class="section-desc table-source">${t.source(f)}</p>${pages ? `
+    <p class="section-desc"><a class="section-more-link" href="${langUrl(lang, climatePath(city))}">${CLIMATE_PAGE_COPY[lang].link} →</a></p>` : ''}
   </section>
 
   `;
@@ -1249,13 +1252,13 @@ function regionPlaces(lang, key) {
 }
 
 // "Home / Chuy Region / Kant" (and "/ Tomorrow" on tomorrow pages), visible and as BreadcrumbList.
-function placeCrumbs(lang, city, extra) {
+function placeCrumbs(lang, city, ...extras) {
     const t = TRANSLATIONS[lang];
     const items = [
         { name: t.nav_home, path: '/' },
         { name: regionName(lang, city.regionKey), path: regionPath(city.regionKey) },
         { name: cityDisplayName(lang, city), path: `/${city.id}` },
-        ...(extra ? [extra] : [])
+        ...extras
     ];
     const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: `https://pogoda.kg${langUrl(lang, item.path)}` })) };
     const sep = '\n    <span style="margin: 0 8px;">/</span>\n    ';
@@ -1502,6 +1505,196 @@ function renderLongPage(shell, lang, city) {
             .replace(/<meta name="twitter:image" content="[^"]+">/, `<meta name="twitter:image" content="https://pogoda.kg/${city.image}">`);
     }
     return out;
+}
+
+// Climate by month for LONG_CITIES: /bishkek/climate (a 12-month table) and
+// /bishkek/climate/january ... (audit: "погода в Бишкеке в январе" queries).
+// Averages from climate-normals.json, day counts, records and year-to-year range
+// from climate-months.json (scripts/build-climate-months.mjs).
+const CLIMATE_MONTHS_PATH = path.join(SRC_DIR, 'data', 'climate-months.json');
+const CLIMATE_MONTHS = fs.existsSync(CLIMATE_MONTHS_PATH) ? JSON.parse(fs.readFileSync(CLIMATE_MONTHS_PATH, 'utf8')) : null;
+const MONTH_SLUGS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const DAYS_IN_MONTH = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const KG_MONTH_LOC = ['январда', 'февралда', 'мартта', 'апрелде', 'майда', 'июнда', 'июлда', 'августта', 'сентябрда', 'октябрда', 'ноябрда', 'декабрда'];
+const KG_CITY_LOC = { bishkek: 'Бишкекте', osh: 'Ошто', 'jalal-abad': 'Жалал-Абадда', karakol: 'Караколдо', tokmok: 'Токмокто' };
+const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
+const hasClimatePages = city => LONG_CITY_SET.has(city.id) && !!(CLIMATE_MONTHS && CLIMATE_MONTHS.cities[city.id] && CLIMATE && CLIMATE.cities[city.id]);
+const climatePath = (city, m) => `/${city.id}/climate${m == null ? '' : `/${MONTH_SLUGS[m]}`}`;
+const monthLower = (lang, m) => (lang === 'EN' ? MONTH_NAMES.EN[m] : MONTH_NAMES[lang][m].toLowerCase());
+const recordDate = (lang, iso) => (lang === 'KG' ? `${iso.slice(0, 4)}-ж., ${dayMonth(lang, iso)}` : `${dayMonth(lang, iso)} ${iso.slice(0, 4)}`);
+
+const CLIMATE_PAGE_COPY = {
+    EN: {
+        crumb: 'Climate', link: 'Climate by month',
+        indexMeta: (city, p) => ({ title: `${city.name} Climate by Month: Temperature and Rain`, description: `Month-by-month climate of ${city.name}, Kyrgyzstan: average highs and lows, precipitation, frost nights and hot days, from ten years of ERA5 data (${p}).` }),
+        indexH1: city => `${city.name} climate by month`,
+        indexIntro: (city, p, warm, warmV, cold, coldV, wet, wetMm) => `What each month is usually like in ${city.name}, from ten years of ERA5 reanalysis data (${p}). The warmest month is ${warm} (average high ${warmV}°C), the coldest ${cold} (average low ${coldV}°C), and the wettest ${wet} (${wetMm} mm).`,
+        cols: ['Month', 'Day', 'Night', 'Precipitation', 'Days with 1 mm+', 'Frost nights'],
+        monthMeta: (city, m, p) => ({ title: `${city.name} Weather in ${MONTH_NAMES.EN[m]}: Climate and Averages`, description: `What ${MONTH_NAMES.EN[m]} is like in ${city.name}: average high and low, rain and snow days, frost nights and the warmest and coldest values of ${p}, from ERA5 data.` }),
+        monthH1: (city, m) => `${city.name} weather in ${MONTH_NAMES.EN[m]}: what to expect`,
+        lead: (city, m, max, min, p) => `In ${MONTH_NAMES.EN[m]}, ${city.name} averages a daytime high of ${max}°C and a night low of ${min}°C (ERA5, ${p}).`,
+        frost: (p, ice) => (p === 0 ? 'Frost is practically unknown in this month.' : `Nights fall below freezing on ${p}% of days${ice >= 5 ? `, and on ${ice}% the temperature stays below zero all day` : ''}.`),
+        hot: p => `Afternoons reach +30°C or more on ${p}% of days.`,
+        wet: (days, mm) => `Rain or snow of 1 mm or more falls on about ${days} ${days === 1 ? 'day' : 'days'} of the month, ${mm} mm in total on average.`,
+        snow: days => `Snow falls on about ${days} ${days === 1 ? 'day' : 'days'}.`,
+        records: (m, p, hi, hiDate, lo, loDate) => `In ${p} the highest ${MONTH_NAMES.EN[m]} temperature was ${hi}°C (${hiDate}) and the lowest ${lo}°C (${loDate}).`,
+        years: (m, wy, wv, cy, cv) => `Years differ: the warmest ${MONTH_NAMES.EN[m]} was in ${wy} (average high ${wv}°C), the coldest in ${cy} (${cv}°C).`,
+        around: (prev, pv, cur, cv, next, nv) => `Average daytime highs: ${prev} ${pv}°C, ${cur} ${cv}°C, ${next} ${nv}°C.`,
+        factsTitle: m => `${MONTH_NAMES.EN[m]} in numbers`,
+        labels: p => ['Average high', 'Average low', 'Precipitation', 'Days with 1 mm or more', 'Days with snow', 'Frost nights (below 0°C)', 'Days below 0°C all day', 'Days of +30°C or more', `Highest, ${p}`, `Lowest, ${p}`],
+        daysUnit: n => `about ${n}`, mm: 'mm',
+        otherTitle: m => `${MONTH_NAMES.EN[m]} in other cities`, otherCols: ['City', 'Day', 'Night', 'Precipitation'],
+        archive: label => `How ${label} went: forecast vs actual, day by day`,
+        long: '14-day forecast', today: city => `Weather in ${city.name} today`, all: 'All months', more: 'See also',
+        source: p => `Averages and day counts come from the ERA5 reanalysis (Copernicus/ECMWF) via Open-Meteo for ${p}. They describe a model grid area, not a single weather station, so records can differ from station records.`
+    },
+    RU: {
+        crumb: 'Климат', link: 'Климат по месяцам',
+        indexMeta: (city, p) => ({ title: `Климат в ${ruCity(city).prep} по месяцам: температура и осадки`, description: `Погода в ${ruCity(city).prep} по месяцам: средняя температура днём и ночью, осадки, морозные ночи и жаркие дни по данным ERA5 за 10 лет (${p}).` }),
+        indexH1: city => `Климат в ${ruCity(city).prep} по месяцам`,
+        indexIntro: (city, p, warm, warmV, cold, coldV, wet, wetMm) => `Какая погода обычно бывает в ${ruCity(city).prep} в каждом месяце — по данным реанализа ERA5 за ${p} годы. Самый тёплый месяц — ${warm} (днём в среднем ${warmV}°C), самый холодный — ${cold} (ночью в среднем ${coldV}°C), больше всего осадков — в ${RU_MONTHS_PREP[MONTH_NAMES.RU.map(x => x.toLowerCase()).indexOf(wet)]} (${wetMm} мм).`,
+        cols: ['Месяц', 'Днём', 'Ночью', 'Осадки', 'Дней с осадками 1 мм+', 'Морозных ночей'],
+        monthMeta: (city, m, p) => ({ title: `Погода в ${ruCity(city).prep} в ${RU_MONTHS_PREP[m]}: климат и норма`, description: `Какая погода в ${ruCity(city).prep} в ${RU_MONTHS_PREP[m]}: средняя температура днём и ночью, дни с дождём и снегом, морозные ночи, самые тёплые и холодные значения за ${p} годы по данным ERA5.` }),
+        monthH1: (city, m) => `Погода в ${ruCity(city).prep} в ${RU_MONTHS_PREP[m]}: чего ожидать`,
+        lead: (city, m, max, min, p) => `В ${RU_MONTHS_PREP[m]} в ${ruCity(city).prep} днём в среднем ${max}°C, ночью ${min}°C (ERA5, ${p}).`,
+        frost: (p, ice) => (p === 0 ? 'Морозов в этом месяце практически не бывает.' : `Ночью ниже нуля в ${p}% дней${ice >= 5 ? `, а в ${ice}% дней температура весь день держится ниже нуля` : ''}.`),
+        hot: p => `Днём +30°C и выше — в ${p}% дней.`,
+        wet: (days, mm) => `Дождь или снег от 1 мм выпадает примерно в ${days} ${ruPlural(days, ['день', 'дня', 'дней'])} месяца, в сумме в среднем ${mm} мм.`,
+        snow: days => `Снег идёт примерно ${days} ${ruPlural(days, ['день', 'дня', 'дней'])} в месяц.`,
+        records: (m, p, hi, hiDate, lo, loDate) => `За ${p} годы самая высокая температура в ${RU_MONTHS_PREP[m]} — ${hi}°C (${hiDate}), самая низкая — ${lo}°C (${loDate}).`,
+        years: (m, wy, wv, cy, cv) => `Годы различаются: самый тёплый ${MONTH_NAMES.RU[m].toLowerCase()} был в ${wy} году (днём в среднем ${wv}°C), самый холодный — в ${cy} году (${cv}°C).`,
+        around: (prev, pv, cur, cv, next, nv) => `Средняя дневная температура: ${prev} ${pv}°C, ${cur} ${cv}°C, ${next} ${nv}°C.`,
+        factsTitle: m => `${MONTH_NAMES.RU[m]} в цифрах`,
+        labels: p => ['Средний максимум', 'Средний минимум', 'Осадки', 'Дней с осадками от 1 мм', 'Дней со снегом', 'Морозных ночей (ниже 0°C)', 'Дней ниже 0°C весь день', 'Дней с +30°C и выше', `Максимум за ${p}`, `Минимум за ${p}`],
+        daysUnit: n => `около ${n}`, mm: 'мм',
+        otherTitle: m => `${MONTH_NAMES.RU[m]} в других городах`, otherCols: ['Город', 'Днём', 'Ночью', 'Осадки'],
+        archive: label => `Как прошёл ${label}: прогноз и факт по дням`,
+        long: 'Погода на 14 дней', today: city => `Погода в ${ruCity(city).prep} сегодня`, all: 'Все месяцы', more: 'Смотрите также',
+        source: p => `Средние значения и число дней — по данным реанализа ERA5 (Copernicus/ECMWF) через Open-Meteo за ${p} годы. Они описывают ячейку модели, а не отдельную метеостанцию, поэтому рекорды могут отличаться от станционных.`
+    },
+    KG: {
+        crumb: 'Климат', link: 'Айлар боюнча климат',
+        indexMeta: (city, p) => ({ title: `${city.nativeName}: айлар боюнча климат, температура жана жаан-чачын`, description: `${city.nativeName} шаарынын айлар боюнча климаты: күндүзгү жана түнкү орточо температура, жаан-чачын, аяздуу түндөр жана ысык күндөр, ERA5 маалыматы боюнча 10 жыл (${p}).` }),
+        indexH1: city => `${city.nativeName}: айлар боюнча климат`,
+        indexIntro: (city, p, warm, warmV, cold, coldV, wet, wetMm) => `${KG_CITY_LOC[city.id]} ар бир айда адатта кандай аба ырайы болот — ${p}-жылдардагы ERA5 реанализинин маалыматы боюнча. Эң жылуу ай — ${warm} (күндүз орточо ${warmV}°C), эң суук ай — ${cold} (түнкүсүн орточо ${coldV}°C), эң көп жаан-чачын — ${wet} (${wetMm} мм).`,
+        cols: ['Ай', 'Күндүз', 'Түнкүсүн', 'Жаан-чачын', '1 мм+ жаан-чачындуу күндөр', 'Аяздуу түндөр'],
+        monthMeta: (city, m, p) => ({ title: `${KG_CITY_LOC[city.id]} ${KG_MONTH_LOC[m]} аба ырайы: климат жана норма`, description: `${KG_CITY_LOC[city.id]} ${KG_MONTH_LOC[m]} аба ырайы кандай: күндүзгү жана түнкү орточо температура, жаан жана кар жааган күндөр, аяздуу түндөр, ${p}-жылдардагы эң жылуу жана эң суук маанилер, ERA5 маалыматы боюнча.` }),
+        monthH1: (city, m) => `${KG_CITY_LOC[city.id]} ${KG_MONTH_LOC[m]} аба ырайы: эмнени күтүү керек`,
+        lead: (city, m, max, min, p) => `${capital(KG_MONTH_LOC[m])} ${KG_CITY_LOC[city.id]} күндүз орточо ${max}°C, түнкүсүн ${min}°C (ERA5, ${p}).`,
+        frost: (p, ice) => (p === 0 ? 'Бул айда аяз дээрлик болбойт.' : `Күндөрдүн ${p}% түнкүсүн нөлдөн төмөн болот${ice >= 5 ? `, ал эми ${ice}% күндөрдө температура күнү бою нөлдөн төмөн турат` : ''}.`),
+        hot: p => `Күндөрдүн ${p}% күндүз +30°C жана андан жогору болот.`,
+        wet: (days, mm) => `1 мм жана андан көп жаан же кар айына болжол менен ${days} күн жаайт, бардыгы орточо ${mm} мм.`,
+        snow: days => `Кар болжол менен ${days} күн жаайт.`,
+        records: (m, p, hi, hiDate, lo, loDate) => `${p}-жылдары ${KG_MONTH_LOC[m]} эң жогорку температура ${hi}°C (${hiDate}), эң төмөнкүсү ${lo}°C (${loDate}) болгон.`,
+        years: (m, wy, wv, cy, cv) => `Жылдар ар түрдүү: эң жылуу ${MONTH_NAMES.KG[m].toLowerCase()} ${wy}-жылы болгон (күндүз орточо ${wv}°C), эң суугу ${cy}-жылы (${cv}°C).`,
+        around: (prev, pv, cur, cv, next, nv) => `Орточо күндүзгү температура: ${prev} ${pv}°C, ${cur} ${cv}°C, ${next} ${nv}°C.`,
+        factsTitle: m => `${MONTH_NAMES.KG[m]} сандар менен`,
+        labels: p => ['Орточо максимум', 'Орточо минимум', 'Жаан-чачын', '1 мм+ жаан-чачындуу күндөр', 'Кар жааган күндөр', 'Аяздуу түндөр (0°C төмөн)', 'Күнү бою 0°C төмөн күндөр', '+30°C жана андан жогору күндөр', `Эң жогорку, ${p}`, `Эң төмөнкү, ${p}`],
+        daysUnit: n => `болжол менен ${n}`, mm: 'мм',
+        otherTitle: m => `${MONTH_NAMES.KG[m]} башка шаарларда`, otherCols: ['Шаар', 'Күндүз', 'Түнкүсүн', 'Жаан-чачын'],
+        archive: label => `${label}: божомол жана факт күн сайын`,
+        long: '14 күндүк божомол', today: city => `${city.nativeName}: бүгүнкү аба ырайы`, all: 'Бардык айлар', more: 'Дагы караңыз',
+        source: p => `Орточо маанилер жана күндөрдүн саны ${p}-жылдардагы ERA5 реанализинен (Copernicus/ECMWF) Open-Meteo аркылуу алынган. Алар бир метеостанцияны эмес, моделдин торчосун сүрөттөйт, ошондуктан рекорддор станциянын рекорддорунан айырмаланышы мүмкүн.`
+    }
+};
+
+// Shared head/breadcrumb plumbing for the climate pages (daily.html shell, like /14-days).
+function climateShell(shell, lang, city, meta, pagePath, crumbs, main) {
+    const url = langUrl(lang, pagePath);
+    const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, pagePath)}" />`).join('')
+        + `\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg${pagePath}" />`;
+    let out = withHeadMeta(shell, normaliseMeta(meta, lang))
+        .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+"\s*\/>\n?/g, '')
+        .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="https://pogoda.kg${url}">${alternates}`)
+        .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${url}">`)
+        .replace(/<script type="module" src="[^"]*daily-briefing\.js\?v=\d+" defer><\/script>/, '<script type="module" src="/js/warnings.js?v=1" defer></script>')
+        .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs.schema)}</script>\n</head>`)
+        .replace(/<div class="breadcrumbs-container"([^>]*)>[\s\S]*?<\/div>\n/, (m, attrs) => `<div class="breadcrumbs-container"${attrs}>\n    ${crumbs.html}\n  </div>\n`)
+        .replace(/<main>[\s\S]*<\/main>/, () => main);
+    if (city.image) {
+        out = out.replace(/<meta property="og:image" content="[^"]+">/, `<meta property="og:image" content="https://pogoda.kg/${city.image}">`)
+            .replace(/<meta name="twitter:image" content="[^"]+">/, `<meta name="twitter:image" content="https://pogoda.kg/${city.image}">`);
+    }
+    return out;
+}
+
+function renderClimateIndex(shell, lang, city) {
+    const copy = CLIMATE_PAGE_COPY[lang];
+    const normals = CLIMATE.cities[city.id], stats = CLIMATE_MONTHS.cities[city.id], period = CLIMATE_MONTHS.period;
+    const months = normals.months;
+    const pick = better => months.reduce((best, m, i) => (better(m, months[best]) ? i : best), 0);
+    const warm = pick((a, b) => a.max > b.max), cold = pick((a, b) => a.min < b.min), wet = pick((a, b) => a.precip > b.precip);
+    const intro = copy.indexIntro(city, period, monthLower(lang, warm), signedTemp(months[warm].max, lang, 1), monthLower(lang, cold), signedTemp(months[cold].min, lang, 1), monthLower(lang, wet), Math.round(months[wet].precip));
+    const days = (p, m) => Math.round((p / 100) * DAYS_IN_MONTH[m]);
+    const rows = months.map((m, i) => `<tr><th scope="row"><a href="${langUrl(lang, climatePath(city, i))}">${MONTH_NAMES[lang][i]}</a></th><td>${signedTemp(m.max, lang, 1)}°C</td><td>${signedTemp(m.min, lang, 1)}°C</td><td>${Math.round(m.precip)} ${copy.mm}</td><td>${days(stats[i].wetPct, i)}</td><td>${days(stats[i].frostPct, i)}</td></tr>`).join('');
+    const main = `<main>
+    <section class="service-hero daily-hero"><div class="service-hero-content">
+      <p class="hero-kicker">${regionName(lang, city.regionKey)}</p>
+      <h1>${copy.indexH1(city)}</h1>
+      <p>${intro}</p>
+      <a class="hero-city-link" href="${langUrl(lang, `/${city.id}`)}">${copy.today(city)} →</a>
+    </div></section>
+    <section class="section-wrapper tomorrow-section climate-page">
+      <div class="table-scroll"><table class="forecast-table climate-months-table"><thead><tr>${copy.cols.map((c, i) => `<th scope="col"${i >= 4 ? ' class="col-extra"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${rows.replace(/<td>(\d+)<\/td><td>(\d+)<\/td><\/tr>/g, '<td class="col-extra">$1</td><td class="col-extra">$2</td></tr>')}</tbody></table></div>
+      <p class="section-desc table-source">${copy.source(period)}</p>
+      <h2 class="section-title">${copy.more}</h2>
+      <ul class="region-links"><li><a href="${langUrl(lang, `/${city.id}/14-days`)}">${copy.long}</a></li><li><a href="${langUrl(lang, regionPath(city.regionKey))}">${regionName(lang, city.regionKey)}</a></li></ul>
+    </section>
+  </main>`;
+    const crumbs = placeCrumbs(lang, city, { name: copy.crumb, path: climatePath(city) });
+    return climateShell(shell, lang, city, copy.indexMeta(city, period), climatePath(city), crumbs, warningStrip(lang, city.regionKey) + main);
+}
+
+function renderClimateMonth(shell, lang, city, m) {
+    const copy = CLIMATE_PAGE_COPY[lang];
+    const n = CLIMATE.cities[city.id].months[m], s = CLIMATE_MONTHS.cities[city.id][m], period = CLIMATE_MONTHS.period;
+    const t1 = v => signedTemp(v, lang, 1);
+    const days = p => Math.round((p / 100) * DAYS_IN_MONTH[m]);
+    const lead = [copy.lead(city, m, t1(n.max), t1(n.min), period), copy.frost(s.frostPct, s.icePct)];
+    if (s.hotPct >= 3) lead.push(copy.hot(s.hotPct));
+    lead.push(copy.wet(days(s.wetPct), Math.round(n.precip)));
+    if (days(s.snowPct) >= 1) lead.push(copy.snow(days(s.snowPct)));
+    const prev = (m + 11) % 12, next = (m + 1) % 12;
+    const months = CLIMATE.cities[city.id].months;
+    const facts = copy.labels(period);
+    const values = [`${t1(n.max)}°C`, `${t1(n.min)}°C`, `${Math.round(n.precip)} ${copy.mm}`, copy.daysUnit(days(s.wetPct)), copy.daysUnit(days(s.snowPct)), copy.daysUnit(days(s.frostPct)), copy.daysUnit(days(s.icePct)), copy.daysUnit(days(s.hotPct)),
+        `${t1(s.recMax[0])}°C <span class="archive-note">${recordDate(lang, s.recMax[1])}</span>`, `${t1(s.recMin[0])}°C <span class="archive-note">${recordDate(lang, s.recMin[1])}</span>`];
+    const factRows = facts.map((label, i) => ({ label, value: values[i], i }))
+        .filter(({ i }) => !((i === 4 && days(s.snowPct) < 1) || (i === 5 && days(s.frostPct) < 1) || (i === 6 && days(s.icePct) < 1) || (i === 7 && days(s.hotPct) < 1)))
+        .map(({ label, value }) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`).join('');
+    const others = LONG_VIEW.LONG_CITIES.map(id => CITIES.find(c => c.id === id)).filter(c => c && hasClimatePages(c)).map(other => {
+        const o = CLIMATE.cities[other.id].months[m];
+        const nameCell = other.id === city.id ? `<strong>${cityDisplayName(lang, other)}</strong>` : `<a href="${langUrl(lang, climatePath(other, m))}">${cityDisplayName(lang, other)}</a>`;
+        return `<tr><th scope="row">${nameCell}</th><td>${t1(o.max)}°C</td><td>${t1(o.min)}°C</td><td>${Math.round(o.precip)} ${copy.mm}</td></tr>`;
+    }).join('');
+    const archiveMonth = ARCHIVE_MONTHS.filter(month => monthIndex(month) === m).pop();
+    const more = [
+        archiveMonth ? `<li><a href="${langUrl(lang, `/daily/${archiveMonth}`)}">${copy.archive(lang === 'EN' ? ARCHIVE_COPY.EN.monthName(archiveMonth) : ARCHIVE_COPY[lang].monthName(archiveMonth).toLowerCase())}</a></li>` : '',
+        `<li><a href="${langUrl(lang, `/${city.id}/14-days`)}">${copy.long}</a></li>`,
+        `<li><a href="${langUrl(lang, `/${city.id}`)}">${copy.today(city)}</a></li>`
+    ].join('');
+    const chips = MONTH_NAMES[lang].map((name, i) => (i === m ? `<li><span aria-current="page">${name}</span></li>` : `<li><a href="${langUrl(lang, climatePath(city, i))}">${name}</a></li>`)).join('');
+    const main = `<main>
+    <section class="service-hero daily-hero"><div class="service-hero-content">
+      <p class="hero-kicker">${regionName(lang, city.regionKey)}</p>
+      <h1>${copy.monthH1(city, m)}</h1>
+      <p>${lead.join(' ')}</p>
+    </div></section>
+    <section class="section-wrapper tomorrow-section climate-page">
+      <h2 class="section-title">${copy.factsTitle(m)}</h2>
+      <div class="table-scroll"><table class="forecast-table climate-facts-table"><tbody>${factRows}</tbody></table></div>
+      <p class="section-desc">${copy.records(m, period, t1(s.recMax[0]), recordDate(lang, s.recMax[1]), t1(s.recMin[0]), recordDate(lang, s.recMin[1]))} ${copy.years(m, s.warmYear[0], t1(s.warmYear[1]), s.coldYear[0], t1(s.coldYear[1]))} ${copy.around(monthLower(lang, prev), t1(months[prev].max), monthLower(lang, m), t1(n.max), monthLower(lang, next), t1(months[next].max))}</p>
+      <h2 class="section-title">${copy.otherTitle(m)}</h2>
+      <div class="table-scroll"><table class="forecast-table"><thead><tr>${copy.otherCols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${others}</tbody></table></div>
+      <h2 class="section-title">${copy.more}</h2>
+      <ul class="place-guides-list">${more}</ul>
+      <h2 class="section-title">${copy.all}</h2>
+      <ul class="region-links month-links">${chips}</ul>
+      <p class="section-desc table-source">${copy.source(period)}</p>
+    </section>
+  </main>`;
+    const crumbs = placeCrumbs(lang, city, { name: copy.crumb, path: climatePath(city) }, { name: MONTH_NAMES[lang][m], path: climatePath(city, m) });
+    return climateShell(shell, lang, city, copy.monthMeta(city, m, period), climatePath(city, m), crumbs, main);
 }
 
 // Russian noun form for a count: 1 село, 2–4 села, 5+ сёл (11–14 take the last form).
@@ -2015,6 +2208,17 @@ htmlFiles.forEach(file => {
                 fs.writeFileSync(longPath, finalisePage(renderLongPage(translated, lang, city), lang, `/${city.id}/14-days`));
                 sitemapUrls.push({ loc: langUrl(lang, `/${city.id}/14-days`), sources: ['src/js/long-view.js'], dates: [isoDay(FORECAST_SNAPSHOT.generatedAt)] });
             });
+            CITIES.filter(hasClimatePages).forEach(city => {
+                const climateSources = ['src/data/climate-normals.json', 'src/data/climate-months.json'];
+                const indexPath = path.join(OUT_DIR, prefix, city.id, 'climate.html');
+                fs.mkdirSync(path.join(OUT_DIR, prefix, city.id, 'climate'), { recursive: true });
+                fs.writeFileSync(indexPath, finalisePage(renderClimateIndex(translated, lang, city), lang, climatePath(city)));
+                sitemapUrls.push({ loc: langUrl(lang, climatePath(city)), sources: climateSources });
+                MONTH_SLUGS.forEach((slug, m) => {
+                    fs.writeFileSync(path.join(OUT_DIR, prefix, city.id, 'climate', `${slug}.html`), finalisePage(renderClimateMonth(translated, lang, city, m), lang, climatePath(city, m)));
+                    sitemapUrls.push({ loc: langUrl(lang, climatePath(city, m)), sources: climateSources });
+                });
+            });
             const warningsPath = path.join(OUT_DIR, prefix, 'warnings.html');
             fs.writeFileSync(warningsPath, finalisePage(renderWarningsPage(translated, lang), lang, '/warnings'));
             sitemapUrls.push({ loc: langUrl(lang, '/warnings'), sources: [], dates: [isoDay(WARNINGS && WARNINGS.fetchedAt)] });
@@ -2348,7 +2552,7 @@ function sitemapGroup(loc) {
     if (/^\/blog(?:\/|$)/.test(p)) return 'news';
     if (/^\/daily\/\d{4}-\d{2}$/.test(p)) return 'daily-archive';
     if (/^\/region\//.test(p)) return 'regions';
-    const place = p.match(/^\/([^/]+)(?:\/tomorrow|\/14-days)?$/);
+    const place = p.match(/^\/([^/]+)(?:\/tomorrow|\/14-days|\/climate(?:\/[a-z]+)?)?$/);
     return (place && placeGroup.get(place[1])) || 'pages';
 }
 const sitemapFiles = Object.fromEntries(SITEMAP_GROUPS.map(group => [group, []]));

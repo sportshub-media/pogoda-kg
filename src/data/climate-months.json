@@ -1,0 +1,1397 @@
+{
+ "source": "Open-Meteo historical weather API (ERA5 / ERA5-Land reanalysis)",
+ "period": "2016–2025",
+ "generatedAt": "2026-12-08T15:48:21.912Z",
+ "cities": {
+  "bishkek": [
+   {
+    "frostPct": 98,
+    "icePct": 37,
+    "hotPct": 0,
+    "wetPct": 25,
+    "snowPct": 24,
+    "recMax": [
+     14.8,
+     "2024-01-10"
+    ],
+    "recMin": [
+     -28.5,
+     "2018-01-28"
+    ],
+    "warmYear": [
+     "2022",
+     5.5
+    ],
+    "coldYear": [
+     "2018",
+     -3.7
+    ]
+   },
+   {
+    "frostPct": 93,
+    "icePct": 23,
+    "hotPct": 0,
+    "wetPct": 31,
+    "snowPct": 27,
+    "recMax": [
+     20.6,
+     "2021-02-18"
+    ],
+    "recMin": [
+     -19.2,
+     "2016-02-11"
+    ],
+    "warmYear": [
+     "2021",
+     8.1
+    ],
+    "coldYear": [
+     "2018",
+     1.3
+    ]
+   },
+   {
+    "frostPct": 40,
+    "icePct": 1,
+    "hotPct": 0,
+    "wetPct": 43,
+    "snowPct": 16,
+    "recMax": [
+     26.3,
+     "2018-03-31"
+    ],
+    "recMin": [
+     -10.6,
+     "2018-03-17"
+    ],
+    "warmYear": [
+     "2023",
+     15.6
+    ],
+    "coldYear": [
+     "2017",
+     8.2
+    ]
+   },
+   {
+    "frostPct": 4,
+    "icePct": 0,
+    "hotPct": 1,
+    "wetPct": 44,
+    "snowPct": 2,
+    "recMax": [
+     31.7,
+     "2025-04-28"
+    ],
+    "recMin": [
+     -8.6,
+     "2021-04-03"
+    ],
+    "warmYear": [
+     "2022",
+     21.8
+    ],
+    "coldYear": [
+     "2017",
+     16.5
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 6,
+    "wetPct": 37,
+    "snowPct": 0,
+    "recMax": [
+     32.7,
+     "2025-05-22"
+    ],
+    "recMin": [
+     -0.3,
+     "2023-05-04"
+    ],
+    "warmYear": [
+     "2025",
+     26.3
+    ],
+    "coldYear": [
+     "2016",
+     20.6
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 39,
+    "wetPct": 25,
+    "snowPct": 0,
+    "recMax": [
+     37.7,
+     "2025-06-19"
+    ],
+    "recMin": [
+     8.3,
+     "2017-06-08"
+    ],
+    "warmYear": [
+     "2025",
+     31
+    ],
+    "coldYear": [
+     "2016",
+     27.1
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 70,
+    "wetPct": 13,
+    "snowPct": 0,
+    "recMax": [
+     40,
+     "2023-07-26"
+    ],
+    "recMin": [
+     12.4,
+     "2016-07-31"
+    ],
+    "warmYear": [
+     "2019",
+     34.9
+    ],
+    "coldYear": [
+     "2016",
+     27.8
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 52,
+    "wetPct": 13,
+    "snowPct": 0,
+    "recMax": [
+     38.5,
+     "2019-08-07"
+    ],
+    "recMin": [
+     9.6,
+     "2016-08-01"
+    ],
+    "warmYear": [
+     "2019",
+     32.1
+    ],
+    "coldYear": [
+     "2016",
+     27.9
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 9,
+    "wetPct": 17,
+    "snowPct": 0,
+    "recMax": [
+     36.2,
+     "2023-09-11"
+    ],
+    "recMin": [
+     1.5,
+     "2017-09-30"
+    ],
+    "warmYear": [
+     "2022",
+     28
+    ],
+    "coldYear": [
+     "2020",
+     22.6
+    ]
+   },
+   {
+    "frostPct": 10,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 29,
+    "snowPct": 7,
+    "recMax": [
+     28.2,
+     "2023-10-12"
+    ],
+    "recMin": [
+     -9.8,
+     "2016-10-28"
+    ],
+    "warmYear": [
+     "2023",
+     19.1
+    ],
+    "coldYear": [
+     "2016",
+     11.6
+    ]
+   },
+   {
+    "frostPct": 59,
+    "icePct": 12,
+    "hotPct": 0,
+    "wetPct": 28,
+    "snowPct": 16,
+    "recMax": [
+     27.2,
+     "2017-11-02"
+    ],
+    "recMin": [
+     -16.4,
+     "2020-11-22"
+    ],
+    "warmYear": [
+     "2023",
+     13.7
+    ],
+    "coldYear": [
+     "2018",
+     4.5
+    ]
+   },
+   {
+    "frostPct": 92,
+    "icePct": 31,
+    "hotPct": 0,
+    "wetPct": 27,
+    "snowPct": 23,
+    "recMax": [
+     16.7,
+     "2021-12-02"
+    ],
+    "recMin": [
+     -29.4,
+     "2023-12-13"
+    ],
+    "warmYear": [
+     "2021",
+     7.6
+    ],
+    "coldYear": [
+     "2020",
+     -2.1
+    ]
+   }
+  ],
+  "osh": [
+   {
+    "frostPct": 89,
+    "icePct": 9,
+    "hotPct": 0,
+    "wetPct": 25,
+    "snowPct": 9,
+    "recMax": [
+     14.4,
+     "2021-01-16"
+    ],
+    "recMin": [
+     -22,
+     "2023-01-12"
+    ],
+    "warmYear": [
+     "2024",
+     8.2
+    ],
+    "coldYear": [
+     "2023",
+     0.3
+    ]
+   },
+   {
+    "frostPct": 71,
+    "icePct": 5,
+    "hotPct": 0,
+    "wetPct": 27,
+    "snowPct": 8,
+    "recMax": [
+     20.1,
+     "2025-02-24"
+    ],
+    "recMin": [
+     -17.5,
+     "2016-02-12"
+    ],
+    "warmYear": [
+     "2021",
+     9.6
+    ],
+    "coldYear": [
+     "2017",
+     5.3
+    ]
+   },
+   {
+    "frostPct": 17,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 40,
+    "snowPct": 2,
+    "recMax": [
+     25.6,
+     "2025-03-23"
+    ],
+    "recMin": [
+     -8.3,
+     "2024-03-05"
+    ],
+    "warmYear": [
+     "2023",
+     16.8
+    ],
+    "coldYear": [
+     "2017",
+     10.3
+    ]
+   },
+   {
+    "frostPct": 2,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 46,
+    "snowPct": 0,
+    "recMax": [
+     30.1,
+     "2025-04-29"
+    ],
+    "recMin": [
+     -4.4,
+     "2021-04-02"
+    ],
+    "warmYear": [
+     "2022",
+     22.1
+    ],
+    "coldYear": [
+     "2017",
+     16.2
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 5,
+    "wetPct": 45,
+    "snowPct": 0,
+    "recMax": [
+     34.5,
+     "2025-05-17"
+    ],
+    "recMin": [
+     5.2,
+     "2017-05-01"
+    ],
+    "warmYear": [
+     "2025",
+     27
+    ],
+    "coldYear": [
+     "2018",
+     20.9
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 38,
+    "wetPct": 32,
+    "snowPct": 0,
+    "recMax": [
+     37.6,
+     "2022-06-30"
+    ],
+    "recMin": [
+     9.6,
+     "2016-06-23"
+    ],
+    "warmYear": [
+     "2023",
+     31.4
+    ],
+    "coldYear": [
+     "2019",
+     25.5
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 74,
+    "wetPct": 15,
+    "snowPct": 0,
+    "recMax": [
+     39.4,
+     "2022-07-24"
+    ],
+    "recMin": [
+     13.5,
+     "2016-07-08"
+    ],
+    "warmYear": [
+     "2022",
+     34.2
+    ],
+    "coldYear": [
+     "2016",
+     29
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 60,
+    "wetPct": 12,
+    "snowPct": 0,
+    "recMax": [
+     37.6,
+     "2024-08-09"
+    ],
+    "recMin": [
+     11.9,
+     "2023-08-29"
+    ],
+    "warmYear": [
+     "2024",
+     32.1
+    ],
+    "coldYear": [
+     "2016",
+     28.7
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 14,
+    "wetPct": 11,
+    "snowPct": 0,
+    "recMax": [
+     33.8,
+     "2022-09-07"
+    ],
+    "recMin": [
+     4.7,
+     "2017-09-30"
+    ],
+    "warmYear": [
+     "2021",
+     29.3
+    ],
+    "coldYear": [
+     "2020",
+     24.3
+    ]
+   },
+   {
+    "frostPct": 2,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 27,
+    "snowPct": 0,
+    "recMax": [
+     27.1,
+     "2023-10-05"
+    ],
+    "recMin": [
+     -3.9,
+     "2016-10-27"
+    ],
+    "warmYear": [
+     "2025",
+     20.7
+    ],
+    "coldYear": [
+     "2016",
+     15
+    ]
+   },
+   {
+    "frostPct": 27,
+    "icePct": 3,
+    "hotPct": 0,
+    "wetPct": 24,
+    "snowPct": 4,
+    "recMax": [
+     24.2,
+     "2017-11-02"
+    ],
+    "recMin": [
+     -16.1,
+     "2016-11-27"
+    ],
+    "warmYear": [
+     "2023",
+     15.3
+    ],
+    "coldYear": [
+     "2020",
+     7.8
+    ]
+   },
+   {
+    "frostPct": 74,
+    "icePct": 6,
+    "hotPct": 0,
+    "wetPct": 24,
+    "snowPct": 10,
+    "recMax": [
+     16,
+     "2023-12-06"
+    ],
+    "recMin": [
+     -16.4,
+     "2016-12-25"
+    ],
+    "warmYear": [
+     "2021",
+     8.1
+    ],
+    "coldYear": [
+     "2024",
+     3
+    ]
+   }
+  ],
+  "jalal-abad": [
+   {
+    "frostPct": 94,
+    "icePct": 8,
+    "hotPct": 0,
+    "wetPct": 27,
+    "snowPct": 19,
+    "recMax": [
+     15.6,
+     "2021-01-16"
+    ],
+    "recMin": [
+     -24.6,
+     "2023-01-13"
+    ],
+    "warmYear": [
+     "2024",
+     8.7
+    ],
+    "coldYear": [
+     "2023",
+     0.2
+    ]
+   },
+   {
+    "frostPct": 80,
+    "icePct": 4,
+    "hotPct": 0,
+    "wetPct": 31,
+    "snowPct": 20,
+    "recMax": [
+     20.6,
+     "2025-02-24"
+    ],
+    "recMin": [
+     -19.8,
+     "2016-02-12"
+    ],
+    "warmYear": [
+     "2016",
+     11.3
+    ],
+    "coldYear": [
+     "2017",
+     5.2
+    ]
+   },
+   {
+    "frostPct": 21,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 45,
+    "snowPct": 6,
+    "recMax": [
+     27.5,
+     "2025-03-23"
+    ],
+    "recMin": [
+     -8.4,
+     "2025-03-04"
+    ],
+    "warmYear": [
+     "2023",
+     18.8
+    ],
+    "coldYear": [
+     "2017",
+     12
+    ]
+   },
+   {
+    "frostPct": 2,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 40,
+    "snowPct": 0,
+    "recMax": [
+     30.2,
+     "2020-04-27"
+    ],
+    "recMin": [
+     -5.4,
+     "2020-04-10"
+    ],
+    "warmYear": [
+     "2022",
+     23.7
+    ],
+    "coldYear": [
+     "2017",
+     18.2
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 12,
+    "wetPct": 41,
+    "snowPct": 0,
+    "recMax": [
+     34.8,
+     "2020-05-26"
+    ],
+    "recMin": [
+     2.7,
+     "2017-05-01"
+    ],
+    "warmYear": [
+     "2025",
+     27.1
+    ],
+    "coldYear": [
+     "2018",
+     22.5
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 44,
+    "wetPct": 22,
+    "snowPct": 0,
+    "recMax": [
+     37.7,
+     "2022-06-30"
+    ],
+    "recMin": [
+     9.6,
+     "2022-06-01"
+    ],
+    "warmYear": [
+     "2023",
+     31.9
+    ],
+    "coldYear": [
+     "2019",
+     26.5
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 79,
+    "wetPct": 12,
+    "snowPct": 0,
+    "recMax": [
+     40,
+     "2021-07-09"
+    ],
+    "recMin": [
+     13.1,
+     "2025-07-11"
+    ],
+    "warmYear": [
+     "2023",
+     34.6
+    ],
+    "coldYear": [
+     "2016",
+     30.4
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 74,
+    "wetPct": 10,
+    "snowPct": 0,
+    "recMax": [
+     37.6,
+     "2019-08-07"
+    ],
+    "recMin": [
+     10.9,
+     "2023-08-29"
+    ],
+    "warmYear": [
+     "2021",
+     33
+    ],
+    "coldYear": [
+     "2020",
+     29.7
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 23,
+    "wetPct": 14,
+    "snowPct": 0,
+    "recMax": [
+     35.4,
+     "2021-09-05"
+    ],
+    "recMin": [
+     6,
+     "2020-09-20"
+    ],
+    "warmYear": [
+     "2021",
+     30.8
+    ],
+    "coldYear": [
+     "2024",
+     24.3
+    ]
+   },
+   {
+    "frostPct": 2,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 27,
+    "snowPct": 2,
+    "recMax": [
+     27.3,
+     "2023-10-12"
+    ],
+    "recMin": [
+     -3.3,
+     "2018-10-18"
+    ],
+    "warmYear": [
+     "2025",
+     21.5
+    ],
+    "coldYear": [
+     "2016",
+     16.3
+    ]
+   },
+   {
+    "frostPct": 42,
+    "icePct": 2,
+    "hotPct": 0,
+    "wetPct": 25,
+    "snowPct": 6,
+    "recMax": [
+     26,
+     "2017-11-02"
+    ],
+    "recMin": [
+     -12.8,
+     "2016-11-27"
+    ],
+    "warmYear": [
+     "2023",
+     15.5
+    ],
+    "coldYear": [
+     "2020",
+     7.8
+    ]
+   },
+   {
+    "frostPct": 87,
+    "icePct": 8,
+    "hotPct": 0,
+    "wetPct": 27,
+    "snowPct": 20,
+    "recMax": [
+     15.3,
+     "2023-12-06"
+    ],
+    "recMin": [
+     -18,
+     "2016-12-25"
+    ],
+    "warmYear": [
+     "2021",
+     9.5
+    ],
+    "coldYear": [
+     "2024",
+     1
+    ]
+   }
+  ],
+  "karakol": [
+   {
+    "frostPct": 100,
+    "icePct": 79,
+    "hotPct": 0,
+    "wetPct": 20,
+    "snowPct": 22,
+    "recMax": [
+     5.5,
+     "2022-01-16"
+    ],
+    "recMin": [
+     -20.5,
+     "2023-01-12"
+    ],
+    "warmYear": [
+     "2024",
+     0
+    ],
+    "coldYear": [
+     "2023",
+     -4
+    ]
+   },
+   {
+    "frostPct": 99,
+    "icePct": 58,
+    "hotPct": 0,
+    "wetPct": 25,
+    "snowPct": 27,
+    "recMax": [
+     8,
+     "2021-02-20"
+    ],
+    "recMin": [
+     -23.1,
+     "2016-02-12"
+    ],
+    "warmYear": [
+     "2021",
+     2.4
+    ],
+    "coldYear": [
+     "2019",
+     -1.9
+    ]
+   },
+   {
+    "frostPct": 82,
+    "icePct": 9,
+    "hotPct": 0,
+    "wetPct": 30,
+    "snowPct": 18,
+    "recMax": [
+     16.1,
+     "2025-03-23"
+    ],
+    "recMin": [
+     -14.5,
+     "2024-03-05"
+    ],
+    "warmYear": [
+     "2023",
+     9
+    ],
+    "coldYear": [
+     "2017",
+     2.1
+    ]
+   },
+   {
+    "frostPct": 30,
+    "icePct": 1,
+    "hotPct": 0,
+    "wetPct": 42,
+    "snowPct": 3,
+    "recMax": [
+     22.2,
+     "2025-04-30"
+    ],
+    "recMin": [
+     -11.6,
+     "2021-04-03"
+    ],
+    "warmYear": [
+     "2022",
+     15.3
+    ],
+    "coldYear": [
+     "2017",
+     9
+    ]
+   },
+   {
+    "frostPct": 5,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 52,
+    "snowPct": 0,
+    "recMax": [
+     25.7,
+     "2024-05-10"
+    ],
+    "recMin": [
+     -7.9,
+     "2023-05-04"
+    ],
+    "warmYear": [
+     "2025",
+     19.2
+    ],
+    "coldYear": [
+     "2016",
+     14.1
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 53,
+    "snowPct": 0,
+    "recMax": [
+     25.8,
+     "2022-06-30"
+    ],
+    "recMin": [
+     2.9,
+     "2016-06-01"
+    ],
+    "warmYear": [
+     "2023",
+     21
+    ],
+    "coldYear": [
+     "2020",
+     18.3
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 48,
+    "snowPct": 0,
+    "recMax": [
+     28.9,
+     "2024-07-28"
+    ],
+    "recMin": [
+     6.2,
+     "2020-07-07"
+    ],
+    "warmYear": [
+     "2021",
+     23.7
+    ],
+    "coldYear": [
+     "2016",
+     19.8
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 44,
+    "snowPct": 0,
+    "recMax": [
+     27.4,
+     "2025-08-11"
+    ],
+    "recMin": [
+     4.5,
+     "2018-08-31"
+    ],
+    "warmYear": [
+     "2024",
+     23.2
+    ],
+    "coldYear": [
+     "2016",
+     19.1
+    ]
+   },
+   {
+    "frostPct": 1,
+    "icePct": 0,
+    "hotPct": 0,
+    "wetPct": 38,
+    "snowPct": 0,
+    "recMax": [
+     25.5,
+     "2022-09-08"
+    ],
+    "recMin": [
+     -3,
+     "2024-09-29"
+    ],
+    "warmYear": [
+     "2021",
+     21.3
+    ],
+    "coldYear": [
+     "2020",
+     16.8
+    ]
+   },
+   {
+    "frostPct": 36,
+    "icePct": 1,
+    "hotPct": 0,
+    "wetPct": 32,
+    "snowPct": 5,
+    "recMax": [
+     18.2,
+     "2023-10-13"
+    ],
+    "recMin": [
+     -14.1,
+     "2016-10-28"
+    ],
+    "warmYear": [
+     "2023",
+     13.6
+    ],
+    "coldYear": [
+     "2016",
+     6.6
+    ]
+   },
+   {
+    "frostPct": 91,
+    "icePct": 17,
+    "hotPct": 0,
+    "wetPct": 25,
+    "snowPct": 18,
+    "recMax": [
+     15,
+     "2017-11-03"
+    ],
+    "recMin": [
+     -17,
+     "2016-11-29"
+    ],
+    "warmYear": [
+     "2023",
+     5.9
+    ],
+    "coldYear": [
+     "2016",
+     0.2
+    ]
+   },
+   {
+    "frostPct": 100,
+    "icePct": 65,
+    "hotPct": 0,
+    "wetPct": 18,
+    "snowPct": 22,
+    "recMax": [
+     5.7,
+     "2025-12-01"
+    ],
+    "recMin": [
+     -22.8,
+     "2023-12-14"
+    ],
+    "warmYear": [
+     "2025",
+     0.4
+    ],
+    "coldYear": [
+     "2024",
+     -3.5
+    ]
+   }
+  ],
+  "tokmok": [
+   {
+    "frostPct": 98,
+    "icePct": 21,
+    "hotPct": 0,
+    "wetPct": 23,
+    "snowPct": 22,
+    "recMax": [
+     15.5,
+     "2021-01-18"
+    ],
+    "recMin": [
+     -26.5,
+     "2018-01-27"
+    ],
+    "warmYear": [
+     "2019",
+     6.5
+    ],
+    "coldYear": [
+     "2023",
+     -0.8
+    ]
+   },
+   {
+    "frostPct": 89,
+    "icePct": 18,
+    "hotPct": 0,
+    "wetPct": 27,
+    "snowPct": 25,
+    "recMax": [
+     20,
+     "2021-02-19"
+    ],
+    "recMin": [
+     -21,
+     "2016-02-11"
+    ],
+    "warmYear": [
+     "2020",
+     10.6
+    ],
+    "coldYear": [
+     "2018",
+     3.2
+    ]
+   },
+   {
+    "frostPct": 40,
+    "icePct": 1,
+    "hotPct": 0,
+    "wetPct": 47,
+    "snowPct": 19,
+    "recMax": [
+     26.4,
+     "2018-03-31"
+    ],
+    "recMin": [
+     -13.7,
+     "2024-03-15"
+    ],
+    "warmYear": [
+     "2023",
+     16.7
+    ],
+    "coldYear": [
+     "2017",
+     9.8
+    ]
+   },
+   {
+    "frostPct": 6,
+    "icePct": 0,
+    "hotPct": 1,
+    "wetPct": 45,
+    "snowPct": 6,
+    "recMax": [
+     34.8,
+     "2025-04-29"
+    ],
+    "recMin": [
+     -10.2,
+     "2020-04-10"
+    ],
+    "warmYear": [
+     "2022",
+     22.9
+    ],
+    "coldYear": [
+     "2017",
+     16.2
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 9,
+    "wetPct": 45,
+    "snowPct": 0,
+    "recMax": [
+     37.4,
+     "2025-05-17"
+    ],
+    "recMin": [
+     -0.8,
+     "2023-05-05"
+    ],
+    "warmYear": [
+     "2025",
+     28.1
+    ],
+    "coldYear": [
+     "2016",
+     20.7
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 36,
+    "wetPct": 31,
+    "snowPct": 0,
+    "recMax": [
+     39.9,
+     "2025-06-19"
+    ],
+    "recMin": [
+     7,
+     "2017-06-08"
+    ],
+    "warmYear": [
+     "2025",
+     32
+    ],
+    "coldYear": [
+     "2016",
+     25.9
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 70,
+    "wetPct": 19,
+    "snowPct": 0,
+    "recMax": [
+     40.2,
+     "2022-07-27"
+    ],
+    "recMin": [
+     10.4,
+     "2016-07-09"
+    ],
+    "warmYear": [
+     "2025",
+     34.9
+    ],
+    "coldYear": [
+     "2016",
+     26.7
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 51,
+    "wetPct": 23,
+    "snowPct": 0,
+    "recMax": [
+     39.6,
+     "2024-08-09"
+    ],
+    "recMin": [
+     8.5,
+     "2016-08-24"
+    ],
+    "warmYear": [
+     "2024",
+     31.7
+    ],
+    "coldYear": [
+     "2016",
+     26.6
+    ]
+   },
+   {
+    "frostPct": 0,
+    "icePct": 0,
+    "hotPct": 12,
+    "wetPct": 26,
+    "snowPct": 0,
+    "recMax": [
+     37,
+     "2023-09-11"
+    ],
+    "recMin": [
+     1,
+     "2017-09-30"
+    ],
+    "warmYear": [
+     "2022",
+     28.2
+    ],
+    "coldYear": [
+     "2020",
+     22.6
+    ]
+   },
+   {
+    "frostPct": 13,
+    "icePct": 1,
+    "hotPct": 0,
+    "wetPct": 28,
+    "snowPct": 5,
+    "recMax": [
+     29.8,
+     "2023-10-12"
+    ],
+    "recMin": [
+     -8.6,
+     "2018-10-18"
+    ],
+    "warmYear": [
+     "2025",
+     19.9
+    ],
+    "coldYear": [
+     "2016",
+     12
+    ]
+   },
+   {
+    "frostPct": 63,
+    "icePct": 10,
+    "hotPct": 0,
+    "wetPct": 27,
+    "snowPct": 19,
+    "recMax": [
+     26.9,
+     "2017-11-01"
+    ],
+    "recMin": [
+     -18.7,
+     "2016-11-23"
+    ],
+    "warmYear": [
+     "2023",
+     15
+    ],
+    "coldYear": [
+     "2016",
+     5.4
+    ]
+   },
+   {
+    "frostPct": 94,
+    "icePct": 22,
+    "hotPct": 0,
+    "wetPct": 25,
+    "snowPct": 25,
+    "recMax": [
+     17.6,
+     "2021-12-02"
+    ],
+    "recMin": [
+     -28.4,
+     "2023-12-13"
+    ],
+    "warmYear": [
+     "2021",
+     8.7
+    ],
+    "coldYear": [
+     "2020",
+     -0.1
+    ]
+   }
+  ]
+ }
+}
