@@ -121,5 +121,5 @@ export function moonSvg(phase, fraction, size = 56) {
   const lit = fraction < 0.01 ? '' : fraction > 0.99
     ? `<circle cx="${c}" cy="${c}" r="${r}" fill="#F8E7A1"/>`
     : `<path d="M ${top} ${limb} ${terminator} Z" fill="#F8E7A1"/>`;
-  return `<svg class="moon-phase-icon" width="${size}" height="${size}" viewBox="0 0 56 56" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="#334155"/>${lit}</svg>`;
+  return `<svg class="moon-phase-icon" width="${size}" height="${size}" viewBox="0 0 56 56" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>${lit}</svg>`;
 }

@@ -4,6 +4,7 @@ import { storage, readRecentCities } from './storage.js';
 import { KYRGYZSTAN_CITIES, ALL_LOCATIONS, DEFAULT_CITY } from './config.js';
 import { moonIllumination, moonTimes, phaseIndex, nextPhase, moonSvg } from './moon.js';
 import { REFRESH_MS, fetchWeatherData, fetchCurrentBatch } from './api.js';
+import { formatWind, formatVisibility, formatPressure, shortWeekday } from './units.js';
 import { initTheme } from './theme.js';
 import { TRANSLATIONS, getCurrentLang, initLangSwitcher, getRegionName } from './i18n.js';
 import { BLOG_POSTS } from './blog-posts-data.js';
@@ -79,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadCityWeather(currentCity); });
 });
 
-const windUnit = () => TRANSLATIONS[getCurrentLang()]?.wind_unit || "km/h";
+const windText = kmh => formatWind(kmh, getCurrentLang());
 
 function getCityName(city) {
   const lang = getCurrentLang();
@@ -152,10 +153,12 @@ const RU_CITY_FORMS = {
   'razzakov':    { nom: 'Раззаков',    prep: 'Раззакове' }
 };
 
-// Villages (config.js KYRGYZSTAN_VILLAGES) have only a nominative Russian name, so
-// they read "в селе X" rather than a guessed case ending. Same as build.js.
+// Towns carry their own prepositional form (config.js ruPrep). Villages have only a
+// nominative Russian name, so they read "в селе X" rather than a guessed case
+// ending. Same as build.js.
 function ruCity(city) {
   if (RU_CITY_FORMS[city.id]) return RU_CITY_FORMS[city.id];
+  if (city.ruPrep) return { nom: city.ruName, prep: city.ruPrep };
   if (city.ruName) return { nom: city.ruName, prep: `${city.kind === 'district' ? 'жилмассиве' : 'селе'} ${city.ruName}` };
   return { nom: city.nativeName || city.name, prep: city.nativeName || city.name };
 }
@@ -375,7 +378,7 @@ function renderHeroCard(city, data) {
         <svg class="icon" style="color:#94A3B8;"><use href="#icon-wind"></use></svg> 
         <span>${t.wind_label || 'Wind'}</span>
       </div>
-      <div class="metric-right">${current.windSpeed} ${windUnit()}</div>
+      <div class="metric-right">${windText(current.windSpeed)}</div>
     </div>
   `;
 }
@@ -395,7 +398,7 @@ function renderHourlyForecast(hourlyList) {
       <div class="hourly-condition">${getConditionStr(item.conditionKey)}</div>
       <div class="hourly-details">
         <span>💧 ${item.precip}%</span>
-        <span>💨 ${item.wind} ${windUnit()}</span>
+        <span>💨 ${windText(item.wind)}</span>
       </div>
       <div class="hourly-time">${index === 0 ? weatherText('now') : item.time}</div>
     `;
@@ -403,11 +406,23 @@ function renderHourlyForecast(hourlyList) {
   });
 }
 
-// Render Today Weather Details Grid (Wind, Humidity, Visibility, Sun Arc)
+// "693 мм рт. ст.": the number large, the unit small, so four cards fit side by side.
+function setDetailValue(element, text) {
+  const [, number, unit] = text.match(/^(\S+)\s(.+)$/) || [, text, ''];
+  element.textContent = number;
+  if (unit) {
+    const small = document.createElement('small');
+    small.className = 'detail-unit';
+    small.textContent = ` ${unit}`;
+    element.append(small);
+  }
+}
+
+// Render Today Weather Details Grid (Wind, Humidity, Visibility, Pressure, Sun Arc)
 function renderTodayDetails(city, current) {
   // Update Wind Card
   const windValue = document.getElementById('detailWindValue');
-  if (windValue) windValue.textContent = `${current.windSpeed} ${windUnit()}`;
+  if (windValue) setDetailValue(windValue, windText(current.windSpeed));
 
   // Update Humidity Card
   const humValue = document.getElementById('detailHumidityValue');
@@ -415,7 +430,10 @@ function renderTodayDetails(city, current) {
 
   // Update Visibility Card
   const visValue = document.getElementById('detailVisibilityValue');
-  if (visValue) visValue.textContent = current.visibility;
+  if (visValue) setDetailValue(visValue, formatVisibility(current.visibility, getCurrentLang()));
+
+  const pressureValue = document.getElementById('detailPressureValue');
+  if (pressureValue) setDetailValue(pressureValue, formatPressure(current.pressure, getCurrentLang()));
 
   // Render Sun Arc Gauge
   renderSunArcGauge(current.sunrise, current.sunset, current.sunProgress);
@@ -516,7 +534,7 @@ function renderWeeklyForecast(weeklyList) {
 
     const lang = getCurrentLang();
     const todayStr = TRANSLATIONS[lang]?.today || "Today";
-    const dayName = index === 0 ? todayStr : new Intl.DateTimeFormat({ KG: 'ky-KG', RU: 'ru-RU', EN: 'en-GB' }[lang], { weekday: 'short', timeZone: 'UTC' }).format(new Date(item.date + 'T12:00:00Z'));
+    const dayName = index === 0 ? todayStr : shortWeekday(item.date, lang);
 
     pill.innerHTML = `
       <div class="ten-day-day">${dayName}</div>
@@ -540,6 +558,9 @@ async function renderOtherCities() {
   const lang = getCurrentLang();
   let summaries = null;
   try { summaries = await fetchCurrentBatch(otherCities); } catch {}
+  // No live data: keep the build's morning-forecast cards (audit R1) rather than
+  // replacing them with an error message.
+  if (!summaries && container.children.length) { renderRecentSearches(); return; }
   const results = otherCities.map((city, index) => ({ city, data: summaries && summaries[index] }));
   container.replaceChildren(); // cleared only now, so overlapping refreshes can't double the cards
 
@@ -548,7 +569,7 @@ async function renderOtherCities() {
       const link = document.createElement('a');
       link.className = 'other-country-card';
       link.href = `${lang === 'KG' ? '' : '/' + lang.toLowerCase()}/${city.id}`;
-      link.textContent = `${getCityName(city)} — ${weatherText('unavailable')}`;
+      link.innerHTML = `<div class="other-country-info"><div class="other-country-name">${TRANSLATIONS[lang].kyrgyzstan_label}</div><div class="other-country-city">${getCityName(city)}</div></div>`;
       container.append(link);
       continue;
     }

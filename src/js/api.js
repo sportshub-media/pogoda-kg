@@ -12,7 +12,7 @@ export async function fetchWeatherData(lat, lon) {
   const request = (async () => {
     try {
       const params = new URLSearchParams({ latitude: lat, longitude: lon,
-        current: 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m',
+        current: 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m',
         hourly: 'temperature_2m,precipitation_probability,weather_code,visibility,wind_speed_10m,is_day',
         daily: 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max',
         forecast_days: '7', timezone: 'Asia/Bishkek', wind_speed_unit: 'kmh'
@@ -62,8 +62,9 @@ export function formatWeatherData(data) {
       ...condition(current.weather_code, current.is_day === 1),
       conditionKey: condition(current.weather_code, current.is_day === 1).labelKey,
       humidity: rounded(current.relative_humidity_2m), windSpeed: rounded(current.wind_speed_10m),
-      windDir: current.wind_direction_10m, pressure: rounded(current.pressure_msl), cloudCover: current.cloud_cover,
-      visibility: Number.isFinite(visibility) ? `${(visibility / 1000).toFixed(1)} km` : '—',
+      windDir: current.wind_direction_10m, pressure: rounded(current.surface_pressure), cloudCover: current.cloud_cover,
+      // Metres; units.js formats it per language.
+      visibility: Number.isFinite(visibility) ? visibility : null,
       sunrise: daily.sunrise[0].slice(11, 16), sunset: daily.sunset[0].slice(11, 16),
       sunProgress: Math.min(100, Math.max(0, (Date.now() - sunrise) / (sunset - sunrise) * 100)),
       isDay: current.is_day === 1

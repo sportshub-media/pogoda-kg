@@ -5,6 +5,7 @@ import { REFRESH_MS, fetchCurrentBatch } from './api.js';
 import { initTheme } from './theme.js';
 import { initLangSwitcher, TRANSLATIONS, getCurrentLang, getRegionName } from './i18n.js';
 import { initMiniWeather, refreshMiniWeather } from './mini-weather.js';
+import { formatWind } from './units.js';
 
 let leafletMap = null;
 let markersLayer = null;
@@ -98,7 +99,7 @@ async function renderMarkers() {
         <div style="font-size:32px; font-weight:800; color:#FF9F43; margin:8px 0;">${data.current.temp}°C</div>
         <div style="font-size:14px; font-weight:600;">${getConditionStr(data.current.conditionKey)}</div>
         <div style="font-size:12px; margin-top:8px; display:flex; justify-content:space-around;">
-          <span>💨 ${data.current.windSpeed} ${TRANSLATIONS[lang]?.wind_unit || "km/h"}</span>
+          <span>💨 ${formatWind(data.current.windSpeed, lang)}</span>
           <span>💧 ${data.current.humidity}%</span>
         </div>
         <a href="${langPrefix}/${city.id}" style="display:inline-block; margin-top:12px; background:#FF9F43; color:white; padding:6px 14px; border-radius:16px; font-size:12px; text-decoration:none; font-weight:700;">${TRANSLATIONS[lang].view_forecast_btn}</a>

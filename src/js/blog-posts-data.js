@@ -2888,7 +2888,7 @@ export const BLOG_POSTS = [
       EN: {
         title: "Sept 16 Forecast: Karakol Soaked Today, But Bishkek and the South Keep Climbing Toward the Weekend",
         seoTitle: "Sept 16 Forecast: Karakol Soaked Today, But Bishkek and the South Keep Climbing Toward the Weekend",
-        seoDesc: "Karakol sees a 100% rain chance today at just +19°C, while Bishkek, Osh and Jalal-Abad stay dry and keep warming toward the weekend, before Naryn and Karakol turn sharply cooler again early next week.",
+        seoDesc: "Karakol gets a 100% rain chance at just +19°C today, while Bishkek, Osh and Jalal-Abad stay dry and warm up toward the weekend.",
         category: "Weather Forecast",
         date: "September 16, 2026",
         author: "Pogoda Weather Team",
@@ -2916,7 +2916,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "16-сентябрга карата божомол: Каракол бүгүн жамгырга чөмүлдү, Бишкек менен түштүк дем алыш күндөрүнө карай жылый берет",
         seoTitle: "16-сентябрга карата божомол: Каракол бүгүн жамгырга чөмүлдү, Бишкек менен түштүк дем алыш күндөрүнө карай жылый берет",
-        seoDesc: "Караколдо бүгүн жамгырдын ыктымалдыгы 100%, температура болгону +19°C, ал эми Бишкек, Ош жана Жалал-Абадда кургак, температура дем алыш күндөрүнө карай өсүүдө, андан кийин кийинки жуманын башында Нарын менен Караколдо кайра курч суукташуу болот.",
+        seoDesc: "Бүгүн Караколдо жамгырдын ыктымалдыгы 100%, болгону +19°C. Бишкек, Ош жана Жалал-Абадда кургак, дем алышка карай жылыйт.",
         category: "Аба ырайы божомолу",
         date: "16-сентябрь, 2026",
         author: "Pogoda Weather Team",
@@ -2944,7 +2944,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "Прогноз на 16 сентября: Каракол сегодня под дождём, а Бишкек и юг продолжают теплеть к выходным",
         seoTitle: "Прогноз на 16 сентября: Каракол сегодня под дождём, а Бишкек и юг продолжают теплеть к выходным",
-        seoDesc: "В Караколе сегодня вероятность дождя 100% при всего +19°C, тогда как в Бишкеке, Оше и Джалал-Абаде сухо и температура продолжает расти к выходным, прежде чем в начале следующей недели в Нарыне и Караколе снова резко похолодает.",
+        seoDesc: "В Караколе сегодня 100% вероятность дождя и всего +19°C, а в Бишкеке, Оше и Джалал-Абаде сухо и теплеет к выходным.",
         category: "Прогноз погоды",
         date: "16 сентября 2026",
         author: "Pogoda Weather Team",
@@ -2979,7 +2979,7 @@ export const BLOG_POSTS = [
       EN: {
         title: "Autumn Is Ala-Archa's Best Season: A Day-Trip Guide from Bishkek",
         seoTitle: "Autumn Is Ala-Archa's Best Season: A Day-Trip Guide from Bishkek",
-        seoDesc: "While Bishkek still holds in the high +20s by day, Ala-Archa National Park is already turning to autumn gold — cooler air, clearer skies, and far fewer crowds than summer.",
+        seoDesc: "Bishkek is still in the high +20s by day, but Ala-Archa National Park is turning autumn gold, with cooler air and far fewer crowds.",
         category: "Travel & Weather",
         date: "September 16, 2026",
         author: "Pogoda Weather Team",
@@ -3001,7 +3001,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "Күз — Ала-Арча үчүн эң мыкты мезгил: Бишкектен бир күндүк саякат боюнча гид",
         seoTitle: "Күз — Ала-Арча үчүн эң мыкты мезгил: Бишкектен бир күндүк саякат боюнча гид",
-        seoDesc: "Бишкекте күндүз дагы деле +27...+30°C сакталып турганда, Ала-Арча улуттук паркында күз буга чейин эле сезилип турат — салкыныраак, күздүк түстөр жаркыныраак, жайкыга караганда туристтер азыраак.",
+        seoDesc: "Бишкекте күндүз дагы +27...+30°C, ал эми Ала-Арча улуттук паркында күз башталды: аба салкын, түстөр жаркын, туристтер аз.",
         category: "Саякат жана аба ырайы",
         date: "16-сентябрь, 2026",
         author: "Pogoda Weather Team",
@@ -3023,7 +3023,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "Осень — лучшее время для Ала-Арчи: путеводитель по однодневной поездке из Бишкека",
         seoTitle: "Осень — лучшее время для Ала-Арчи: путеводитель по однодневной поездке из Бишкека",
-        seoDesc: "Пока в Бишкеке днём всё ещё около +27...+30°C, в национальном парке Ала-Арча уже чувствуется осень — прохладнее, ярче осенние краски и меньше туристов, чем летом.",
+        seoDesc: "В Бишкеке днём ещё +27...+30°C, а в парке Ала-Арча уже осень: прохладнее, ярче краски и меньше туристов, чем летом.",
         category: "Туризм и погода",
         date: "16 сентября 2026",
         author: "Pogoda Weather Team",
@@ -3052,7 +3052,7 @@ export const BLOG_POSTS = [
       EN: {
         title: "Sept 15 Forecast: Bishkek Still Hits Near +30°C by Day, But Nights Are Turning Cold",
         seoTitle: "Sept 15 Forecast: Bishkek Still Hits Near +30°C by Day, But Nights Are Turning Cold",
-        seoDesc: "Bishkek, Osh and Jalal-Abad stay warm into the weekend with highs near +30°C to +31.6°C, even as Naryn and Karakol see a wet, cool midweek and nighttime lows countrywide slip into true autumn territory.",
+        seoDesc: "Bishkek, Osh and Jalal-Abad stay warm into the weekend at up to +31.6°C, while Naryn and Karakol turn wet and cool midweek.",
         category: "Weather Forecast",
         date: "September 15, 2026",
         author: "Pogoda Weather Team",
@@ -3080,7 +3080,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "15-сентябрга карата божомол: Бишкекте күндүз дагы деле +30°Cге жакын, бирок түндөр суукташууда",
         seoTitle: "15-сентябрга карата божомол: Бишкекте күндүз дагы деле +30°Cге жакын, бирок түндөр суукташууда",
-        seoDesc: "Бишкек, Ош жана Жалал-Абадда дем алыш күндөрүндө да +30...+31,6°Cге чейин жылуулук сакталат, ал эми Нарын менен Караколдо жуманын ортосунда жамгыр менен суукташуу болот, өлкө боюнча түнкү температура чыныгы күз көрсөткүчтөрүнө түшөт.",
+        seoDesc: "Бишкек, Ош жана Жалал-Абадда дем алышка чейин +31,6°Cге чейин жылуу, ал эми Нарын менен Караколдо жума ортосунда жамгыр жаайт.",
         category: "Аба ырайы божомолу",
         date: "15-сентябрь, 2026",
         author: "Pogoda Weather Team",
@@ -3108,7 +3108,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "Прогноз на 15 сентября: в Бишкеке днём всё ещё около +30°C, но ночи становятся холодными",
         seoTitle: "Прогноз на 15 сентября: в Бишкеке днём всё ещё около +30°C, но ночи становятся холодными",
-        seoDesc: "В Бишкеке, Оше и Джалал-Абаде сохраняется тепло до +30...+31,6°C даже на выходных, тогда как в Нарыне и Караколе в середине недели пройдут дожди и похолодание, а ночные температуры по всей стране опускаются до настоящих осенних значений.",
+        seoDesc: "В Бишкеке, Оше и Джалал-Абаде тепло до +31,6°C до самых выходных, а в Нарыне и Караколе в середине недели дожди и похолодание.",
         category: "Прогноз погоды",
         date: "15 сентября 2026",
         author: "Pogoda Weather Team",
@@ -3143,7 +3143,7 @@ export const BLOG_POSTS = [
       EN: {
         title: "Arslanbob's Walnut Harvest Season Is About to Begin",
         seoTitle: "Arslanbob's Walnut Harvest Season Is About to Begin",
-        seoDesc: "The world's largest walnut forest at Arslanbob starts its harvest in late September, with families climbing into the trees to shake down the season's crop before October's Walnut Harvest Festival.",
+        seoDesc: "The walnut harvest in Arslanbob, the world's largest walnut forest, starts in late September, ahead of October's harvest festival.",
         category: "Travel & Weather",
         date: "September 15, 2026",
         author: "Pogoda Weather Team",
@@ -3165,7 +3165,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "Арстанбапта жаңгак терүү мезгили башталууда",
         seoTitle: "Арстанбапта жаңгак терүү мезгили башталууда",
-        seoDesc: "Дүйнөдөгү эң чоң жаңгак токою Арстанбапта түшүм жыйноо сентябрдын аягында башталат — үй-бүлөлөр жаңгакты кагып түшүрүү үчүн дарактарга чыгышат, ал эми октябрдын башында түшүм майрамы өтөт.",
+        seoDesc: "Дүйнөдөгү эң чоң жаңгак токою Арстанбапта түшүм жыйноо сентябрдын аягында башталат, октябрдын башында түшүм майрамы өтөт.",
         category: "Саякат жана аба ырайы",
         date: "15-сентябрь, 2026",
         author: "Pogoda Weather Team",
@@ -3187,7 +3187,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "В Арсланбобе начинается сезон сбора урожая грецкого ореха",
         seoTitle: "В Арсланбобе начинается сезон сбора урожая грецкого ореха",
-        seoDesc: "В крупнейшем в мире ореховом лесу Арсланбоба сбор урожая начинается в конце сентября — семьи забираются на деревья, чтобы стряхнуть орехи, а в начале октября проходит фестиваль урожая.",
+        seoDesc: "В Арсланбобе, крупнейшем в мире ореховом лесу, сбор урожая начинается в конце сентября, а в начале октября проходит праздник урожая.",
         category: "Туризм и погода",
         date: "15 сентября 2026",
         author: "Pogoda Weather Team",
@@ -3244,7 +3244,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "27-августка карата божомол: ысыктык дем алыш күндөрү бою сакталат, дүйшөмбүдө жамгыр кайтат",
         seoTitle: "27-августка карата божомол: ысыктык дем алыш күндөрү бою сакталат, дүйшөмбүдө жамгыр кайтат",
-        seoDesc: "Ош жекшемби күнгө карай +34,5°Cге, Жалал-Абад +34°Cден жогору көтөрүлөт, бирок Бишкекке жамгыр кайтат, Караколдо кийинки жуманын башында туруксуз аба ырайы сакталат.",
+        seoDesc: "Ош жекшембиге карай +34,5°Cге, Жалал-Абад +34°Cден жогору ысыйт, ал эми Бишкекке жамгыр кайтат.",
         category: "Аба ырайы божомолу",
         date: "27-август, 2026",
         author: "Pogoda Weather Team",
@@ -3272,7 +3272,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "Прогноз на 27 августа: жара держится все выходные, дожди возвращаются в понедельник",
         seoTitle: "Прогноз на 27 августа: жара держится все выходные, дожди возвращаются в понедельник",
-        seoDesc: "Ош поднимется до +34,5°C к воскресенью, а Джалал-Абад — выше +34°C, но дожди вернутся в Бишкек, а в Караколе погода останется неустойчивой в начале следующей недели.",
+        seoDesc: "Ош прогреется до +34,5°C к воскресенью, Джалал-Абад — выше +34°C, а в Бишкек вернутся дожди.",
         category: "Прогноз погоды",
         date: "27 августа 2026",
         author: "Pogoda Weather Team",
@@ -3307,7 +3307,7 @@ export const BLOG_POSTS = [
       EN: {
         title: "Independence Day Weather: What to Expect for Kyrgyzstan's August 31 Celebrations",
         seoTitle: "Independence Day Weather: What to Expect for Kyrgyzstan's August 31 Celebrations",
-        seoDesc: "Kyrgyzstan's Independence Day falls on Monday, August 31, and the current outlook shows a 45% chance of rain in Bishkek during Ala-Too Square's celebrations, with warmer, drier conditions holding in the south.",
+        seoDesc: "Independence Day falls on Monday, 31 August: the outlook gives Bishkek a 45% chance of rain during the Ala-Too Square celebrations.",
         category: "Travel & Weather",
         date: "August 27, 2026",
         author: "Pogoda Weather Team",
@@ -3329,7 +3329,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "Көз карандысыздык күнүнүн аба ырайы: Кыргызстандагы 31-август майрамында эмнени күтүү керек",
         seoTitle: "Көз карандысыздык күнүнүн аба ырайы: Кыргызстандагы 31-август майрамында эмнени күтүү керек",
-        seoDesc: "Кыргызстандын Көз карандысыздык күнү дүйшөмбү, 31-августка туура келет, азыркы божомол боюнча Бишкекте Ала-Тоо аянтындагы майрамда жамгырдын ыктымалдыгы 45%, ал эми түштүктө жылуу жана кургак аба ырайы сакталат.",
+        seoDesc: "Көз карандысыздык күнү 31-августта, дүйшөмбүдө: божомол боюнча Ала-Тоо аянтындагы майрамда Бишкекте жамгырдын ыктымалдыгы 45%.",
         category: "Саякат жана аба ырайы",
         date: "27-август, 2026",
         author: "Pogoda Weather Team",
@@ -3351,7 +3351,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "Погода на День независимости: чего ждать на праздновании 31 августа в Кыргызстане",
         seoTitle: "Погода на День независимости: чего ждать на праздновании 31 августа в Кыргызстане",
-        seoDesc: "День независимости Кыргызстана отмечается в понедельник, 31 августа, и текущий прогноз показывает 45% вероятность дождя в Бишкеке во время торжеств на площади Ала-Тоо, тогда как на юге сохранится тёплая и сухая погода.",
+        seoDesc: "День независимости — понедельник, 31 августа: прогноз даёт Бишкеку 45% вероятность дождя во время праздника на площади Ала-Тоо.",
         category: "Туризм и погода",
         date: "27 августа 2026",
         author: "Pogoda Weather Team",
@@ -3380,7 +3380,7 @@ export const BLOG_POSTS = [
       EN: {
         title: "Aug 24 Forecast: Bishkek's Last Rainy Day, Then a Late-August Heat Wave Builds",
         seoTitle: "Aug 24 Forecast: Bishkek's Last Rainy Day, Then a Late-August Heat Wave Builds",
-        seoDesc: "Bishkek sees a 100% rain chance today and Karakol tops 95% tomorrow, but skies clear by Wednesday and a strong warm-up pushes Osh to +34°C and Bishkek to +33°C by the weekend.",
+        seoDesc: "Bishkek has a 100% rain chance today and Karakol over 95% tomorrow, but skies clear by Wednesday and Osh reaches +34°C by the weekend.",
         category: "Weather Forecast",
         date: "August 24, 2026",
         author: "Pogoda Weather Team",
@@ -3408,7 +3408,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "24-августка карата божомол: Бишкектеги акыркы жамгырлуу күн, андан кийин августтун аягындагы ысыктык башталат",
         seoTitle: "24-августка карата божомол: Бишкектеги акыркы жамгырлуу күн, андан кийин августтун аягындагы ысыктык башталат",
-        seoDesc: "Бүгүн Бишкекте жамгырдын ыктымалдыгы 100%, эртең Караколдо 95%тен ашат, бирок шаршембиге карай асман ачылып, күчтүү жылуулук Ошто +34°Cге, Бишкекте дем алыш күндөрүнө карай +33°Cге чейин көтөрөт.",
+        seoDesc: "Бүгүн Бишкекте жамгырдын ыктымалдыгы 100%, эртең Караколдо 95%тен ашат, бирок шаршембиде асман ачылып, Ош +34°Cге чейин ысыйт.",
         category: "Аба ырайы божомолу",
         date: "24-август, 2026",
         author: "Pogoda Weather Team",
@@ -3436,7 +3436,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "Прогноз на 24 августа: последний дождливый день в Бишкеке, затем — жара конца августа",
         seoTitle: "Прогноз на 24 августа: последний дождливый день в Бишкеке, затем — жара конца августа",
-        seoDesc: "Сегодня в Бишкеке вероятность дождя 100%, а завтра в Караколе — свыше 95%, но к среде небо расчистится, и сильное потепление поднимет температуру в Оше до +34°C, а в Бишкеке до +33°C к выходным.",
+        seoDesc: "Сегодня в Бишкеке 100% вероятность дождя, завтра в Караколе свыше 95%, но к среде прояснится, и к выходным в Оше будет до +34°C.",
         category: "Прогноз погоды",
         date: "24 августа 2026",
         author: "Pogoda Weather Team",
@@ -3471,7 +3471,7 @@ export const BLOG_POSTS = [
       EN: {
         title: "Knowledge Day Weather: What to Expect as Kyrgyzstan's School Year Begins September 1",
         seoTitle: "Knowledge Day Weather: What to Expect as Kyrgyzstan's School Year Begins September 1",
-        seoDesc: "September 1's Knowledge Day marks the start of the school year across Kyrgyzstan, and this year's outlook points to warm afternoons in Bishkek and the south with a cooler, rain-prone start around Issyk-Kul.",
+        seoDesc: "Knowledge Day on 1 September opens the school year: expect warm afternoons in Bishkek and the south, and a cooler, rainy start at Issyk-Kul.",
         category: "Travel & Weather",
         date: "August 24, 2026",
         author: "Pogoda Weather Team",
@@ -3491,7 +3491,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "Билим күнүнүн аба ырайы: 1-сентябрда окуу жылы башталганда эмнени күтүү керек",
         seoTitle: "Билим күнүнүн аба ырайы: 1-сентябрда окуу жылы башталганда эмнени күтүү керек",
-        seoDesc: "1-сентябрь — Кыргызстан боюнча окуу жылынын башталышы болгон Билим күнү, азыркы божомол боюнча Бишкекте жана түштүктө жылуу, Ысык-Көл тегерегинде салкыныраак жана жамгырлуу аба ырайы күтүлөт.",
+        seoDesc: "1-сентябрь, Билим күнү: Бишкекте жана түштүктө жылуу, ал эми Ысык-Көл тегерегинде салкыныраак жана жамгырлуу аба ырайы күтүлөт.",
         category: "Саякат жана аба ырайы",
         date: "24-август, 2026",
         author: "Pogoda Weather Team",
@@ -3511,7 +3511,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "Погода на День знаний: чего ждать в первый день учебного года 1 сентября",
         seoTitle: "Погода на День знаний: чего ждать в первый день учебного года 1 сентября",
-        seoDesc: "1 сентября — День знаний, начало учебного года по всему Кыргызстану, и текущий прогноз обещает тёплый день в Бишкеке и на юге, а вокруг Иссык-Куля — более прохладную и дождливую погоду.",
+        seoDesc: "1 сентября, День знаний: в Бишкеке и на юге ожидается тёплый день, а у Иссык-Куля — прохладнее и с дождями.",
         category: "Туризм и погода",
         date: "24 августа 2026",
         author: "Pogoda Weather Team",
@@ -3538,7 +3538,7 @@ export const BLOG_POSTS = [
       EN: {
         title: "Aug 22 Forecast: Rain Blankets the Country Today, Heat Surges Back by Next Weekend",
         seoTitle: "Aug 22 Forecast: Rain Blankets the Country Today, Heat Surges Back by Next Weekend",
-        seoDesc: "Bishkek sees a 100% chance of rain today and Karakol just +18°C on Sunday, but skies clear through midweek and temperatures climb to +34°C to +35°C in Osh and Jalal-Abad by next weekend.",
+        seoDesc: "Bishkek has a 100% rain chance today and Karakol only +18°C on Sunday, but skies clear midweek and Osh and Jalal-Abad return to +35°C.",
         category: "Weather Forecast",
         date: "August 22, 2026",
         author: "Pogoda Weather Team",
@@ -3566,7 +3566,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "22-августка карата божомол: бүгүн өлкөнү жамгыр каптайт, кийинки дем алыш күндөрүнө ысыктык кайтат",
         seoTitle: "22-августка карата божомол: бүгүн өлкөнү жамгыр каптайт, кийинки дем алыш күндөрүнө ысыктык кайтат",
-        seoDesc: "Бүгүн Бишкекте жамгырдын ыктымалдыгы 100%ге жетет, Караколдо жекшемби күнү болгону +18°C, бирок жуманын ортосуна карай асман ачылып, Ош менен Жалал-Абадда кийинки дем алыш күндөрүнө карай кайра +34...+35°C болот.",
+        seoDesc: "Бүгүн Бишкекте жамгырдын ыктымалдыгы 100%, жекшембиде Караколдо +18°C, бирок жума ортосунда ачылып, Ош менен Жалал-Абадда +35°C болот.",
         category: "Аба ырайы божомолу",
         date: "22-август, 2026",
         author: "Pogoda Weather Team",
@@ -3594,7 +3594,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "Прогноз на 22 августа: сегодня страну накроют дожди, к следующим выходным жара возвращается",
         seoTitle: "Прогноз на 22 августа: сегодня страну накроют дожди, к следующим выходным жара возвращается",
-        seoDesc: "Сегодня в Бишкеке вероятность дождя достигает 100%, а в Караколе в воскресенье всего +18°C, но к середине недели небо расчистится, и в Оше с Джалал-Абадом к следующим выходным снова будет +34...+35°C.",
+        seoDesc: "Сегодня в Бишкеке 100% вероятность дождя, в воскресенье в Караколе всего +18°C, но к середине недели прояснится, и на юге снова +35°C.",
         category: "Прогноз погоды",
         date: "22 августа 2026",
         author: "Pogoda Weather Team",
@@ -3629,7 +3629,7 @@ export const BLOG_POSTS = [
       EN: {
         title: "Song-Kul's Short Alpine Season Is Closing: What to Know Before the Roads Shut",
         seoTitle: "Song-Kul's Short Alpine Season Is Closing: What to Know Before the Roads Shut",
-        seoDesc: "Kyrgyzstan's high-altitude Song-Kul lake, where nomadic families set up yurt camps at 3,016 meters, only stays accessible from June to September — and this year's window closes in a few weeks as nights already dip toward freezing.",
+        seoDesc: "Song-Kul lake, where herders set up yurt camps at 3,016 m, is open only from June to September, and this year's season is closing fast.",
         category: "Travel & Weather",
         date: "August 22, 2026",
         author: "Pogoda Weather Team",
@@ -3651,7 +3651,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "Сон-Көлдүн кыска альпы мезгили аяктап баратат: жолдор жабылганга чейин эмнени билүү керек",
         seoTitle: "Сон-Көлдүн кыска альпы мезгили аяктап баратат: жолдор жабылганга чейин эмнени билүү керек",
-        seoDesc: "Көчмөн үй-бүлөлөр 3016 метр бийиктикте боз үй лагерлерин курган Кыргызстандын бийик тоолуу Сон-Көл көлү июндан сентябрга чейин гана жетүүгө мүмкүн — быйылкы мезгил жакында жабылат, түндөр бийиктикте нөлгө жакындап калды.",
+        seoDesc: "Деңиз деңгээлинен 3016 м бийиктиктеги Сон-Көлгө июндан сентябрга чейин гана барууга болот, быйылкы мезгил жакында жабылат.",
         category: "Саякат жана аба ырайы",
         date: "22-август, 2026",
         author: "Pogoda Weather Team",
@@ -3673,7 +3673,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "Короткий альпийский сезон Сон-Куля подходит к концу: что нужно знать до закрытия дорог",
         seoTitle: "Короткий альпийский сезон Сон-Куля подходит к концу: что нужно знать до закрытия дорог",
-        seoDesc: "Высокогорное озеро Сон-Куль в Кыргызстане, где кочевые семьи ставят юрточные лагеря на высоте 3016 метров, доступно только с июня по сентябрь — и в этом году окно уже закрывается, а ночи на высоте приближаются к нулю.",
+        seoDesc: "На озеро Сон-Куль, где на высоте 3016 м стоят юрточные лагеря, можно попасть только с июня по сентябрь, и сезон уже закрывается.",
         category: "Туризм и погода",
         date: "22 августа 2026",
         author: "Pogoda Weather Team",
@@ -3793,7 +3793,7 @@ export const BLOG_POSTS = [
       EN: {
         title: "Kyrgyzstan's Sweetest Season: How August Heat Fuels Osh's Famous Melons",
         seoTitle: "Kyrgyzstan's Sweetest Season: How August Heat Fuels Osh's Famous Melons",
-        seoDesc: "August is peak watermelon and melon season in Kyrgyzstan, and the same intense heat behind this month's weather warnings is exactly what makes southern Kyrgyzstan's fruit so sweet.",
+        seoDesc: "August is peak watermelon and melon season in Kyrgyzstan, and the same heat behind this month's weather warnings makes southern fruit sweet.",
         category: "Travel & Weather",
         date: "August 20, 2026",
         author: "Pogoda Weather Team",
@@ -3815,7 +3815,7 @@ export const BLOG_POSTS = [
       KG: {
         title: "Кыргызстандын эң таттуу мезгили: августтун ысыгы Оштун дыняларын кантип өзгөчө кылат",
         seoTitle: "Кыргызстандын эң таттуу мезгили: августтун ысыгы Оштун дыняларын кантип өзгөчө кылат",
-        seoDesc: "Август — Кыргызстанда дарбыз жана дыня сезонунун туу чокусу, ушул айда аба ырайы эскертүүлөрүнө себеп болгон ысыктын өзү түштүктүн жемиштерин өзгөчө таттуу кылат.",
+        seoDesc: "Август — Кыргызстанда дарбыз менен дынянын эң кызуу мезгили, ал эми түштүктүн ысыгы жемиштерди өзгөчө таттуу кылат.",
         category: "Саякат жана аба ырайы",
         date: "20-август, 2026",
         author: "Pogoda Weather Team",
@@ -3837,7 +3837,7 @@ export const BLOG_POSTS = [
       RU: {
         title: "Самый сладкий сезон Кыргызстана: как августовская жара делает дыни Оша особенными",
         seoTitle: "Самый сладкий сезон Кыргызстана: как августовская жара делает дыни Оша особенными",
-        seoDesc: "Август — пик сезона арбузов и дынь в Кыргызстане, и та же изнуряющая жара, из-за которой в этом месяце объявляют предупреждения о погоде, делает южные фрукты особенно сладкими.",
+        seoDesc: "Август — пик сезона арбузов и дынь в Кыргызстане, и та же жара, что вызывает предупреждения о погоде, делает южные фрукты сладкими.",
         category: "Туризм и погода",
         date: "20 августа 2026",
         author: "Pogoda Weather Team",

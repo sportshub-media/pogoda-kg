@@ -27,7 +27,9 @@ if (citiesMatch) {
 const villagesMatch = configContent.match(/export const KYRGYZSTAN_VILLAGES = (\[[\s\S]*?\n\]);/);
 if (!villagesMatch) throw new Error('Could not find KYRGYZSTAN_VILLAGES in config.js');
 const VILLAGES = eval('(' + villagesMatch[1] + ')');
-const LOCATIONS = [...CITIES, ...VILLAGES];
+const townsMatch = configContent.match(/export const KYRGYZSTAN_TOWNS = (\[[\s\S]*?\n\]);/);
+const TOWNS = townsMatch ? eval('(' + townsMatch[1] + ')') : [];
+const LOCATIONS = [...CITIES, ...TOWNS, ...VILLAGES];
 
 // 2b. Extract Blog Posts (drives the homepage "Latest Weather Forecast News" grid,
 // so it renders in the correct language instead of the hardcoded English it used
@@ -70,6 +72,10 @@ const DAILY_BRIEFING = extractFromJs('daily-briefing-data.js', /export const DAI
 const PASSES_COPY = extractFromJs('passes.js', /const copy = (\{[\s\S]*?\n\});/);
 const KYRGYZSTAN_PASSES = extractFromJs('passes-data.js', /export const KYRGYZSTAN_PASSES = (\[[\s\S]*?\]);/);
 const WMO_WEATHER_CODES = extractFromJs('config.js', /export const WMO_WEATHER_CODES = (\{[\s\S]*?\n\});/);
+// config.js fills in the remaining provider codes (86 snow showers -> 75, ...) with a
+// loop after the literal; without it the build showed no icon or label for them.
+const WMO_EQUIVALENTS = extractFromJs('config.js', /for \(const \[code, equivalent\] of Object\.entries\((\{[^}]*\})\)\)/);
+for (const [code, equivalent] of Object.entries(WMO_EQUIVALENTS)) WMO_WEATHER_CODES[code] = WMO_WEATHER_CODES[equivalent];
 // 7-day forecast for every city, saved each morning by scripts/update-daily-briefing.mjs.
 const SNAPSHOT_PATH = path.join(SRC_DIR, 'data', 'forecast-snapshot.json');
 const FORECAST_SNAPSHOT = fs.existsSync(SNAPSHOT_PATH) ? JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8')) : null;
@@ -87,10 +93,11 @@ const LANG_PREFIXES = { KG: '', RU: '/ru', EN: '/en' };
 // fit as-is (core <= 48 chars + " | Pogoda.kg"), so fitSeoTitle() never has to cut
 // one mid-phrase. An EN entry without a description keeps the source file's own.
 const PAGE_META = {
+    // Country, not Bishkek: /bishkek owns "погода в бишкеке" (audit, Dec 2026).
     'index.html': {
-        EN: { title: 'Kyrgyzstan Bishkek Daily Weather Forecast', description: 'Accurate daily, hourly, and weekly weather forecasts for Kyrgyzstan cities including Bishkek, Osh, Jalal-Abad, Karakol, Tokmok, Uzgen, and Naryn today.' },
-        RU: { title: 'Погода в Бишкеке сегодня и на неделю', description: 'Прогноз погоды в Бишкеке и по всей Киргизии: температура сейчас, почасовой прогноз, на завтра, на неделю. Ош, Каракол, Нарын и другие.' },
-        KG: { title: 'Кыргызстан: Бишкектеги күндөлүк аба ырайы', description: 'Кыргызстандын Бишкек, Ош, Жалал-Абад, Каракол, Токмок, Өзгөн жана Нарын сыяктуу шаарлары үчүн так күндөлүк, сааттык жана жумалык аба ырайы божомолдору тизмеси.' }
+        EN: { title: 'Kyrgyzstan Weather Forecast Today and 7 Days', description: `Weather across Kyrgyzstan today: live temperatures and 7-day forecasts for Bishkek, Osh, Jalal-Abad, Karakol, Naryn and ${LOCATIONS.length - 5} more towns and villages.` },
+        RU: { title: 'Погода в Кыргызстане (Киргизии) сегодня и на неделю', description: `Погода по всему Кыргызстану: Бишкек, Ош, Джалал-Абад, Каракол, Нарын и ещё ${LOCATIONS.length - 5} городов и сёл. Температура сейчас, почасовой прогноз и на 7 дней.` },
+        KG: { title: 'Кыргызстандагы аба ырайы бүгүн жана 7 күнгө', description: `Кыргызстан боюнча аба ырайы: Бишкек, Ош, Жалал-Абад, Каракол, Нарын жана дагы ${LOCATIONS.length - 5} шаар менен айыл. Азыркы температура, сааттык жана 7 күндүк божомол.` }
     },
     'contact.html': {
         EN: { title: 'Contact Us: Weather Data Questions and Feedback' },
@@ -113,9 +120,9 @@ const PAGE_META = {
         KG: { title: 'Колдонуу шарттары', description: 'Кыргызстандын аба ырайы порталы Pogoda Kg сайтынын Колдонуу шарттары менен таанышыңыз: маалыматтардын тактыгы жана сайтты колдонуу эрежелери жөнүндө маалымат.' }
     },
     'about.html': {
-        EN: { title: 'About Pogoda.kg: Data Sources and Methods', description: 'How Pogoda.kg works: forecast data from Open-Meteo, ERA5 climate averages, the automated daily briefing, the limits of mountain forecasts and how to report a mistake.' },
-        RU: { title: 'О Pogoda.kg: источники данных и методы', description: 'Как работает Pogoda.kg: прогнозы Open-Meteo, климатические данные ERA5, автоматическая ежедневная сводка, ограничения прогнозов в горах и как сообщить об ошибке.' },
-        KG: { title: 'Pogoda.kg жөнүндө: маалымат булактары', description: 'Pogoda.kg кантип иштейт: Open-Meteo божомолдору, ERA5 климат маалыматы, автоматтык күнүмдүк сводка, тоолордогу божомолдун чектөөлөрү жана катаны кантип кабарлоо.' }
+        EN: { title: 'About Pogoda.kg: Data Sources and Methods', description: 'How Pogoda.kg works: where the forecasts and climate averages come from, how the daily briefing is made, and the limits of mountain forecasts.' },
+        RU: { title: 'О Pogoda.kg: источники данных и методы', description: 'Как работает Pogoda.kg: откуда берутся прогнозы и климатические данные, как готовится ежедневная сводка и почему прогноз в горах менее точен.' },
+        KG: { title: 'Pogoda.kg жөнүндө: маалымат булактары', description: 'Pogoda.kg кантип иштейт: божомолдор жана климат маалыматы кайдан алынат, күнүмдүк сводка кантип даярдалат жана тоодо божомол эмне үчүн так эмес.' }
     },
     'privacy.html': {
         EN: { title: 'Privacy Policy' },
@@ -130,17 +137,17 @@ const PAGE_META = {
     'faq.html': {
         EN: { title: 'Kyrgyzstan Weather FAQ: Climate Questions', description: "Answers about Kyrgyzstan's weather and climate: general questions, weather in each of the 17 cities we cover, and how Pogoda.kg's forecasts work." },
         RU: { title: 'Вопросы о погоде и климате Кыргызстана', description: 'Ответы о погоде и климате Кыргызстана: общие вопросы, погода в каждом из 17 городов на сайте, а также о том, как работают прогнозы Pogoda.kg.' },
-        KG: { title: 'Кыргызстандын аба ырайы боюнча суроо-жооптор', description: 'Кыргызстандын аба ырайы жана климаты тууралуу жооптор: жалпы суроолор, сайттагы 17 шаардын ар биринин аба ырайы, ошондой эле Pogoda.kg божомолдору кантип иштээри.' }
+        KG: { title: 'Кыргызстандын аба ырайы боюнча суроо-жооптор', description: 'Кыргызстандын аба ырайы жана климаты тууралуу жооптор: жалпы суроолор, 17 шаардын аба ырайы жана Pogoda.kg божомолдору кантип иштээри.' }
     },
     'passes.html': {
         EN: { title: 'Kyrgyzstan Mountain Pass Weather and Roads', description: 'Mountain pass weather for Too-Ashuu, Ala-Bel, Dolon, Otmek and Tuz-Bel with temperature, wind, visibility and official road-status links before travel.' },
-        RU: { title: 'Погода на перевалах Кыргызстана и дороги', description: 'Погода на перевалах Төө-Ашуу, Ала-Бел, Долон, Өтмөк и Түз-Бел. Перед поездкой проверьте официальную проезжаемость.' },
+        RU: { title: 'Погода на перевалах Кыргызстана и дороги', description: 'Погода на перевалах Тоо-Ашуу, Ала-Бел, Долон, Отмок и Туз-Бел: температура, ветер, снег и видимость. Перед поездкой проверьте официальную проезжаемость.' },
         KG: { title: 'Кыргызстандын тоо ашууларындагы аба ырайы', description: 'Төө-Ашуу, Ала-Бел, Долон, Өтмөк жана Түз-Бел ашууларындагы аба ырайы. Жолго чыгардан мурун расмий өтүү маалыматын текшериңиз.' }
     },
     'daily.html': {
-        EN: { title: 'Kyrgyzstan Weather Today: Daily Briefing', description: 'Kyrgyzstan weather today for all 17 cities: highs and lows for today and tomorrow, rain chances, and the latest daily forecast articles. Updated every morning.' },
-        RU: { title: 'Погода в Кыргызстане сегодня: сводка', description: 'Погода в Кыргызстане сегодня для всех 17 городов: температура сегодня и завтра, вероятность осадков и последние ежедневные прогнозы. Обновляется каждое утро.' },
-        KG: { title: 'Кыргызстандагы аба ырайы бүгүн: кыскача сереп', description: 'Кыргызстандын 17 шаарындагы бүгүнкү аба ырайы: бүгүн жана эртең үчүн температура, жаан-чачын ыктымалдыгы жана акыркы күнүмдүк божомолдор. Ар күнү эртең менен жаңыланат.' }
+        EN: { title: 'Kyrgyzstan Weather Today: Daily Briefing', description: `Kyrgyzstan weather today for all ${LOCATIONS.length} cities and villages: highs and lows for today and tomorrow and rain chances. Updated every morning.` },
+        RU: { title: 'Погода в Кыргызстане сегодня: сводка', description: `Погода в Кыргызстане сегодня для всех ${LOCATIONS.length} городов и сёл: температура сегодня и завтра и вероятность осадков. Обновляется каждое утро.` },
+        KG: { title: 'Кыргызстандагы аба ырайы бүгүн: кыскача сереп', description: `Кыргызстандын бардык ${LOCATIONS.length} шаары жана айылы үчүн бүгүнкү аба ырайы: бүгүн жана эртең температура, жаан-чачын. Ар күнү эртең менен жаңыланат.` }
     }
 };
 
@@ -229,6 +236,7 @@ const RU_CITY_FORMS = {
 // "в селе X" instead of a guessed case ending. Mirrored in app.js.
 function ruCity(city) {
     if (RU_CITY_FORMS[city.id]) return RU_CITY_FORMS[city.id];
+    if (city.ruPrep) return { nom: city.ruName, prep: city.ruPrep };
     if (city.ruName) return { nom: city.ruName, prep: `${city.kind === 'district' ? 'жилмассиве' : 'селе'} ${city.ruName}` };
     return { nom: city.nativeName || city.name, prep: city.nativeName || city.name };
 }
@@ -236,6 +244,7 @@ function ruCity(city) {
 // "city" / "village" / "district" in each language and case the copy needs.
 const PLACE_WORDS = {
     city:     { en: 'city',     ruNom: 'Город',     ruPlaced: 'расположен',   ruGen: 'города',     kgNom: 'шаары',   kgGen: 'шаардын' },
+    town:     { en: 'town',     ruNom: 'Город',     ruPlaced: 'расположен',   ruGen: 'города',     kgNom: 'шаары',   kgGen: 'шаардын' },
     village:  { en: 'village',  ruNom: 'Село',      ruPlaced: 'расположено', ruGen: 'села',       kgNom: 'айылы',   kgGen: 'айылдын' },
     district: { en: 'district', ruNom: 'Жилмассив', ruPlaced: 'расположен',   ruGen: 'жилмассива', kgNom: 'конушу', kgGen: 'конуштун' }
 };
@@ -244,7 +253,7 @@ const placeWords = city => PLACE_WORDS[city.kind || 'city'];
 // "also known as Масы" for places with a second (often current official) name.
 function akaName(lang, city) {
     if (!city.akaRu) return '';
-    return lang === 'EN' ? city.akaEn : city.akaRu;
+    return lang === 'EN' ? city.akaEn : lang === 'KG' ? (city.akaKg || city.akaRu) : city.akaRu;
 }
 
 function cityDisplayName(lang, city) {
@@ -316,6 +325,9 @@ function finalisePage(html, lang, basePath, baseDir = '/') {
             (m, space, contact) => `${space}<li><a href="${langUrl(lang, '/about')}" data-i18n="nav_about">${TRANSLATIONS[lang].nav_about}</a></li>${space}${contact}`);
         out = out.slice(0, footerAt) + footer;
     }
+
+    // Copyright line in the page's language (audit R3: it was English everywhere).
+    out = out.replace(/(?:©|&copy;) 2026 Pogoda Kg(?: \(pogoda\.kg\))?\. All rights reserved\./g, TRANSLATIONS[lang].footer_rights);
 
     // Generated photos are served as WebP (~50% smaller, audit L1); the JPEGs stay
     // only for og:image / JSON-LD, where some social networks still expect JPEG.
@@ -555,9 +567,12 @@ const signedTemp = (value, lang, decimals = 0) => {
     const text = `${value > 0 ? '+' : ''}${value.toFixed(decimals)}`;
     return lang === 'EN' ? text : text.replace('.', ',');
 };
-const localElevation = (elevation, lang) => lang === 'EN' ? elevation : elevation.replace(',', ' ').replace(/ m$/, ' м');
+// Decimal comma on Russian and Kyrgyz pages (audit R4).
+const decimalText = (value, digits, lang) => lang === 'EN' ? value.toFixed(digits) : value.toFixed(digits).replace('.', ',');
+const localElevation = (elevation, lang) => lang === 'EN' ? elevation : elevation.replace(',', '\u00a0').replace(/ m$/, ' м');
 const conditionLabel = (lang, code) => TRANSLATIONS[lang][(WMO_WEATHER_CODES[code] || {}).labelKey] || '';
-const WIND_UNIT = { EN: 'km/h', RU: 'км/ч', KG: 'км/саат' };
+// Same unit rules as src/js/units.js: m/s on Russian and Kyrgyz pages, km/h in English.
+const windText = (kmh, lang) => lang === 'EN' ? `${Math.round(kmh)} km/h` : `${Math.round(kmh / 3.6)} м/с`;
 // "22 November" / "22 ноября" / "22-ноябрь" for an ISO date.
 function dayMonth(lang, iso) {
     if (lang === 'KG') return `${Number(iso.slice(8))}-${KG_MONTHS[Number(iso.slice(5, 7)) - 1]}`;
@@ -603,7 +618,7 @@ function cityClimateSection(lang, city) {
     const cold = months.reduce((best, m, i) => (m.min < months[best].min ? i : best), 0);
     const f = {
         name: cityDisplayName(lang, city), region: TRANSLATIONS[lang][`region_${city.regionKey}`],
-        elev: localElevation(city.elevation, lang), lat: city.lat.toFixed(2), lon: city.lon.toFixed(2),
+        elev: localElevation(city.elevation, lang), lat: decimalText(city.lat, 2, lang), lon: decimalText(city.lon, 2, lang),
         period: data.period || CLIMATE.period, grid: data.gridElevation,
         placeRu: placeWords(city).ruNom, placedRu: placeWords(city).ruPlaced, placeRuGen: placeWords(city).ruGen, placeKgGen: placeWords(city).kgGen,
         warm: MONTH_NAMES[lang][warm], warmMax: signedTemp(months[warm].max, lang, 1),
@@ -634,7 +649,7 @@ function villageFaq(lang, city) {
     const name = cityDisplayName(lang, city), ru = ruCity(city), w = placeWords(city);
     const region = TRANSLATIONS[lang][`region_${city.regionKey}`];
     const near = nearestCity(city), nearName = cityDisplayName(lang, near), km = Math.round(distanceKm(city, near));
-    const elev = localElevation(city.elevation, lang), lat = city.lat.toFixed(2), lon = city.lon.toFixed(2);
+    const elev = localElevation(city.elevation, lang), lat = decimalText(city.lat, 2, lang), lon = decimalText(city.lon, 2, lang);
     const diff = elevationMetres(city) - elevationMetres(near), deg = Math.round(Math.abs(diff) * 0.0065);
     const aka = akaName(lang, city);
     const data = CLIMATE && CLIMATE.cities[city.id];
@@ -728,12 +743,73 @@ function renderMapCityList(lang) {
     </section>`;
 }
 
+// Homepage: the country, not Bishkek (audit: /ru/ and /ru/bishkek competed for the
+// same query). One card per region's main city with today's high/low from the
+// morning snapshot, and a clear link to the Bishkek page.
+const COUNTRY_CITIES = ['bishkek', 'osh', 'jalal-abad', 'karakol', 'naryn', 'talas', 'batken', 'cholpon-ata'];
+const COUNTRY_COPY = {
+    EN: { title: 'Weather across Kyrgyzstan today', intro: d => `Forecast for ${d}: the day's high and low in the main city of each of the seven regions. Open a city for its hourly and 7-day forecast, or see all ${LOCATIONS.length} places on the <a href="/map">weather map</a> and in the <a href="/daily">daily briefing</a>.`, bishkek: 'Weather in Bishkek', note: t => `Morning forecast from Open-Meteo, issued ${t}. The live weather for Bishkek is shown above.` },
+    RU: { title: 'Погода по областям Кыргызстана сегодня', intro: d => `Прогноз на ${d}: максимальная и минимальная температура в главных городах всех семи областей. Откройте город, чтобы увидеть почасовой прогноз и прогноз на 7 дней, или посмотрите все ${LOCATIONS.length} населённых пунктов на <a href="/map">карте погоды</a> и в <a href="/daily">ежедневной сводке</a>.`, bishkek: 'Погода в Бишкеке', note: t => `Утренний прогноз Open-Meteo, выпущен ${t}. Текущая погода в Бишкеке показана выше.` },
+    KG: { title: 'Бүгүн Кыргызстандын облустарындагы аба ырайы', intro: d => `${d} күнгө божомол: жети облустун негизги шаарларындагы эң жогорку жана эң төмөнкү температура. Сааттык жана 7 күндүк божомолду көрүү үчүн шаарды ачыңыз же бардык ${LOCATIONS.length} жерди <a href="/map">аба ырайы картасынан</a> жана <a href="/daily">күнүмдүк сводкадан</a> караңыз.`, bishkek: 'Бишкектеги аба ырайы', note: t => `Open-Meteo эртең мененки божомолу, ${t} чыгарылган. Бишкектеги азыркы аба ырайы жогоруда көрсөтүлгөн.` }
+};
+// The condition is written next to the icon, so the English alt text would only repeat it.
+const lazyIcon = svg => (svg || '').replace(/<img /g, '<img loading="lazy" ').replace(/ alt="[^"]*"/g, ' alt=""');
+
+function renderCountryOverview(lang) {
+    const t = COUNTRY_COPY[lang];
+    const first = FORECAST_SNAPSHOT && snapshotDay(FORECAST_SNAPSHOT.cities.bishkek);
+    if (!first) return '';
+    const cards = COUNTRY_CITIES.map(id => {
+        const city = CITIES.find(c => c.id === id);
+        const day = city && snapshotDay(FORECAST_SNAPSHOT.cities[id]);
+        if (!day) return '';
+        return `<a class="region-card" href="${langUrl(lang, `/${id}`)}"><span class="region-card-region">${TRANSLATIONS[lang][`region_${city.regionKey}`]}</span><span class="region-card-city">${cityDisplayName(lang, city)}</span><span class="region-card-icon">${lazyIcon((WMO_WEATHER_CODES[day.code] || {}).svg)}</span><span class="region-card-temp">${signedTemp(day.max, lang)}° <small>/ ${signedTemp(day.min, lang)}°</small></span><span class="region-card-cond">${conditionLabel(lang, day.code)}</span></a>`;
+    }).join('');
+    return `
+  <section class="section-wrapper country-overview">
+    <div class="section-header">
+      <h2 class="section-title">${t.title}</h2>
+      <p class="section-desc">${t.intro(dayMonth(lang, first.date))}</p>
+    </div>
+    <div class="region-card-grid">${cards}</div>
+    <p class="section-desc table-source">${t.note(formatBriefingTime(FORECAST_SNAPSHOT.generatedAt, lang))}</p>
+  </section>
+`;
+}
+
+// "Other cities and villages" cards in the HTML from the morning snapshot, so the
+// links and a forecast are there without JavaScript and stay when the live
+// request fails (audit R1). app.js swaps in current conditions when it can.
+function withOtherCards(html, lang, currentId) {
+    if (!FORECAST_SNAPSHOT) return html;
+    const cards = LOCATIONS.filter(city => city.id !== currentId).map(city => {
+        const day = snapshotDay(FORECAST_SNAPSHOT.cities[city.id] || []);
+        const weather = day ? `
+      <div class="other-country-weather">
+        <div class="other-country-icon">${lazyIcon((WMO_WEATHER_CODES[day.code] || {}).svg)}</div>
+        <div style="text-align:right;">
+          <div class="other-country-temp">${day.max}°</div>
+          <div class="other-country-min">${day.min}°</div>
+        </div>
+      </div>` : '';
+        return `<a class="other-country-card" href="${langUrl(lang, `/${city.id}`)}">
+      <div class="other-country-info">
+        <div class="other-country-name">${TRANSLATIONS[lang].kyrgyzstan_label}</div>
+        <div class="other-country-city">${cityDisplayName(lang, city)}</div>
+        <div class="other-country-cond">${day ? conditionLabel(lang, day.code) : ''}</div>
+      </div>${weather}
+    </a>`;
+    }).join('\n    ');
+    return html.replace(/<div id="otherCountriesContainer" class="other-countries-container">[\s\S]*?<\/div>/,
+        () => `<div id="otherCountriesContainer" class="other-countries-container" data-snapshot="true">\n    ${cards}\n    </div>`);
+}
+
 // Russian noun form for a count: 1 село, 2–4 села, 5+ сёл (11–14 take the last form).
 const ruPlural = (n, [one, few, many]) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
 const DAILY_TABLE_COPY = {
-    EN: { title: `All ${CITIES.length} cities and ${VILLAGES.length} villages: today and tomorrow`, cols: ['Place', 'Region', 'Today', 'Tomorrow', 'Rain chance today'], recent: 'Recent daily forecasts' },
-    RU: { title: `Все ${CITIES.length} городов и ${VILLAGES.length} ${ruPlural(VILLAGES.length, ['село', 'села', 'сёл'])}: сегодня и завтра`, cols: ['Населённый пункт', 'Область', 'Сегодня', 'Завтра', 'Осадки сегодня'], recent: 'Последние ежедневные прогнозы' },
-    KG: { title: `${CITIES.length} шаар жана ${VILLAGES.length} айыл: бүгүн жана эртең`, cols: ['Жер', 'Облус', 'Бүгүн', 'Эртең', 'Бүгүн жаан-чачын'], recent: 'Акыркы күнүмдүк божомолдор' }
+    EN: { title: `All ${CITIES.length + TOWNS.length} cities and towns and ${VILLAGES.length} villages: today and tomorrow`, cols: ['Place', 'Region', 'Today', 'Tomorrow', 'Rain chance today'], recent: 'Recent daily forecasts' },
+    RU: { title: `Все ${CITIES.length + TOWNS.length} ${ruPlural(CITIES.length + TOWNS.length, ['город', 'города', 'городов'])} и ${VILLAGES.length} ${ruPlural(VILLAGES.length, ['село', 'села', 'сёл'])}: сегодня и завтра`, cols: ['Населённый пункт', 'Область', 'Сегодня', 'Завтра', 'Осадки сегодня'], recent: 'Последние ежедневные прогнозы' },
+    KG: { title: `${CITIES.length + TOWNS.length} шаар жана ${VILLAGES.length} айыл: бүгүн жана эртең`, cols: ['Жер', 'Облус', 'Бүгүн', 'Эртең', 'Бүгүн жаан-чачын'], recent: 'Акыркы күнүмдүк божомолдор' }
 };
 
 // /daily: a table of every city and village from the morning snapshot, and links to the latest daily posts.
@@ -775,7 +851,7 @@ function renderPassOutlook(lang) {
         if (!entry) return '';
         const name = lang === 'EN' ? pass.en : lang === 'RU' ? pass.ru : pass.name;
         const days = entry.days.filter(day => day.date >= today);
-        return days.map((day, i) => `<tr>${i === 0 ? `<th scope="rowgroup" rowspan="${days.length}">${name}</th>` : ''}<td>${dayMonth(lang, day.date)}</td><td>${signedTemp(day.max, lang)}° / ${signedTemp(day.min, lang)}°</td><td>${day.snowCm >= 0.5 ? `${String(day.snowCm).replace('.', lang === 'EN' ? '.' : ',')} ${cm}` : t.none}</td><td>${day.wind} ${WIND_UNIT[lang]}</td><td>${day.precip ?? 0}%</td></tr>`).join('');
+        return days.map((day, i) => `<tr>${i === 0 ? `<th scope="rowgroup" rowspan="${days.length}">${name}</th>` : ''}<td>${dayMonth(lang, day.date)}</td><td>${signedTemp(day.max, lang)}° / ${signedTemp(day.min, lang)}°</td><td>${day.snowCm >= 0.5 ? `${String(day.snowCm).replace('.', lang === 'EN' ? '.' : ',')} ${cm}` : t.none}</td><td>${windText(day.wind, lang)}</td><td>${day.precip ?? 0}%</td></tr>`).join('');
     }).join('');
     if (!rows) return '';
     const gridList = KYRGYZSTAN_PASSES.filter(pass => passes[pass.id]).map(pass => `${lang === 'EN' ? pass.en : lang === 'RU' ? pass.ru : pass.name}: ${localElevation(pass.elevation, lang)} → ${passes[pass.id].gridElevation} ${lang === 'EN' ? 'm' : 'м'}`).join('; ');
@@ -785,10 +861,10 @@ function renderPassOutlook(lang) {
 const ABOUT_COPY = {
     EN: {
         h1: 'About Pogoda.kg',
-        body: `<p>Pogoda.kg publishes weather forecasts for 17 cities and ${VILLAGES.length} villages in Kyrgyzstan in Kyrgyz, Russian and English: current conditions, an hourly forecast and a 7-day outlook for each city, a <a href="/daily">daily national briefing</a>, <a href="/passes">mountain pass weather</a>, a <a href="/map">weather map</a> and <a href="/blog">articles</a> about the country's weather and climate.</p>
+        body: `<p>Pogoda.kg publishes weather forecasts for ${CITIES.length + TOWNS.length} cities and towns and ${VILLAGES.length} villages in Kyrgyzstan in Kyrgyz, Russian and English: current conditions, an hourly forecast and a 7-day outlook for each city, a <a href="/daily">daily national briefing</a>, <a href="/passes">mountain pass weather</a>, a <a href="/map">weather map</a> and <a href="/blog">articles</a> about the country's weather and climate.</p>
 <h2>Where the forecasts come from</h2>
 <p>Forecasts come from <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, which combines numerical weather models run by national and international weather services, such as ECMWF, DWD (Germany) and NOAA (USA). Your browser requests the forecast for each city's coordinates and refreshes it every 15 minutes while the page is open.</p>
-<p>The monthly climate tables on city pages are averages for 2016–2025 from the ERA5 reanalysis, taken from Open-Meteo's historical weather API; on village pages they cover 2021–2025.</p>
+<p>The monthly climate tables on city pages are averages for 2016–2025 from the ERA5 reanalysis, taken from Open-Meteo's historical weather API; on town and village pages they cover 2021–2025.</p>
 <h2>How the daily briefing and articles are made</h2>
 <p>Every morning at 09:20 Bishkek time an automated job collects the forecast for all 17 cities. It updates the <a href="/daily">daily briefing</a> and publishes a dated forecast article built from those figures: the day's warmest and coldest places, the change since yesterday and a two-day outlook. Longer guides and seasonal articles are written by the Pogoda Weather Team from the same data.</p>
 <h2>Limits of the forecasts</h2>
@@ -798,10 +874,10 @@ const ABOUT_COPY = {
     },
     RU: {
         h1: 'О проекте Pogoda.kg',
-        body: `<p>Pogoda.kg публикует прогноз погоды для 17 городов и ${VILLAGES.length} сёл Кыргызстана на кыргызском, русском и английском языках: погода сейчас, почасовой прогноз и прогноз на 7 дней для каждого города, <a href="/daily">ежедневная сводка по стране</a>, <a href="/passes">погода на перевалах</a>, <a href="/map">карта погоды</a> и <a href="/blog">статьи</a> о погоде и климате страны.</p>
+        body: `<p>Pogoda.kg публикует прогноз погоды для ${CITIES.length + TOWNS.length} ${ruPlural(CITIES.length + TOWNS.length, ['города', 'городов', 'городов'])} и ${VILLAGES.length} ${ruPlural(VILLAGES.length, ['села', 'сёл', 'сёл'])} Кыргызстана на кыргызском, русском и английском языках: погода сейчас, почасовой прогноз и прогноз на 7 дней для каждого города, <a href="/daily">ежедневная сводка по стране</a>, <a href="/passes">погода на перевалах</a>, <a href="/map">карта погоды</a> и <a href="/blog">статьи</a> о погоде и климате страны.</p>
 <h2>Откуда берутся прогнозы</h2>
 <p>Прогнозы предоставляет <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, который объединяет численные модели погоды национальных и международных метеослужб, например ECMWF, DWD (Германия) и NOAA (США). Браузер запрашивает прогноз по координатам каждого города и обновляет его каждые 15 минут, пока страница открыта.</p>
-<p>Таблицы климата на страницах городов — средние значения за 2016–2025 годы по данным реанализа ERA5 из исторического API Open-Meteo; на страницах сёл — за 2021–2025 годы.</p>
+<p>Таблицы климата на страницах городов — средние значения за 2016–2025 годы по данным реанализа ERA5 из исторического API Open-Meteo; на страницах малых городов и сёл — за 2021–2025 годы.</p>
 <h2>Как готовятся сводка и статьи</h2>
 <p>Каждое утро в 09:20 по времени Бишкека автоматическая задача получает прогноз для всех 17 городов. Она обновляет <a href="/daily">ежедневную сводку</a> и публикует статью с прогнозом на дату: самые тёплые и холодные места, изменение по сравнению со вчерашним днём и прогноз на два дня. Подробные руководства и сезонные статьи пишет команда Pogoda Weather Team на основе тех же данных.</p>
 <h2>Ограничения прогнозов</h2>
@@ -811,10 +887,10 @@ const ABOUT_COPY = {
     },
     KG: {
         h1: 'Pogoda.kg жөнүндө',
-        body: `<p>Pogoda.kg Кыргызстандын 17 шаары жана ${VILLAGES.length} айылы үчүн аба ырайы божомолун кыргыз, орус жана англис тилдеринде жарыялайт: ар бир шаар үчүн учурдагы аба ырайы, сааттык жана 7 күндүк божомол, <a href="/daily">өлкө боюнча күнүмдүк сводка</a>, <a href="/passes">тоо ашууларындагы аба ырайы</a>, <a href="/map">аба ырайы картасы</a> жана өлкөнүн аба ырайы менен климаты тууралуу <a href="/blog">макалалар</a>.</p>
+        body: `<p>Pogoda.kg Кыргызстандын ${CITIES.length + TOWNS.length} шаары жана ${VILLAGES.length} айылы үчүн аба ырайы божомолун кыргыз, орус жана англис тилдеринде жарыялайт: ар бир шаар үчүн учурдагы аба ырайы, сааттык жана 7 күндүк божомол, <a href="/daily">өлкө боюнча күнүмдүк сводка</a>, <a href="/passes">тоо ашууларындагы аба ырайы</a>, <a href="/map">аба ырайы картасы</a> жана өлкөнүн аба ырайы менен климаты тууралуу <a href="/blog">макалалар</a>.</p>
 <h2>Божомолдор кайдан алынат</h2>
 <p>Божомолдорду <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> берет. Ал улуттук жана эл аралык метеокызматтардын, мисалы ECMWF, DWD (Германия) жана NOAA (АКШ), сандык аба ырайы моделдерин бириктирет. Браузериңиз ар бир шаардын координаттары боюнча божомолду сурайт жана барак ачык турганда аны ар 15 мүнөттө жаңылайт.</p>
-<p>Шаар барактарындагы климат таблицалары — Open-Meteo тарыхый API аркылуу алынган ERA5 реанализи боюнча 2016–2025-жылдардын орточо маанилери; айыл барактарында — 2021–2025-жылдар.</p>
+<p>Шаар барактарындагы климат таблицалары — Open-Meteo тарыхый API аркылуу алынган ERA5 реанализи боюнча 2016–2025-жылдардын орточо маанилери; кичи шаар жана айыл барактарында — 2021–2025-жылдар.</p>
 <h2>Сводка жана макалалар кантип даярдалат</h2>
 <p>Ар күнү эртең менен Бишкек убактысы менен саат 09:20да автоматтык тапшырма 17 шаардын баары үчүн божомолду алат. Ал <a href="/daily">күнүмдүк сводканы</a> жаңылайт жана ошол сандардан түзүлгөн датасы бар макаланы жарыялайт: күндүн эң жылуу жана эң суук жерлери, кечээ менен салыштырганда өзгөрүү жана эки күндүк божомол. Кеңири колдонмолорду жана мезгилдик макалаларды ошол эле маалыматтын негизинде Pogoda Weather Team жазат.</p>
 <h2>Божомолдордун чектөөлөрү</h2>
@@ -841,7 +917,7 @@ function renderPassesPage(html, lang) {
     out = fillById(out, 'cameraLink', t.cameras).replace('id="cameraLink"', `id="cameraLink" href="${OFFICIAL_CAMERAS_URL}"`);
     const cards = KYRGYZSTAN_PASSES.map(pass => {
         const name = lang === 'EN' ? pass.en : lang === 'RU' ? pass.ru : pass.name;
-        return `<article class="travel-card"><h2>${name}</h2><p class="travel-meta">${pass.route} · ${pass.elevation}</p></article>`;
+        return `<article class="travel-card"><h2>${name}</h2><p class="travel-meta">${lang === 'EN' ? pass.routeEn : pass.route} · ${localElevation(pass.elevation, lang)}</p></article>`;
     }).join('');
     return fillById(out, 'passesGrid', cards);
 }
@@ -1037,6 +1113,13 @@ htmlFiles.forEach(file => {
         if (file === 'passes.html') translated = insertBefore(translated, '<h2 class="section-title" data-i18n="passes_before_title">', renderPassOutlook(lang));
         if (file === 'map.html') translated = insertBefore(translated, '\n  </main>', renderMapCityList(lang));
         if (file === 'about.html') translated = renderAboutPage(translated, lang);
+        // Contact form: every city in the page's language (the source lists 10 in English).
+        // The value stays English so the drafted email reads the same for us.
+        if (file === 'contact.html') {
+            const options = [...CITIES.map(city => `<option value="${city.name}">${cityDisplayName(lang, city)}</option>`),
+                `<option value="Other">${dict.contact_other_region}</option>`].join('\n              ');
+            translated = translated.replace(/(<select id="contactCity"[^>]*>)[\s\S]*?(<\/select>)/, `$1\n              ${options}\n            $2`);
+        }
         if (file === 'daily.html' || file === 'passes.html') {
             const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
                 { '@type': 'ListItem', position: 1, name: dict.nav_home, item: `https://pogoda.kg${langUrl(lang, '/')}` },
@@ -1067,8 +1150,15 @@ htmlFiles.forEach(file => {
         // rich results too, without touching the visible markup.
         // The homepage shows Bishkek, so it gets Bishkek's 7-day snapshot.
         let pageOutput = file === 'index.html'
-            ? withWeeklySnapshot(withFAQ(translated, HOME_FAQ[lang] || HOME_FAQ.EN), lang, 'bishkek')
+            ? withOtherCards(withWeeklySnapshot(withFAQ(translated, HOME_FAQ[lang] || HOME_FAQ.EN), lang, 'bishkek'), lang, 'bishkek')
             : translated;
+        if (file === 'index.html') {
+            // Country page: overview of all regions, plus a clear way to the Bishkek page
+            // (the live card on the homepage shows Bishkek).
+            pageOutput = pageOutput.replace(/(<p class="hero-desc" data-i18n="hero_desc">[\s\S]*?<\/p>)/,
+                (m, desc) => `${desc}\n        <a class="hero-city-link" href="${langUrl(lang, '/bishkek')}">${COUNTRY_COPY[lang].bishkek} →</a>`);
+            pageOutput = insertBefore(pageOutput, '<!-- Other Cities Horizontal Scrolling Section -->', renderCountryOverview(lang));
+        }
         if (file === 'contact.html') {
             const contactFaqList = [1, 2, 3, 4, 5].map(n => ({
                 q: (dict[`faq_q${n}`] || '').replace(/^[A-ZА-ЯЁӨҮ]:\s*/u, ''),
@@ -1191,7 +1281,7 @@ htmlFiles.forEach(file => {
                 // City-specific weather FAQ (real regional climate facts, not
                 // templated stat-swapping) plus matching FAQPage schema.
                 const cityFaqList = CITY_FAQ[city.id] ? (CITY_FAQ[city.id][lang] || CITY_FAQ[city.id].EN) : villageFaq(lang, city);
-                cityHtml = withWeeklySnapshot(withFAQ(cityHtml, cityFaqList), lang, city.id);
+                cityHtml = withOtherCards(withWeeklySnapshot(withFAQ(cityHtml, cityFaqList), lang, city.id), lang, city.id);
                 cityHtml = insertBefore(cityHtml, '<!-- Weather FAQ Section -->', cityClimateSection(lang, city) + nearbySection(lang, city));
 
                 // Write city file
@@ -1381,10 +1471,20 @@ fs.readdirSync(__dirname).filter(f => /^[0-9a-f]{32}\.txt$/.test(f)).forEach(f =
     fs.copyFileSync(path.join(__dirname, f), path.join(OUT_DIR, f));
 });
 
-// Write _redirects
+// Write _redirects. Renamed places keep their old URLs as 301s (config.js oldIds),
+// and removed places point at the page that now covers them.
+// Orto-Say is a Bishkek district with the same forecast as /bishkek. "Imeni Frunze"
+// was a GeoNames point with no settlement, 2.4 km from the town of Kara-Köl.
+const REMOVED_PLACES = { 'orto-say': 'bishkek', 'imeni-frunze': 'kara-kul' };
+const placeRedirects = [
+    ...LOCATIONS.flatMap(city => (city.oldIds || []).map(oldId => [oldId, city.id])),
+    ...Object.entries(REMOVED_PLACES)
+].flatMap(([from, to]) => ['', '/ru', '/en'].map(prefix => `${prefix}/${from}  ${prefix}/${to}  301`));
 const redirects = `# Clean URLs
 /kg  /  301
 /kg/*  /:splat  301
+# Renamed or merged places
+${placeRedirects.join('\n')}
 `;
 fs.writeFileSync(path.join(OUT_DIR, '_redirects'), redirects);
 
@@ -1393,6 +1493,7 @@ fs.writeFileSync(path.join(OUT_DIR, '_redirects'), redirects);
 //
 // The CSP origins below are the complete set the site actually talks to,
 // captured from a real browser run: GTM/GA + Yandex Metrika (analytics),
+// Cloudflare Web Analytics (beacon, injected by Cloudflare; audit R19),
 // unpkg (Leaflet), OpenStreetMap (map tiles), Google Fonts, Open-Meteo
 // (forecast API), plus the Metrika Webvisor WebSocket. 'unsafe-inline' is unavoidable here — the GTM, Metrika
 // and gtag snippets are inline by design, and the markup uses inline
@@ -1403,7 +1504,7 @@ const headers = `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: geolocation=(self), microphone=(), camera=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://yandex.ru https://cm.g.doubleclick.net https://stats.g.doubleclick.net wss://mc.yandex.ru; frame-src https://www.googletagmanager.com https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://api.open-meteo.com https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://yandex.ru https://cm.g.doubleclick.net https://stats.g.doubleclick.net wss://mc.yandex.ru; frame-src https://www.googletagmanager.com https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'
 
 /js/*
   Cache-Control: public, max-age=300, must-revalidate

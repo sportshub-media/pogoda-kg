@@ -67,7 +67,6 @@ body {
   color: var(--text-main);
   line-height: 1.6;
   transition: background 0.3s ease, color 0.3s ease;
-  overflow-x: hidden;
   min-height: 100vh;
 }
 
@@ -1130,11 +1129,13 @@ main h3 { text-align: center; }
 }
 
 /* Today Weather Details Section (Matching screenshot design) */
+/* Four equal value cards, then sun and moon as one paired row (audit 8.6). */
 .today-details-grid {
   display: grid;
-  grid-template-columns: 340px 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
+.detail-wide { grid-column: span 2; }
 
 .detail-card {
   background: rgba(30, 41, 59, 0.85);
@@ -1181,6 +1182,13 @@ main h3 { text-align: center; }
   font-size: 32px;
   font-weight: 700;
 }
+.detail-unit { font-size: 0.5em; font-weight: 600; opacity: 0.85; }
+@media (max-width: 640px) {
+  .detail-card { padding: 18px 12px; border-radius: 18px; }
+  .detail-icon-box { width: 44px; height: 44px; margin-bottom: 10px; }
+  .detail-label { font-size: 15px; }
+  .detail-value { font-size: 26px; }
+}
 
 /* Sun Arc Component */
 .sun-arc-wrapper {
@@ -1209,9 +1217,11 @@ main h3 { text-align: center; }
 
 .sun-time-item span {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-sub);
 }
+/* On the navy detail cards the theme's grey label text was nearly invisible (audit R8). */
+.detail-card .sun-time-item span { color: #cbd5e1; }
 
 /* Weekly Forecast Section */
 .weekly-forecast-grid {
@@ -1448,7 +1458,7 @@ main h3 { text-align: center; }
   border-radius: 12px;
   color: var(--text-main);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px;
   outline: none;
   transition: var(--transition);
 }
@@ -1567,8 +1577,9 @@ footer.site-footer {
   }
 
   .today-details-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
+  .detail-wide { grid-column: 1 / -1; }
 
   .news-bento-grid {
     grid-template-columns: 1fr;
@@ -1704,7 +1715,7 @@ footer.site-footer {
   padding: 10px 45px 10px 0;
   border: none;
   outline: none;
-  font-size: 15px;
+  font-size: 16px;
   color: #222222;
   font-family: inherit;
   background: transparent;
@@ -1900,9 +1911,6 @@ footer.site-footer {
     gap: 10px;
   }
 
-  .detail-card:nth-child(3) {
-    grid-column: 1 / -1;
-  }
 
   .footer-container {
     grid-template-columns: 1fr;
@@ -1980,82 +1988,58 @@ footer.site-footer {
   margin-bottom: 12px;
 }
 
-/* Cookie Consent Banner */
+/* Cookie notice: an opaque, compact bar along the bottom edge (audit R2) */
 .cookie-banner {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
-  right: 24px;
-  max-width: 600px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-width: 760px;
   margin: 0 auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-  border-radius: 16px;
-  padding: 20px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18);
+  border-radius: 12px;
+  padding: 10px 12px 10px 16px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 12px;
   z-index: 9999;
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
-
+.dark-theme .cookie-banner, [data-theme="dark"] .cookie-banner {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
 .cookie-banner.hide {
   transform: translateY(150%);
   opacity: 0;
 }
-
-.cookie-banner-content {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.cookie-icon {
-  font-size: 24px;
-  color: var(--primary);
-  margin-top: 2px;
-}
-
 .cookie-banner p {
+  flex: 1;
   font-size: 13px;
-  color: var(--text-main);
+  line-height: 1.4;
   margin: 0;
-  line-height: 1.5;
+  color: inherit;
 }
-
 .cookie-banner p a {
-  color: var(--primary);
+  color: inherit;
   text-decoration: underline;
   font-weight: 600;
 }
-
 .cookie-btn {
-  padding: 10px 24px;
+  flex-shrink: 0;
+  min-width: 64px;
+  min-height: 40px;
+  padding: 8px 18px;
   font-size: 14px;
   white-space: nowrap;
 }
-
-@media (max-width: 768px) {
-  .cookie-banner {
-    flex-direction: column;
-    text-align: center;
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
-  }
-  .cookie-banner-content {
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-  .cookie-icon {
-    margin-top: 0;
-  }
-  .cookie-btn {
-    width: 100%;
-  }
+@media (max-width: 600px) {
+  .cookie-banner { left: 8px; right: 8px; bottom: 8px; padding: 8px 8px 8px 12px; gap: 10px; }
+  .cookie-banner p { font-size: 12px; line-height: 1.35; }
 }
 
 
@@ -2168,6 +2152,10 @@ footer.site-footer {
 /* Forecast reliability and keyboard navigation. */
 .weather-status { font-size: 12px; line-height: 1.5; opacity: .85; margin: 0 0 12px; }
 a.other-country-card, a.hourly-card, a.search-result-item { text-decoration: none; color: inherit; }
+/* The cards are navy in both themes: keep their text white (audit R8, "Ош" was dark grey on navy). */
+a.other-country-card { color: #ffffff; }
+.other-country-name, .other-country-min { color: #b6c2d1; }
+.other-country-cond { color: #dbe3ec; }
 .ten-day-temp { white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--primary, #ff9f43); outline-offset: 4px; }
 #heroWeatherCard:empty::before { content: '…'; font-size: 32px; }
@@ -2284,6 +2272,12 @@ a.news-card { display: block; color: inherit; text-decoration: none; }
 html { overflow-x: hidden; }
 @supports (overflow: clip) { html { overflow-x: clip; } }
 .copyright-bar a { display: inline-block; min-height: 24px; padding: 4px 0; }
+.copyright-bar { gap: 8px 24px; flex-wrap: wrap; }
+/* Phones: copyright on its own line, links below it (audit R3). */
+@media (max-width: 600px) {
+  .copyright-bar { flex-direction: column; align-items: flex-start; text-align: left; }
+  .copyright-bar > div:last-child { flex-wrap: wrap; gap: 4px 20px !important; }
+}
 .city-climate .forecast-table { min-width: 0; }
 .region-group h3 { text-align: left; }
 .map-city-forecast .section-desc { text-align: left; }
@@ -2308,4 +2302,58 @@ html { overflow-x: hidden; }
 .custom-weather-marker.is-collapsed > div {
   width: 14px; height: 14px; padding: 0 !important; font-size: 0 !important;
   border-radius: 50% !important; overflow: hidden; cursor: pointer;
+}
+
+/* Homepage: link to the Bishkek page under the country intro */
+.hero-city-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 4px 0 20px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--primary, #ff9f43);
+  color: #1f1300;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+.hero-city-link:hover { filter: brightness(1.05); }
+
+/* Homepage: today's high/low in each region's main city */
+.country-overview .section-header { text-align: left; align-items: flex-start; }
+.region-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.region-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "region region" "city city" "temp icon" "cond icon";
+  align-items: center;
+  gap: 2px 8px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(30, 41, 59, 0.92);
+  border: 1px solid var(--glass-border);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.region-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.region-card-region { grid-area: region; font-size: 13px; color: #b6c2d1; }
+.region-card-city { grid-area: city; font-size: 20px; font-weight: 700; }
+.region-card-icon { grid-area: icon; width: 52px; height: 52px; }
+.region-card-icon img { width: 100%; height: 100%; }
+.region-card-temp { grid-area: temp; font-size: 24px; font-weight: 700; margin-top: 6px; }
+.region-card-temp small { font-size: 16px; font-weight: 500; color: #b6c2d1; }
+.region-card-cond { grid-area: cond; font-size: 13px; color: #dbe3ec; }
+@media (max-width: 1024px) { .region-card-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .region-card-grid { gap: 10px; }
+  .region-card { padding: 12px; }
+  .region-card-city { font-size: 17px; }
+  .region-card-icon { width: 40px; height: 40px; }
+  .region-card-temp { font-size: 20px; }
 }

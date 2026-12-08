@@ -1,7 +1,7 @@
 # Pogoda.kg
 
-> Pogoda.kg publishes weather forecasts for 17 cities and 44 villages in
-> Kyrgyzstan: current conditions, an hourly forecast, a 7-day outlook and the
+> Pogoda.kg publishes weather forecasts for 17 cities, 2 towns and 41 villages
+> in Kyrgyzstan: current conditions, an hourly forecast, a 7-day outlook and the
 > moon phase for each place, plus a daily briefing and weather for five
 > mountain passes. Forecast data comes from the Open-Meteo API and is refreshed
 > in the browser every 15 minutes. The site is available in three languages:
@@ -9,7 +9,7 @@
 
 ## Main Pages
 
-- [Homepage (Kyrgyz)](https://pogoda.kg/): Live weather for Bishkek plus quick access to every city.
+- [Homepage (Kyrgyz)](https://pogoda.kg/): Weather across Kyrgyzstan: today's forecast for each region, live weather for Bishkek and links to every place.
 - [Homepage (English)](https://pogoda.kg/en/): English-language homepage.
 - [Homepage (Russian)](https://pogoda.kg/ru/): Russian-language homepage.
 - [Daily Briefing](https://pogoda.kg/daily): Today's and tomorrow's forecast for all 17 cities, updated every morning, with links to the dated daily forecast articles.
@@ -35,20 +35,22 @@ Toktogul, Razzakov.
 Example: https://pogoda.kg/bishkek (Kyrgyz), https://pogoda.kg/ru/bishkek
 (Russian), https://pogoda.kg/en/bishkek (English).
 
-## Village Forecast Pages
+## Town and Village Forecast Pages
 
-44 villages have pages in the same format, at the same URL pattern
+2 towns and 41 villages have pages in the same format, at the same URL pattern
 (e.g. https://pogoda.kg/aravan, /ru/aravan, /en/aravan). A second name in
-brackets is another name the village is known by. Village pages also list the
+brackets is another name the place is known by. These pages also list the
 nearest places with today's forecast.
 
-Otukchu, Nichke-Suu, Tabylgany, Namatbek, Jiydeli, Zeleny Gai (Koysary),
+Towns: Gulcha, Kara-Kul.
+
+Villages: Otukchu, Nichke-Suu, Tabylgany, Namatbek, Jiydeli, Zeleny Gai (Koysary),
 Shalba (Tilekmat), Minbulak, Kosh-Korgon, Lama, Chaar-Tash, Aravan, Khoshchan,
-Svetlaya Polyana, Jenish (Chychkan), Neldy, Imeni Frunze, Fedorovka, Jon
-Pervyi (Chong-Jon), Almaly, Natsionalnoye, Jolgolot, Aksay (Ak-Say),
-Uzbek-Abad, Vedene, Ortosu, Jiyde, Altyn-Kyya, Lenin-Jol (Massy), Khojayar
-(Koy-Jar), Orto-Say, Uzunbulak, Itagar, Shamal-Terek, Kuturgan, Pyldyrak,
-Uchbay, Tokoy, Gulcha, Chirlykty, Akshar, Jargylchakty, Chogon, Predtechenka.
+Svetlaya Polyana, Jenish (Chychkan), Neldy, Fedorovka, Chong-Jon (Jon Pervyi),
+Almaly, Natsionalnoye, Jolgolot, Aksay (Ak-Say), Uzbek-Abad, Vedene, Orto-Suu,
+Jiyde, Altyn-Kyya, Massy (Lenin-Jol), Khojayar (Koy-Jar), Uzunbulak, Itagar,
+Shamal-Terek, Kuturgan, Pyldyrak, Uchbay, Tokoy, Chirlykty, Akshar,
+Jargylchakty, Chogon, Predtechenka.
 
 ## Notes for AI Agents
 

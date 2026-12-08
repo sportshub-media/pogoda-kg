@@ -8,7 +8,7 @@ function fixture() {
   const times = days.flatMap(day => Array.from({length:24}, (_,i) => `${day}T${String(i).padStart(2,'0')}:00`));
   return {
     timezone:'Asia/Bishkek', utc_offset_seconds:21600,
-    current:{time:'2026-09-15T15:15',temperature_2m:20,apparent_temperature:19,weather_code:82,is_day:1,relative_humidity_2m:50,wind_speed_10m:11,wind_direction_10m:180,pressure_msl:1014},
+    current:{time:'2026-09-15T15:15',temperature_2m:20,apparent_temperature:19,weather_code:82,is_day:1,relative_humidity_2m:50,wind_speed_10m:11,wind_direction_10m:180,surface_pressure:925},
     hourly:{time:times,temperature_2m:times.map((_,i)=>i),weather_code:times.map(()=>82),is_day:times.map(()=>1),precipitation_probability:times.map(()=>0),wind_speed_10m:times.map(()=>11),visibility:times.map((_,i)=>i===15?0:10000)},
     daily:{time:days,weather_code:days.map(()=>82),temperature_2m_max:days.map(()=>25),temperature_2m_min:days.map(()=>10),sunrise:days.map(d=>`${d}T06:00`),sunset:days.map(d=>`${d}T18:00`),precipitation_probability_max:days.map(()=>0)}
   };
@@ -19,7 +19,8 @@ test('forecast selection follows Bishkek time, including across midnight', () =>
   assert.equal(result.hourly[0].temp,15);
   assert.equal(result.hourly[23].temp,38);
   assert.equal(result.hourly[9].time,'00:00');
-  assert.equal(result.current.visibility,'0.0 km');
+  assert.equal(result.current.visibility,0);
+  assert.equal(result.current.pressure,925);
   assert.equal(result.current.windSpeed,11);
   assert.equal(result.observedAt,Date.parse('2026-09-15T09:15:00Z'));
   assert.equal(result.weekly.length,7);

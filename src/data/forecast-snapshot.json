@@ -1684,57 +1684,6 @@
     "precip": 0
    }
   ],
-  "imeni-frunze": [
-   {
-    "date": "2026-12-08",
-    "code": 45,
-    "max": 1,
-    "min": -3,
-    "precip": 0
-   },
-   {
-    "date": "2026-12-09",
-    "code": 3,
-    "max": 3,
-    "min": -2,
-    "precip": 6
-   },
-   {
-    "date": "2026-12-10",
-    "code": 51,
-    "max": 6,
-    "min": -1,
-    "precip": 29
-   },
-   {
-    "date": "2026-12-11",
-    "code": 85,
-    "max": 4,
-    "min": -2,
-    "precip": 59
-   },
-   {
-    "date": "2026-12-12",
-    "code": 71,
-    "max": 2,
-    "min": -4,
-    "precip": 37
-   },
-   {
-    "date": "2026-12-13",
-    "code": 85,
-    "max": 1,
-    "min": -7,
-    "precip": 27
-   },
-   {
-    "date": "2026-12-14",
-    "code": 45,
-    "max": -1,
-    "min": -9,
-    "precip": 8
-   }
-  ],
   "fedorovka": [
    {
     "date": "2026-12-08",
@@ -1786,7 +1735,7 @@
     "precip": 6
    }
   ],
-  "jon-pervyi": [
+  "chong-jon": [
    {
     "date": "2026-12-08",
     "code": 45,
@@ -2143,7 +2092,7 @@
     "precip": 4
    }
   ],
-  "ortosu": [
+  "orto-suu": [
    {
     "date": "2026-12-08",
     "code": 3,
@@ -2296,7 +2245,7 @@
     "precip": 6
    }
   ],
-  "lenin-jol": [
+  "massy": [
    {
     "date": "2026-12-08",
     "code": 45,
@@ -2396,57 +2345,6 @@
     "max": -4,
     "min": -13,
     "precip": 31
-   }
-  ],
-  "orto-say": [
-   {
-    "date": "2026-12-08",
-    "code": 1,
-    "max": 1,
-    "min": -7,
-    "precip": 0
-   },
-   {
-    "date": "2026-12-09",
-    "code": 3,
-    "max": 5,
-    "min": -4,
-    "precip": 0
-   },
-   {
-    "date": "2026-12-10",
-    "code": 61,
-    "max": 6,
-    "min": -1,
-    "precip": 81
-   },
-   {
-    "date": "2026-12-11",
-    "code": 85,
-    "max": 1,
-    "min": -3,
-    "precip": 84
-   },
-   {
-    "date": "2026-12-12",
-    "code": 71,
-    "max": 1,
-    "min": -3,
-    "precip": 59
-   },
-   {
-    "date": "2026-12-13",
-    "code": 71,
-    "max": 0,
-    "min": -5,
-    "precip": 26
-   },
-   {
-    "date": "2026-12-14",
-    "code": 3,
-    "max": -3,
-    "min": -9,
-    "precip": 10
    }
   ],
   "uzunbulak": [

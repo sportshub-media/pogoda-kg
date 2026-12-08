@@ -57,8 +57,8 @@
     <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preload" as="image" href="assets/logo-dark.png" fetchpriority="high">
   <link rel="preload" as="image" href="assets/logo.png" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=22">
-  <script type="module" src="js/contact.js?v=6" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=23">
+  <script type="module" src="js/contact.js?v=7" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -262,12 +262,12 @@
         <form id="pogodaContactForm">
           <div class="form-group">
             <label for="contactName" data-i18n="contact_name_label">Full Name *</label>
-            <input type="text" id="contactName" name="name" class="form-input" placeholder="e.g. Azamat Bakytov" required>
+            <input type="text" id="contactName" name="name" class="form-input" placeholder="e.g. Azamat Bakytov" data-i18n-placeholder="contact_name_ph" required>
           </div>
 
           <div class="form-group">
             <label for="contactEmail" data-i18n="contact_email_label">Email Address *</label>
-            <input type="email" id="contactEmail" name="email" class="form-input" placeholder="e.g. user@gmail.com" required>
+            <input type="email" id="contactEmail" name="email" class="form-input" placeholder="e.g. user@gmail.com" data-i18n-placeholder="contact_email_ph" required>
           </div>
 
           <div class="form-group">
@@ -289,7 +289,7 @@
 
           <div class="form-group">
             <label for="contactMessage" data-i18n="contact_msg_label">Message *</label>
-            <textarea id="contactMessage" name="message" class="form-textarea" rows="5" placeholder="How can we assist you with weather data or inquiries?" required></textarea>
+            <textarea id="contactMessage" name="message" class="form-textarea" rows="5" placeholder="How can we help with weather data or another question?" data-i18n-placeholder="contact_msg_ph" required></textarea>
           </div>
 
           <button type="submit" class="btn-primary">
