@@ -10,6 +10,10 @@ import { formatWind } from './units.js';
 let leafletMap = null;
 let markersLayer = null;
 let renderVersion = 0;
+const KG_BOUNDS = [[39.17, 69.25], [43.27, 80.29]];
+const IS_TOUCH = window.matchMedia('(pointer: coarse)').matches;
+// Narrow maps show temperatures only; the place name is in the popup (audit R10).
+const COMPACT_WIDTH = 640;
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
@@ -38,8 +42,12 @@ async function initKyrgyzstanMap() {
   const mapContainer = document.getElementById('kyrgyzstanWeatherMap');
   if (!mapContainer || typeof L === 'undefined') return;
 
-  // Initialize Leaflet Map over Kyrgyzstan
-  leafletMap = L.map('kyrgyzstanWeatherMap').setView([41.5000, 74.8000], 7);
+  // The first view fits the whole country on any screen (audit R10). On touch
+  // screens one finger scrolls the page and two fingers move and zoom the map
+  // (Leaflet's pinch handler also pans), so the map no longer traps scrolling.
+  leafletMap = L.map('kyrgyzstanWeatherMap', { zoomSnap: 0.25, dragging: !IS_TOUCH });
+  leafletMap.fitBounds(KG_BOUNDS, { padding: [12, 12] });
+  if (IS_TOUCH) addTwoFingerHint(mapContainer);
   // Drop Leaflet's default "🇺🇦 Leaflet" branding prefix, keep only our own attribution.
   leafletMap.attributionControl.setPrefix(false);
 
@@ -52,6 +60,8 @@ async function initKyrgyzstanMap() {
   markersLayer = L.layerGroup().addTo(leafletMap);
   leafletMap.on('zoomend', declutterLabels);
   window.addEventListener('resize', declutterLabels);
+  setCompact(mapContainer);
+  window.addEventListener('resize', () => setCompact(mapContainer));
   await renderMarkers();
 }
 
@@ -82,11 +92,7 @@ async function renderMarkers() {
     // instead of being stretched/clipped to a fixed box.
     const customIcon = L.divIcon({
       className: 'custom-weather-marker',
-      html: `
-        <div style="display:inline-block; background:var(--primary); color:white; padding:6px 12px; border-radius:20px; font-weight:700; font-size:13px; box-shadow:0 4px 12px rgba(0,0,0,0.3); white-space:nowrap; border:2px solid white; transform:translate(-50%, -50%);">
-          ${displayName}: ${data.current.temp}°C
-        </div>
-      `
+      html: `<div class="mk-pill"><span class="mk-name">${displayName}: </span>${data.current.temp}°C</div>`
     });
 
     const marker = L.marker([city.lat, city.lon], { icon: customIcon, title: `${displayName}: ${data.current.temp}°C`, village: Boolean(city.kind) }).addTo(markersLayer);
@@ -109,25 +115,44 @@ async function renderMarkers() {
   declutterLabels();
 }
 
-// 61 labels don't fit side by side at country zoom. Every place has the same label as
-// Bishkek; the 17 city labels always show (as before), and a village label that would
-// cover another label shrinks to an orange dot until zooming in gives it room. The dot
-// opens the same popup.
+// 61 labels don't fit side by side at country zoom. Labels are placed cities first
+// (Bishkek, Osh, ... in config order), then villages; a label that would cover one
+// already placed shrinks to an orange dot (with a 44 px tap area) until zooming in
+// gives it room. The dot opens the same popup.
 function declutterLabels() {
   if (!markersLayer) return;
-  const placed = [], villages = [];
+  const cities = [], villages = [];
   markersLayer.eachLayer(marker => {
     const el = marker.getElement && marker.getElement();
     if (!el || !el.firstElementChild) return;
     el.classList.remove('is-collapsed');
-    if (marker.options.village) villages.push(el);
-    else placed.push(el.firstElementChild.getBoundingClientRect());
+    (marker.options.village ? villages : cities).push(el);
   });
-  const gap = 3;
-  for (const el of villages) {
+  const placed = [], gap = 3;
+  for (const el of [...cities, ...villages]) {
     const box = el.firstElementChild.getBoundingClientRect();
     const hit = placed.some(b => box.left < b.right + gap && box.right > b.left - gap && box.top < b.bottom + gap && box.bottom > b.top - gap);
     if (hit) el.classList.add('is-collapsed');
     else placed.push(box);
   }
+}
+
+function setCompact(container) {
+  container.classList.toggle('map-compact', container.clientWidth < COMPACT_WIDTH);
+}
+
+// A one-finger swipe over the map scrolls the page; say how to move the map instead.
+function addTwoFingerHint(container) {
+  const hint = document.createElement('div');
+  hint.className = 'map-touch-hint';
+  hint.setAttribute('aria-hidden', 'true');
+  container.appendChild(hint);
+  let timer = null;
+  container.addEventListener('touchmove', event => {
+    if (event.touches.length !== 1) { hint.classList.remove('is-visible'); return; }
+    hint.textContent = TRANSLATIONS[getCurrentLang()].map_two_finger_hint;
+    hint.classList.add('is-visible');
+    clearTimeout(timer);
+    timer = setTimeout(() => hint.classList.remove('is-visible'), 1500);
+  }, { passive: true });
 }

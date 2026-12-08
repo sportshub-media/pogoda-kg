@@ -194,6 +194,7 @@ export const TRANSLATIONS = {
     // Regions & map popup
     kyrgyzstan_label: "Kyrgyzstan",
     view_forecast_btn: "View Full Forecast",
+    map_two_finger_hint: "Use two fingers to move the map",
     view_forecast_short: "View Forecast",
     region_chuy: "Chuy Region",
     region_batken: "Batken Region",
@@ -397,6 +398,7 @@ export const TRANSLATIONS = {
     // Regions & map popup
     kyrgyzstan_label: "Кыргызстан",
     view_forecast_btn: "Толук божомолду көрүү",
+    map_two_finger_hint: "Картаны жылдыруу үчүн эки манжа колдонуңуз",
     view_forecast_short: "Божомол",
     region_chuy: "Чүй облусу",
     region_batken: "Баткен облусу",
@@ -600,6 +602,7 @@ export const TRANSLATIONS = {
     // Regions & map popup
     kyrgyzstan_label: "Кыргызстан",
     view_forecast_btn: "Смотреть полный прогноз",
+    map_two_finger_hint: "Перемещайте карту двумя пальцами",
     view_forecast_short: "Прогноз",
     region_chuy: "Чуйская область",
     region_batken: "Баткенская область",

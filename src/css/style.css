@@ -1861,7 +1861,9 @@ footer.site-footer {
   visibility: visible;
 }
 
-@media (max-width: 768px) {
+/* The full menu, the theme button and the languages need ~1200 px in Kyrgyz;
+   below that the menu moves into the drawer (it overflowed on tablets). */
+@media (max-width: 1199px) {
   nav.main-nav {
     display: none !important;
   }
@@ -2299,10 +2301,28 @@ html { overflow-x: hidden; }
 /* Map: a label that would overlap another becomes a dot until the map is zoomed in (map.js declutterLabels) */
 .custom-weather-marker { z-index: 1000 !important; } /* labels above the dots */
 .custom-weather-marker.is-collapsed { z-index: 0 !important; }
-.custom-weather-marker.is-collapsed > div {
-  width: 14px; height: 14px; padding: 0 !important; font-size: 0 !important;
-  border-radius: 50% !important; overflow: hidden; cursor: pointer;
+.mk-pill {
+  position: relative; display: inline-block; transform: translate(-50%, -50%);
+  background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 20px; border: 2px solid #fff;
+  font-weight: 700; font-size: 13px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); cursor: pointer;
 }
+.mk-pill::after { content: ''; position: absolute; inset: -8px -4px; } /* ~44 px tall tap area */
+.map-compact .mk-name { display: none; }
+.map-compact .mk-pill { padding: 5px 9px; font-size: 12px; }
+/* A dot: 14 px visible, 44 px to tap. */
+.custom-weather-marker.is-collapsed .mk-pill {
+  width: 44px; height: 44px; padding: 0; font-size: 0; background: transparent; border: 0; box-shadow: none; border-radius: 50%;
+}
+.custom-weather-marker.is-collapsed .mk-pill::after {
+  inset: auto; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; box-sizing: border-box;
+  border-radius: 50%; background: var(--primary); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.map-touch-hint {
+  position: absolute; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: rgba(15, 23, 42, 0.55); color: #fff; font-weight: 700; font-size: 17px; text-align: center;
+  opacity: 0; transition: opacity 0.2s; pointer-events: none;
+}
+.map-touch-hint.is-visible { opacity: 1; }
 
 /* Homepage: link to the Bishkek page under the country intro */
 .hero-city-link {
@@ -2563,3 +2583,20 @@ nav.main-nav ul.nav-tools-menu { background: #ffffff; backdrop-filter: none; -we
 .archive-facts + .archive-method { max-width: none; }
 .daily-archive-months { justify-content: center; }
 .nowrap { white-space: nowrap; }
+/* Phones and tablets: the H1 first, then the weather card, then the intro, the
+   tomorrow link and search (audit R7: the H1 started ~1000 px down, below the card). */
+@media (max-width: 1024px) {
+  .hero-container { flex-direction: column; gap: 0; }
+  .hero-left { display: contents; }
+  .hero-subtitle { order: 0; align-self: center; margin-bottom: 14px; }
+  .hero-title { order: 1; margin-bottom: 20px; }
+  .hero-weather-card { order: 2; margin-bottom: 24px; }
+  .hero-desc { order: 3; }
+  .hero-city-link { order: 4; align-self: center; }
+  .search-box-wrapper { order: 5; align-self: stretch; }
+}
+/* Tablets get the drawer as a side panel over the page, not a full screen. */
+@media (min-width: 641px) {
+  .mobile-drawer { left: auto; width: min(420px, 100vw); box-shadow: -12px 0 40px rgba(15, 23, 42, 0.25); }
+}
+@media (max-width: 640px) { .map-view-box { height: 400px; } }
