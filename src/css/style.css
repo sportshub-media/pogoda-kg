@@ -2688,3 +2688,25 @@ nav.main-nav ul.nav-tools-menu { background: #ffffff; backdrop-filter: none; -we
 @media (max-width: 640px) {
   .region-table thead th, .long-table thead th, .climate-months-table thead th { white-space: normal; }
 }
+
+/* Tablets (audit R18): the weather card and the intro side by side instead of a
+   ~350 px phone column in the middle of a 768-1024 px screen. The H1 stays first. */
+@media (min-width: 700px) and (max-width: 1024px) {
+  .hero-section .hero-container { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  .hero-section .hero-subtitle { grid-column: 1 / -1; justify-self: center; }
+  .hero-section .hero-title { grid-column: 1 / -1; }
+  .hero-section .hero-weather-card { grid-column: 1; grid-row: 3 / span 6; margin-bottom: 0; }
+  .hero-section .hero-desc { grid-column: 2; text-align: left; margin-top: 8px; }
+  .hero-section .hero-city-link { grid-column: 2; justify-self: start; margin: 0 0 12px; }
+  .hero-section .search-box-wrapper { grid-column: 2; align-self: start; width: 100%; margin-top: 8px; }
+}
+
+/* Phones (audit R14): a phone type scale for section headings, tighter spacing
+   between sections, and fewer news cards on place pages. */
+@media (max-width: 640px) {
+  .section-title { font-size: 24px; line-height: 1.25; }
+  .section-header { margin-bottom: 20px; }
+  .section-header .section-desc { font-size: 14px; line-height: 1.5; }
+  .section-wrapper { margin-bottom: 40px; }
+  .news-bento-grid .news-card:nth-child(n+4) { display: none; }
+}

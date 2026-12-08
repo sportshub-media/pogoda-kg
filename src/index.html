@@ -64,8 +64,8 @@
   <link rel="preload" as="image" href="assets/logo-dark.png" fetchpriority="high">
   <link rel="preload" as="image" href="assets/logo.png" fetchpriority="high">
   <link rel="preload" as="image" href="assets/images/generated/home-weather.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=34">
-  <script type="module" src="js/app.js?v=13" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=36">
+  <script type="module" src="js/app.js?v=14" defer></script>
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/111383934" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -338,8 +338,8 @@
     <div id="weeklyForecastContainer" class="ten-day-forecast-container"></div>
   </section>
 
-  <!-- Recent Search Weather Section -->
-  <section class="section-wrapper defer-render">
+  <!-- Recent Search Weather Section (shown by app.js when there are recent places) -->
+  <section class="section-wrapper defer-render recent-section" hidden>
     <div class="section-header">
       <h2 class="section-title" data-i18n="recent_title">Recent Search Weather</h2>
       <p class="section-desc" data-i18n="recent_desc">

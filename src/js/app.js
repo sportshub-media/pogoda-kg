@@ -699,9 +699,14 @@ function renderRecentSearches() {
   const container = document.getElementById('recentSearchContainer');
   if (!container) return;
 
-  const recents = readRecentCities(ALL_LOCATIONS);
+  // The section ships hidden (audit R14: an empty "no recent searches" block on
+  // every first visit); it only appears once the visitor has opened a place.
+  // The place being viewed is saved as a recent search too; listing it on its own page is noise.
+  const recents = readRecentCities(ALL_LOCATIONS).filter(city => !currentCity || city.id !== currentCity.id);
+  const section = container.closest('section');
+  if (section) section.hidden = recents.length === 0;
   if (recents.length === 0) {
-    container.innerHTML = `<p style="color:var(--text-sub); text-align:center;">${getCurrentLang() === 'RU' ? 'Нет недавних поисков.' : getCurrentLang() === 'KG' ? 'Акыркы издөөлөр жок.' : 'No recent searches yet.'}</p>`;
+    container.innerHTML = '';
     return;
   }
 
