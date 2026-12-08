@@ -1137,6 +1137,35 @@ function cityPassesSection(lang, city) {
 }
 const RU_GENITIVE = { naryn: 'Нарына', toktogul: 'Токтогула', 'jalal-abad': 'Джалал-Абада', osh: 'Оша', talas: 'Таласа' };
 
+// Evergreen guides linked from the place pages they concern (audit: 30 articles
+// sat 3 clicks deep with 4 inlinks each). By region, or by place id.
+const PLACE_GUIDES = [
+    { slug: 'issyk-kul-lake-weather-guide-swimming-season', regions: ['issykkul'] },
+    { slug: 'issyk-kul-velvet-season-late-summer-guide', regions: ['issykkul'] },
+    { slug: 'ala-archa-autumn-hiking-day-trip-bishkek', regions: ['chuy'] },
+    { slug: 'arslanbob-walnut-harvest-season-begins', regions: ['jalalabad'] },
+    { slug: 'song-kul-lake-alpine-season-closing-september', regions: ['naryn'] },
+    { slug: 'kyrgyzstan-watermelon-melon-season-osh-heat', regions: ['osh'] },
+    { slug: 'first-snow-watch-kyrgyzstan-high-passes-october', places: Object.keys(CITY_PASSES) },
+    { slug: 'kyrgyzstan-summer-mountain-getaways-escape-the-heat', places: ['bishkek', 'osh', 'jalal-abad', 'batken', 'kyzyl-kiya', 'uzgen'] }
+];
+const PLACE_GUIDES_TITLE = { EN: 'Travel and weather guides', RU: 'Статьи о погоде и поездках', KG: 'Аба ырайы жана саякат боюнча макалалар' };
+function placeGuidesSection(lang, city) {
+    const guides = PLACE_GUIDES.filter(g => (g.regions || []).includes(city.regionKey) || (g.places || []).includes(city.id))
+        .map(g => BLOG_POSTS.find(post => post.slug === g.slug)).filter(Boolean);
+    if (!guides.length) return '';
+    const items = guides.map(post => {
+        const data = post.translations[lang] || post.translations.EN;
+        return `<li><a href="${langUrl(lang, `/blog/${post.slug}`)}">${data.title}</a></li>`;
+    }).join('');
+    return `<section class="section-wrapper defer-render place-guides">
+    <div class="section-header"><h2 class="section-title">${PLACE_GUIDES_TITLE[lang]}</h2></div>
+    <ul class="place-guides-list">${items}</ul>
+  </section>
+
+  `;
+}
+
 // /bishkek/tomorrow etc. for the 17 cities, built from the /daily page's header and
 // footer. tomorrow.js refreshes the blocks with live data (and with the right day
 // when the page was built the day before).
@@ -1502,8 +1531,28 @@ function renderPassesPage(html, lang) {
 
 // Server-rendered /blog list (mirrors renderBlogPosts() in blog.js) so every post
 // has a crawlable link — 83 of 88 were reachable only through JavaScript (audit C1).
-function renderBlogListHTML(lang) {
-    return BLOG_POSTS.map(post => {
+// /blog: evergreen guides first, then the dated reports (audit R13: guides were
+// lost among 100+ cards). Daily forecasts live in the monthly archive.
+const BLOG_SECTIONS_COPY = {
+    EN: { guides: 'Guides: travel and seasonal weather', reports: 'Weather reports and forecasts', archive: url => `Daily forecasts since September 2026 are kept in the <a href="${url}">monthly archive, forecast vs actual</a>.` },
+    RU: { guides: 'Гиды: поездки и сезонная погода', reports: 'Обзоры и прогнозы погоды', archive: url => `Ежедневные прогнозы с сентября 2026 года хранятся в <a href="${url}">архиве по месяцам: прогноз и факт</a>.` },
+    KG: { guides: 'Колдонмолор: саякат жана мезгилдик аба ырайы', reports: 'Аба ырайы боюнча баяндамалар жана божомолдор', archive: url => `2026-жылдын сентябрынан бери күнүмдүк божомолдор <a href="${url}">айлар боюнча архивде (божомол жана факт)</a> сакталат.` }
+};
+function renderBlogSections(lang) {
+    const t = BLOG_SECTIONS_COPY[lang];
+    const guideSlugs = new Set(PLACE_GUIDES.filter(g => g.regions || g.slug !== 'first-snow-watch-kyrgyzstan-high-passes-october').map(g => g.slug));
+    const guides = BLOG_POSTS.filter(post => guideSlugs.has(post.slug));
+    const reports = BLOG_POSTS.filter(post => !guideSlugs.has(post.slug));
+    const latestMonth = ARCHIVE_MONTHS[ARCHIVE_MONTHS.length - 1];
+    return `<h2 class="section-title">${t.guides}</h2>
+    <div class="blog-grid">${renderBlogListHTML(lang, guides)}\n    </div>
+    <h2 class="section-title blog-reports-title">${t.reports}</h2>
+    ${latestMonth ? `<p class="section-desc">${t.archive(langUrl(lang, `/daily/${latestMonth}`))}</p>` : ''}
+    <div id="blogCardsGrid" class="blog-grid">${renderBlogListHTML(lang, reports)}\n    </div>`;
+}
+
+function renderBlogListHTML(lang, posts = BLOG_POSTS) {
+    return posts.map(post => {
         const data = post.translations[lang] || post.translations.EN;
         return `
       <a href="/blog/${post.slug}" style="text-decoration: none; color: inherit;">
@@ -1725,7 +1774,7 @@ htmlFiles.forEach(file => {
 </head>`);
         }
         if (file === 'blog.html') {
-            translated = translated.replace('<div id="blogCardsGrid" class="blog-grid"></div>', `<div id="blogCardsGrid" class="blog-grid">${renderBlogListHTML(lang)}\n    </div>`);
+            translated = mustReplace(translated, /<h2 class="section-title" data-i18n="news_latest_heading">[^<]*<\/h2>\s*<div id="blogCardsGrid" class="blog-grid"><\/div>/, () => renderBlogSections(lang), 'blog sections', 'blog.html');
             translated = translated.replace('"url": "https://pogoda.kg/blog"', `"url": "https://pogoda.kg${fullUrl}"`);
         }
 
@@ -1880,7 +1929,7 @@ htmlFiles.forEach(file => {
                     cityHtml = cityHtml.replace(/(<p class="hero-desc">[\s\S]*?<\/p>)/,
                         (m, desc) => `${desc}\n        <a class="hero-city-link" href="${langUrl(lang, `/${city.id}/tomorrow`)}">${dict.tomorrow_link} →</a>`);
                 }
-                cityHtml = insertBefore(cityHtml, '<!-- Weather FAQ Section -->', cityClimateSection(lang, city) + cityPassesSection(lang, city) + nearbySection(lang, city));
+                cityHtml = insertBefore(cityHtml, '<!-- Weather FAQ Section -->', cityClimateSection(lang, city) + cityPassesSection(lang, city) + placeGuidesSection(lang, city) + nearbySection(lang, city));
                 cityHtml = insertBefore(cityHtml, '<!-- Hero Section -->', warningStrip(lang, city.regionKey));
 
                 // Write city file

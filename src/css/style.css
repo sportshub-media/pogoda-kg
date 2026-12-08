@@ -2622,3 +2622,10 @@ nav.main-nav ul.nav-tools-menu { background: #ffffff; backdrop-filter: none; -we
    short footer city names get a 44 px wide target. */
 .forecast-table th a, .forecast-table td a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .footer-city-link { display: inline-block; min-width: 44px; }
+.place-guides-list { list-style: none; padding: 0; margin: 8px auto 0; max-width: 900px; display: grid; gap: 4px; }
+.place-guides-list li { border-bottom: 1px solid var(--border); }
+.place-guides-list a { display: block; padding: 12px 4px; color: var(--text-main); font-weight: 600; text-decoration: none; }
+.place-guides-list a::after { content: ' →'; color: var(--primary); }
+.place-guides-list a:hover { color: var(--primary); }
+.blog-reports-title { margin-top: 48px; }
+.blog-reports-title + .section-desc a { color: var(--text-main); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

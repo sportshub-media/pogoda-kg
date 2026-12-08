@@ -1472,57 +1472,63 @@ export const BLOG_POSTS = [
     image: "/assets/images/blogphoto-issyk-kul-swimming.webp",
     translations: {
       EN: {
-        title: "Issyk-Kul This Week: Air Near +27°C, Warm to Swim",
-        seoTitle: "Issyk-Kul This Week: Air Near +27°C, Warm to Swim",
-        seoDesc: "With daytime air near +27°C around Lake Issyk-Kul this week, the water is warm enough for swimming along the resort coast despite occasional showers.",
+        title: "When to Swim in Issyk-Kul: A Seasonal Guide to Water and Weather",
+        seoTitle: "When to Swim in Issyk-Kul: Season Guide",
+        seoDesc: "When the Issyk-Kul swimming season starts and ends, how warm the water gets by mid-August, which shore is warmest, and how rain and the ulan wind affect a lake trip.",
         category: "Travel & Weather",
-        date: "August 14, 2026",
+        date: "August 14, 2026 (updated December 8, 2026)",
         author: "Pogoda Weather Team",
-        excerpt: "With daytime air near +27°C around Lake Issyk-Kul this week, the water is warm enough for swimming along the resort coast despite occasional showers.",
+        excerpt: "The Issyk-Kul swimming season usually runs from late June to the end of August, with the warmest water in mid-August on the northern shore. What to expect from the water, rain and wind.",
         content: `
-          <p>With the current heatwave pushing much of Kyrgyzstan past +35°C, <strong>Lake Issyk-Kul</strong> remains one of the most popular escapes — and this week's conditions make it an especially good time to go. Daytime air along the lake's coast is running near <strong>+27°C</strong>, while the water itself is warm enough for a comfortable swim.</p>
-          <h3>Water Warm Enough Across the Coast</h3>
-          <p>By mid-August, the lake's surface typically warms to around <strong>+20°C to +24°C</strong>, with the warmest water usually found on the northern shore near <strong>Cholpon-Ata</strong> and <strong>Bosteri</strong>, and slightly cooler conditions toward <strong>Kadzhi-Sai</strong> on the southern shore. That's comfortably warm enough for swimming, and gentle enough that families with small children commonly use the lake's shallow bays.</p>
-          <h3>Mostly Calm, With a Few Rain Days</h3>
-          <p>August is typically one of the wetter months at the lake, so scattered showers can interrupt an otherwise sunny stretch. Wind is usually light this time of year, but Issyk-Kul is occasionally hit by a strong local wind known as the <strong>"ulan,"</strong> so it's worth checking conditions before heading far from shore or renting water sports equipment.</p>
-          <h3>Best Time to Go</h3>
-          <p>The swimming season on Issyk-Kul typically runs from late June through the end of August, and mid-August still offers close to the warmest water of the year. With cooler autumn air arriving by September, this week is one of the last strong windows for a lakeside trip before the season winds down.</p>
+          <p><strong>Lake Issyk-Kul</strong> is Kyrgyzstan’s favourite summer escape, especially when the valleys around Bishkek and in the south heat up past +35°C. This guide sums up when the water is warm enough to swim, which shore warms first and what weather to expect. For the forecast for a particular day, see the pages for <a href="/cholpon-ata">Cholpon-Ata</a>, <a href="/karakol">Karakol</a> and <a href="/balykchy">Balykchy</a>.</p>
+          <h3>When the Swimming Season Runs</h3>
+          <p>The swimming season on Issyk-Kul typically runs from <strong>late June through the end of August</strong>. Mid-August usually brings close to the warmest water of the year; in September the air cools and the season winds down.</p>
+          <h3>How Warm the Water Gets</h3>
+          <p>By mid-August, the lake’s surface typically warms to around <strong>+20°C to +24°C</strong>, with the warmest water usually found on the northern shore near <strong>Cholpon-Ata</strong> and <strong>Bosteri</strong>, and slightly cooler conditions toward <strong>Kadzhi-Sai</strong> on the southern shore. That is comfortably warm enough for swimming, and families with small children commonly use the lake’s shallow bays.</p>
+          <h3>Rain and Wind</h3>
+          <p>Summer, and August in particular, is one of the wetter times at the lake, so scattered showers can interrupt an otherwise sunny stretch. Wind is usually light in summer, but Issyk-Kul is occasionally hit by a strong local wind known as the <strong>“ulan”</strong>, so it is worth checking conditions before swimming far from shore or renting water sports equipment.</p>
+          <h3>Planning a Trip</h3>
+          <p>Each city page has a climate table with average highs, lows and precipitation for every month, and the <a href="/daily">daily briefing</a> keeps a month-by-month record of each day’s forecast next to what the weather actually did. For road trips to the lake through the mountains, see <a href="/passes">mountain passes</a>.</p>
         `
       },
       KG: {
-        title: "Ысык-Көлдө бул жума: аба +27°C, суу сүзүүгө жылуу",
-        seoTitle: "Ысык-Көлдө бул жума: аба +27°C, суу сүзүүгө жылуу",
-        seoDesc: "Ысыктын айынан Ысык-Көлдүн жээгинде аба +27°Cге чейин жылыды, суу да сүзүүгө жетиштүү жылуу, бирок кыска мөөнөттүү жамгыр жана күчтүү шамал болушу мүмкүн.",
+        title: "Ысык-Көлдө качан сүзүүгө болот: суу жана аба ырайы боюнча мезгилдик колдонмо",
+        seoTitle: "Ысык-Көлдө качан сүзүүгө болот",
+        seoDesc: "Ысык-Көлдө сүзүү мезгили качан башталып, качан бүтөт, августтун ортосунда суу канча жылыйт, кайсы жээк жылуураак жана жамгыр менен «улан» шамалы сапарга кандай таасир этет.",
         category: "Саякат жана аба ырайы",
-        date: "14-август, 2026",
+        date: "14-август, 2026 (жаңыртылды: 8-декабрь, 2026)",
         author: "Pogoda Weather Team",
-        excerpt: "Ысыктын айынан Ысык-Көлдүн жээгинде аба +27°Cге чейин жылыды, суу да сүзүүгө жетиштүү жылуу, бирок кыска мөөнөттүү жамгыр жана күчтүү шамал болушу мүмкүн.",
+        excerpt: "Ысык-Көлдө сүзүү мезгили адатта июндун аягынан августтун аягына чейин созулат, суу эң жылуу августтун ортосунда түндүк жээкте болот. Суу, жамгыр жана шамал жөнүндө.",
         content: `
-          <p>Кыргызстандын көпчүлүк бөлүгү +35°Cден жогору ысыганына байланыштуу, <strong>Ысык-Көл</strong> эң популярдуу эс алуу жайларынын бири бойдон калууда — жана бул жумадагы аба ырайы сапарды өзгөчө ыңгайлуу кылат. Көлдүн жээгинде күндүз аба температурасы <strong>+27°C</strong> тегерегинде, ал эми суу жайкана сүзүүгө жетиштүү жылытты.</p>
-          <h3>Жээк бою суу жетиштүү жылуу</h3>
+          <p><strong>Ысык-Көл</strong> — Кыргызстандын жайкы эс алуу үчүн эң сүйүктүү жери, өзгөчө Бишкектин тегерегиндеги жана түштүктөгү өрөөндөр +35°Cден жогору ысыганда. Бул колдонмодо суу качан сүзүүгө жетиштүү жылый турганы, кайсы жээк биринчи жылыры жана кандай аба ырайын күтүү керектиги чогултулган. Белгилүү бир күндүн божомолун <a href="/cholpon-ata">Чолпон-Ата</a>, <a href="/karakol">Каракол</a> жана <a href="/balykchy">Балыкчы</a> барактарынан караңыз.</p>
+          <h3>Сүзүү мезгили качан</h3>
+          <p>Ысык-Көлдө сүзүү мезгили адатта <strong>июндун аягынан августтун аягына чейин</strong> созулат. Суу көбүнчө августтун ортосунда жылдын эң жылуу мезгилине жакындайт; сентябрда аба салкындап, мезгил аяктайт.</p>
+          <h3>Суу канча жылыйт</h3>
           <p>Августтун орто ченинде көлдүн беттеги суусу адатта <strong>+20...+24°C</strong>ге чейин жылыйт, эң жылуу суу салтка ылайык түндүк жээкте — <strong>Чолпон-Ата</strong> жана <strong>Бостери</strong> тарапта, ал эми түштүк жээкте, <strong>Каджи-Сайга</strong> жакын жерде суу бир аз салкыныраак. Бул сүзүү үчүн жетиштүү жылуу, ошондуктан көлдүн тайыз булуңдарын көбүнчө кичине балдары бар үй-бүлөлөр тандашат.</p>
-          <h3>Негизинен тынч, бирок жамгыр күндөрү болушу мүмкүн</h3>
-          <p>Август салтка ылайык көлдө эң көп жамгыр жаачу айлардын бири, ошондуктан жалпысынан күн ачык мезгилде да алсыз жамгырлар болуп калышы мүмкүн. Бул мезгилде шамал адатта алсыз, бирок Ысык-Көлдү убакыт-убакыты менен <strong>«улан»</strong> деп аталган күчтүү жергиликтүү шамал каптап калат, ошондуктан жээктен алыс сүзүүдөн же суу спорт буюмдарын ижарага алуудан мурун абалды тактап алган жөн.</p>
-          <h3>Барууга эң ыңгайлуу убакыт</h3>
-          <p>Ысык-Көлдө сүзүү мезгили адатта июндун аягынан августтун аягына чейин созулат, ал эми августтун орто ченинде суунун эң жылуу мезгилдеринин бирине туш келет. Сентябрда салкыныраак күз аба ырайы келгенге чейин, бул жума көл боюна баруу үчүн мезгилдин акыркы ыңгайлуу мүмкүнчүлүктөрүнүн бири.</p>
+          <h3>Жамгыр жана шамал</h3>
+          <p>Жай, өзгөчө август — көлдө жамгыр көбүрөөк жаачу мезгил, ошондуктан жалпысынан күн ачык мезгилде да кыска жамгырлар болушу мүмкүн. Жайында шамал адатта алсыз, бирок Ысык-Көлдү убакыт-убакыты менен <strong>«улан»</strong> деп аталган күчтүү жергиликтүү шамал каптап калат, ошондуктан жээктен алыс сүзүүдөн же суу спорт буюмдарын ижарага алуудан мурун абалды тактап алган жөн.</p>
+          <h3>Сапарды пландоо</h3>
+          <p>Ар бир шаардын барагында ар бир ай үчүн орточо эң жогорку жана эң төмөнкү температура жана жаан-чачын көрсөтүлгөн климаттык таблица бар, ал эми <a href="/daily">күнүмдүк маалыматта</a> ар бир күндүн божомолу аба ырайы чындыгында кандай болгону менен катар айлар боюнча сакталат. Тоо аркылуу көлгө баруучу жолдор үчүн <a href="/passes">тоо ашууларын</a> караңыз.</p>
         `
       },
       RU: {
-        title: "Иссык-Куль на этой неделе: воздух до +27°C, вода тёплая",
-        seoTitle: "Иссык-Куль на этой неделе: воздух до +27°C, вода тёплая",
-        seoDesc: "На фоне жары воздух у Иссык-Куля прогрелся до +27°C, а вода вдоль курортного побережья уже достаточно тёплая для купания, несмотря на редкие дожди.",
+        title: "Когда купаться на Иссык-Куле: сезонный гид по воде и погоде",
+        seoTitle: "Когда купаться на Иссык-Куле: гид по сезону",
+        seoDesc: "Когда на Иссык-Куле начинается и заканчивается купальный сезон, до скольких градусов прогревается вода к середине августа, какой берег теплее и как влияют дожди и ветер «улан».",
         category: "Туризм и погода",
-        date: "14 августа 2026",
+        date: "14 августа 2026 (обновлено 8 декабря 2026)",
         author: "Pogoda Weather Team",
-        excerpt: "На фоне жары воздух у Иссык-Куля прогрелся до +27°C, а вода вдоль курортного побережья уже достаточно тёплая для купания, несмотря на редкие дожди.",
+        excerpt: "Купальный сезон на Иссык-Куле обычно длится с конца июня по конец августа, самая тёплая вода — в середине августа на северном берегу. Чего ждать от воды, дождей и ветра.",
         content: `
-          <p>На фоне текущей жары, из-за которой большая часть Кыргызстана прогрелась выше +35°C, <strong>озеро Иссык-Куль</strong> остаётся одним из самых популярных мест для отдыха — и погода на этой неделе делает поездку особенно удачной. Днём воздух на побережье озера держится около <strong>+27°C</strong>, а вода прогрелась достаточно, чтобы комфортно купаться.</p>
-          <h3>Вода прогрета по всему побережью</h3>
+          <p><strong>Озеро Иссык-Куль</strong> — главное летнее место отдыха в Кыргызстане, особенно когда долины вокруг Бишкека и на юге прогреваются выше +35°C. В этом гиде собрано, когда вода прогревается достаточно для купания, какой берег теплеет первым и какой погоды ждать. Прогноз на конкретный день смотрите на страницах <a href="/cholpon-ata">Чолпон-Аты</a>, <a href="/karakol">Каракола</a> и <a href="/balykchy">Балыкчы</a>.</p>
+          <h3>Когда длится купальный сезон</h3>
+          <p>Купальный сезон на Иссык-Куле обычно длится <strong>с конца июня по конец августа</strong>. Середина августа, как правило, даёт одну из самых высоких температур воды за год; в сентябре воздух остывает, и сезон заканчивается.</p>
+          <h3>До скольких градусов прогревается вода</h3>
           <p>К середине августа поверхность озера обычно прогревается до <strong>+20...+24°C</strong>, самая тёплая вода традиционно на северном берегу — у <strong>Чолпон-Аты</strong> и <strong>Бостери</strong>, а на южном берегу, ближе к <strong>Каджи-Саю</strong>, вода чуть прохладнее. Этого достаточно для комфортного купания, а мелководные бухты озера часто выбирают семьи с маленькими детьми.</p>
-          <h3>В основном спокойно, но возможны дожди</h3>
-          <p>Август традиционно один из самых дождливых месяцев на озере, поэтому отдельные ливни могут прерывать в целом солнечную погоду. Ветер в это время года обычно слабый, однако Иссык-Куль время от времени накрывает сильный местный ветер, известный как <strong>«улан»</strong>, поэтому перед тем как заплывать далеко от берега или арендовать водный инвентарь, стоит уточнить обстановку.</p>
-          <h3>Лучшее время для поездки</h3>
-          <p>Купальный сезон на Иссык-Куле обычно длится с конца июня по конец августа, и середина августа — это ещё период одной из самых тёплых температур воды за весь год. С приходом более прохладного осеннего воздуха в сентябре эта неделя — одно из последних удачных окон для поездки на озеро в этом сезоне.</p>
+          <h3>Дожди и ветер</h3>
+          <p>Лето, и особенно август, — одно из самых дождливых времён на озере, поэтому отдельные ливни могут прерывать в целом солнечную погоду. Ветер летом обычно слабый, однако Иссык-Куль время от времени накрывает сильный местный ветер, известный как <strong>«улан»</strong>, поэтому перед тем как заплывать далеко от берега или арендовать водный инвентарь, стоит уточнить обстановку.</p>
+          <h3>Как спланировать поездку</h3>
+          <p>На странице каждого города есть климатическая таблица со средними максимумами, минимумами и осадками по месяцам, а в <a href="/daily">ежедневной сводке</a> по месяцам хранится прогноз на каждый день рядом с тем, какой погода оказалась на самом деле. Для поездки к озеру через горы смотрите <a href="/passes">горные перевалы</a>.</p>
         `
       }
     }
