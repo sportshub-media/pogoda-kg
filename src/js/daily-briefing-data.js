@@ -1,6 +1,6 @@
-// Generated at 2026-12-08T14:25:39.514Z; do not edit by hand.
+// Generated at 2026-12-08T14:39:42.874Z; do not edit by hand.
 export const DAILY_BRIEFING = {
-  "generatedAt": "2026-12-08T14:25:39.514Z",
+  "generatedAt": "2026-12-08T14:39:42.874Z",
   "cities": [
     {
       "id": "bishkek",
@@ -51,7 +51,7 @@ export const DAILY_BRIEFING = {
       "en": "Jalal-Abad",
       "kg": "Жалал-Абад",
       "ru": "Жалал-Абад",
-      "temp": -1,
+      "temp": 0,
       "high": 7,
       "low": -3,
       "precip": 0,
