@@ -379,7 +379,50 @@ function finalisePage(html, lang, basePath, baseDir = '/') {
         out = out.replace(/(<img [^>]*src="[^"]*\/images\/generated\/[^"]*"[^>]*>)/g, `<figure class="ai-figure">$1<figcaption class="ai-image-caption">${AI_IMAGE_NOTE[lang]}</figcaption></figure>`);
     }
 
+    // Installable app (audit 8.7: add to home screen): a manifest per language, the
+    // theme colour where a template lacked it, and the service worker (src/sw.js).
+    const pwaHead = [
+        `<link rel="manifest" href="${langUrl(lang, '/manifest.webmanifest')}">`,
+        out.includes('name="theme-color"') ? '' : '<meta name="theme-color" content="#FF9F43">',
+        out.includes('rel="apple-touch-icon"') ? '' : '<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">'
+    ].filter(Boolean).join('\n  ');
+    out = out.replace('</head>', `  ${pwaHead}\n</head>`)
+        .replace(/<\/body>/, `<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));</script>\n</body>`);
+
     return out.replace(/"https:\/\/pogoda\.kg\/assets\/favicon\.svg"/g, '"https://pogoda.kg/assets/apple-touch-icon.png"');
+}
+
+const PWA_COPY = {
+    KG: { name: 'Pogoda.kg — Кыргызстандын аба ырайы', description: 'Кыргызстандын шаарлары жана айылдары үчүн аба ырайы: азыр, саат сайын жана 7 күнгө.' },
+    RU: { name: 'Pogoda.kg — погода в Кыргызстане', description: 'Погода в городах и сёлах Кыргызстана: сейчас, по часам и на 7 дней.' },
+    EN: { name: 'Pogoda.kg — Kyrgyzstan weather', description: 'Weather for the towns and villages of Kyrgyzstan: now, hourly and for 7 days.' }
+};
+function webManifest(lang) {
+    const t = TRANSLATIONS[lang];
+    const bishkek = CITIES.find(city => city.id === 'bishkek');
+    return JSON.stringify({
+        id: '/',
+        name: PWA_COPY[lang].name,
+        short_name: 'Pogoda.kg',
+        description: PWA_COPY[lang].description,
+        lang: LANG_CODES[lang],
+        dir: 'ltr',
+        start_url: langUrl(lang, '/'),
+        scope: '/',
+        display: 'standalone',
+        background_color: '#F4F7FA',
+        theme_color: '#FF9F43',
+        icons: [
+            { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: '/assets/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ],
+        shortcuts: [
+            { name: cityDisplayName(lang, bishkek), url: langUrl(lang, '/bishkek') },
+            { name: t.nav_daily_briefing, url: langUrl(lang, '/daily') },
+            { name: t.nav_warnings, url: langUrl(lang, '/warnings') }
+        ]
+    }, null, 2);
 }
 
 // Per-city, per-language <title> and meta description (kept within 50-60 / 150-160 chars)
@@ -2651,6 +2694,15 @@ if (fs.existsSync(path.join(__dirname, 'llms.txt'))) {
     fs.copyFileSync(path.join(__dirname, 'llms.txt'), path.join(OUT_DIR, 'llms.txt'));
 }
 
+// Service worker at the site root (its scope is the whole site) and one web app
+// manifest per language.
+fs.copyFileSync(path.join(SRC_DIR, 'sw.js'), path.join(OUT_DIR, 'sw.js'));
+LANGS.forEach(lang => {
+    const manifestPath = path.join(OUT_DIR, LANG_PREFIXES[lang], 'manifest.webmanifest');
+    fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
+    fs.writeFileSync(manifestPath, webManifest(lang));
+});
+
 // Copy the IndexNow ownership key file (<32-hex-key>.txt) to the site root so
 // search engines can verify our submissions (see scripts/indexnow.mjs).
 fs.readdirSync(__dirname).filter(f => /^[0-9a-f]{32}\.txt$/.test(f)).forEach(f => {
@@ -2702,6 +2754,13 @@ const headers = `/*
 
 /js/*
   Cache-Control: public, max-age=300, must-revalidate
+
+/sw.js
+  Cache-Control: no-cache
+
+${['', '/ru', '/en'].map(prefix => `${prefix}/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600`).join('\n\n')}
 `;
 fs.writeFileSync(path.join(OUT_DIR, '_headers'), headers);
 
