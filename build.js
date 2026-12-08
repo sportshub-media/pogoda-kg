@@ -301,7 +301,7 @@ function localiseHref(href, lang, baseDir) {
     const post = p.match(/^\/blog\/([^/]+)$/);
     if (post) return langUrl(lang, `/blog/${post[1]}`) + suffix;
     const segment = p.slice(1);
-    if (PAGE_SLUGS.has(segment) || CITY_IDS.has(segment)) return langUrl(lang, p) + suffix;
+    if (PAGE_SLUGS.has(segment) || CITY_IDS.has(segment) || segment === 'informer') return langUrl(lang, p) + suffix;
     const tomorrow = segment.match(/^([^/]+)\/(?:tomorrow|14-days|climate(?:\/[a-z]+)?)$/);
     if (tomorrow && CITY_IDS.has(tomorrow[1])) return langUrl(lang, p) + suffix;
     if (/^daily\/\d{4}-\d{2}$/.test(segment) || /^blog\/page\/\d+$/.test(segment)) return langUrl(lang, p) + suffix;
@@ -340,7 +340,7 @@ function finalisePage(html, lang, basePath, baseDir = '/') {
     const footerAt = out.indexOf('<footer');
     if (footerAt !== -1 && !out.includes('data-i18n="nav_about"')) {
         const footer = out.slice(footerAt).replace(/(\s*)(<li><a href="[^"]*" data-i18n="nav_contact">)/,
-            (m, space, contact) => `${space}<li><a href="${langUrl(lang, '/about')}" data-i18n="nav_about">${TRANSLATIONS[lang].nav_about}</a></li>${space}${contact}`);
+            (m, space, contact) => `${space}<li><a href="${langUrl(lang, '/about')}" data-i18n="nav_about">${TRANSLATIONS[lang].nav_about}</a></li>${space}<li><a href="${langUrl(lang, '/informer')}" data-i18n="nav_informer">${TRANSLATIONS[lang].nav_informer}</a></li>${space}${contact}`);
         out = out.slice(0, footerAt) + footer;
     }
 
@@ -1172,6 +1172,160 @@ function renderWarningsPage(shell, lang) {
         .replace(/<script type="module" src="[^"]*daily-briefing\.js\?v=\d+" defer><\/script>/, '<script type="module" src="/js/warnings.js?v=1" defer></script>')
         .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs)}</script>\n</head>`)
         .replace(/(<div class="breadcrumbs-container"[^>]*>[\s\S]*?<span data-i18n=")nav_daily_briefing(">)[^<]*(<\/span>)/, `$1nav_warnings$2${t.nav_warnings}$3`)
+        .replace(/<main>[\s\S]*<\/main>/, () => main);
+}
+
+// Free weather informer for other websites (audit, 90 days: "informer widget pitched
+// to local media, hotels and tour operators"). /widget/<city> is a small page made to
+// be framed; /informer builds the embed code. The code puts a plain "Pogoda.kg" link
+// next to the iframe (a link inside the frame would not count for the host page).
+const WIDGET_COPY = {
+    EN: { range: (max, min) => `High ${max}° · Low ${min}°`, more: 'Forecast on Pogoda.kg →', title: name => `${name} weather — Pogoda.kg informer` },
+    RU: { range: (max, min) => `Днём ${max}° · ночью ${min}°`, more: 'Прогноз на Pogoda.kg →', title: name => `Погода: ${name} — информер Pogoda.kg` },
+    KG: { range: (max, min) => `Күндүз ${max}° · түнкүсүн ${min}°`, more: 'Божомол Pogoda.kg сайтында →', title: name => `Аба ырайы: ${name} — Pogoda.kg информери` }
+};
+function widgetCodes(lang) {
+    const t = TRANSLATIONS[lang];
+    const file = svg => ((svg || '').match(/\/assets\/animated\/([^"]+)\.svg/) || [])[1] || 'cloudy';
+    return Object.fromEntries(Object.entries(WMO_WEATHER_CODES).map(([code, info]) => {
+        const night = conditionInfo(Number(code), false);
+        return [code, [file(info.svg), t[info.labelKey] || '', file(night.svg), t[night.labelKey] || '']];
+    }));
+}
+function renderWidget(lang, city) {
+    const copy = WIDGET_COPY[lang], name = cityDisplayName(lang, city);
+    const place = hourlyToday(city.id);
+    const day = FORECAST_SNAPSHOT && snapshotDay(FORECAST_SNAPSHOT.cities[city.id]);
+    const now = place && place.now;
+    const info = now ? conditionInfo(now.code, now.isDay === 1) : null;
+    const icon = info ? ((info.svg.match(/\/assets\/animated\/[^"]+\.svg/) || [])[0] || '') : '';
+    const cityUrl = `https://pogoda.kg${langUrl(lang, `/${city.id}`)}`;
+    return `<!DOCTYPE html>
+<html lang="${LANG_CODES[lang]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${copy.title(name)}</title>
+<link rel="canonical" href="${cityUrl}">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:transparent}
+body{font-family:-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+.w{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%;min-height:120px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#1e3a5f,#0f172a);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.12)}
+.light .w{background:#fff;color:#0f172a;border-color:#e2e8f0}
+.w-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:600}
+.w-time{font-size:11px;font-weight:400;opacity:.7;white-space:nowrap}
+.w-main{display:flex;align-items:center;gap:10px}
+.w-icon{width:48px;height:48px;flex:0 0 48px}
+.w-temp{font-size:34px;font-weight:700;line-height:1}
+.w-side{display:flex;flex-direction:column;min-width:0;font-size:12px;line-height:1.35;opacity:.9}
+.w-brand{font-size:11px;opacity:.75;text-align:right}
+</style>
+</head>
+<body>
+<a class="w" href="${cityUrl}" target="_blank" rel="noopener">
+  <span class="w-top"><span>${name}</span><span class="w-time" id="wTime">${now ? `${now.time.slice(11, 16)} (UTC+6)` : ''}</span></span>
+  <span class="w-main">
+    <img class="w-icon" id="wIcon" src="${icon || '/assets/animated/cloudy.svg'}" width="48" height="48" alt="">
+    <span class="w-temp" id="wTemp">${now ? `${plusTemp(now.temp)}°` : '—'}</span>
+    <span class="w-side"><span id="wCond">${info ? TRANSLATIONS[lang][info.labelKey] || '' : ''}</span><span id="wRange">${day ? copy.range(plusTemp(day.max), plusTemp(day.min)) : ''}</span></span>
+  </span>
+  <span class="w-brand">${copy.more}</span>
+</a>
+<script>
+(function () {
+  if (/[?&]theme=light/.test(location.search)) document.documentElement.className = 'light';
+  var codes = ${JSON.stringify(widgetCodes(lang))};
+  var sign = function (v) { v = Math.round(v); return (v > 0 ? '+' : '') + v; };
+  var range = function (max, min) { return ${JSON.stringify(copy.range('{max}', '{min}'))}.replace('{max}', max).replace('{min}', min); };
+  function update() {
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FBishkek')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var c = codes[d.current.weather_code] || codes[3], day = d.current.is_day === 1;
+        document.getElementById('wTemp').textContent = sign(d.current.temperature_2m) + '°';
+        document.getElementById('wIcon').src = '/assets/animated/' + (day ? c[0] : c[2]) + '.svg';
+        document.getElementById('wCond').textContent = day ? c[1] : c[3];
+        document.getElementById('wRange').textContent = range(sign(d.daily.temperature_2m_max[0]), sign(d.daily.temperature_2m_min[0]));
+        document.getElementById('wTime').textContent = d.current.time.slice(11, 16) + ' (UTC+6)';
+      })
+      .catch(function () {});
+  }
+  update();
+  setInterval(update, 15 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
+`;
+}
+
+const INFORMER_COPY = {
+    EN: {
+        meta: { title: 'Free Weather Widget for Your Website', description: 'Add the current weather for any city in Kyrgyzstan to your website: a free informer from Pogoda.kg with live temperature, conditions and today\'s high and low.' },
+        kicker: 'Free, no registration', h1: 'Free weather widget for your website',
+        intro: 'Show the current weather for a city in Kyrgyzstan on your website: temperature, conditions and today\'s high and low, updated every 15 minutes. Made for news sites, hotels, guest houses, tour operators and schools.',
+        city: 'City', lang: 'Widget language', theme: 'Style', dark: 'Dark', light: 'Light', preview: 'Preview', code: 'Code to paste into your page', copy: 'Copy code', copied: 'Copied',
+        termsTitle: 'Terms', terms: ['The widget is free, also on commercial websites.', 'Keep the “Pogoda.kg” link under the widget.', 'Forecast data: Open-Meteo weather models. The widget has no ads and sets no cookies.', 'Need another city or size? <a href="/contact">Write to us</a>.']
+    },
+    RU: {
+        meta: { title: 'Бесплатный информер погоды для сайта', description: 'Добавьте погоду в любом городе Кыргызстана на свой сайт: бесплатный информер Pogoda.kg с температурой, явлениями и прогнозом на сегодня.' },
+        kicker: 'Бесплатно, без регистрации', h1: 'Бесплатный информер погоды для сайта',
+        intro: 'Покажите на своём сайте погоду в городе Кыргызстана: температуру, явления, максимум днём и минимум ночью, с обновлением каждые 15 минут. Подходит для новостных сайтов, гостиниц, гостевых домов, туроператоров и школ.',
+        city: 'Город', lang: 'Язык информера', theme: 'Оформление', dark: 'Тёмное', light: 'Светлое', preview: 'Как будет выглядеть', code: 'Код для вставки на страницу', copy: 'Скопировать код', copied: 'Скопировано',
+        termsTitle: 'Условия', terms: ['Информер бесплатный, в том числе для коммерческих сайтов.', 'Оставьте ссылку «Pogoda.kg» под информером.', 'Данные прогноза: погодные модели Open-Meteo. В информере нет рекламы и cookie.', 'Нужен другой город или размер? <a href="/contact">Напишите нам</a>.']
+    },
+    KG: {
+        meta: { title: 'Сайт үчүн акысыз аба ырайы информери', description: 'Кыргызстандын каалаган шаарынын аба ырайын сайтыңызга кошуңуз: температура, аба ырайы жана бүгүнкү божомол менен Pogoda.kg акысыз информери.' },
+        kicker: 'Акысыз, каттоосуз', h1: 'Сайт үчүн акысыз аба ырайы информери',
+        intro: 'Сайтыңызда Кыргызстандын шаарындагы аба ырайын көрсөтүңүз: температура, аба ырайы, күндүзгү эң жогорку жана түнкү эң төмөнкү температура, ар 15 мүнөттө жаңыланат. Жаңылык сайттарына, мейманканаларга, конок үйлөрүнө, туроператорлорго жана мектептерге ылайыктуу.',
+        city: 'Шаар', lang: 'Информердин тили', theme: 'Көрүнүшү', dark: 'Караңгы', light: 'Ачык', preview: 'Мындай көрүнөт', code: 'Баракка кое турган код', copy: 'Кодду көчүрүү', copied: 'Көчүрүлдү',
+        termsTitle: 'Шарттар', terms: ['Информер акысыз, коммерциялык сайттарда да.', 'Информердин астындагы «Pogoda.kg» шилтемесин калтырыңыз.', 'Божомол маалыматы: Open-Meteo аба ырайы моделдери. Информерде жарнама жана cookie жок.', 'Башка шаар же өлчөм керекпи? <a href="/contact">Бизге жазыңыз</a>.']
+    }
+};
+function renderInformerPage(shell, lang) {
+    const t = TRANSLATIONS[lang], copy = INFORMER_COPY[lang];
+    const url = langUrl(lang, '/informer');
+    const options = CITIES.map(city => `<option value="${city.id}"${city.id === 'bishkek' ? ' selected' : ''} data-name-kg="${escAttr(cityDisplayName('KG', city))}" data-name-ru="${escAttr(cityDisplayName('RU', city))}" data-name-en="${escAttr(cityDisplayName('EN', city))}">${cityDisplayName(lang, city)}</option>`).join('');
+    const langOptions = ['KG', 'RU', 'EN'].map(code => `<option value="${code}"${code === lang ? ' selected' : ''}>${code === 'KG' ? 'Кыргызча' : code === 'RU' ? 'Русский' : 'English'}</option>`).join('');
+    const main = `<main>
+    <section class="service-hero daily-hero"><div class="service-hero-content">
+      <p class="hero-kicker">${copy.kicker}</p>
+      <h1>${copy.h1}</h1>
+      <p>${copy.intro}</p>
+    </div></section>
+    <section class="section-wrapper tomorrow-section informer-page" data-copied="${escAttr(copy.copied)}">
+      <div class="informer-grid">
+        <form class="informer-form" onsubmit="return false">
+          <label>${copy.city}<select id="informerCity">${options}</select></label>
+          <label>${copy.lang}<select id="informerLang">${langOptions}</select></label>
+          <label>${copy.theme}<select id="informerTheme"><option value="dark">${copy.dark}</option><option value="light">${copy.light}</option></select></label>
+        </form>
+        <div class="informer-preview">
+          <h2>${copy.preview}</h2>
+          <iframe id="informerFrame" src="${langUrl(lang, '/widget/bishkek')}" width="300" height="140" title="${escAttr(WIDGET_COPY[lang].title(cityDisplayName(lang, CITIES.find(c => c.id === 'bishkek'))))}" loading="lazy"></iframe>
+        </div>
+      </div>
+      <h2>${copy.code}</h2>
+      <textarea id="informerCode" class="informer-code" rows="4" readonly spellcheck="false"></textarea>
+      <button type="button" id="informerCopy" class="informer-copy">${copy.copy}</button>
+      <h2>${copy.termsTitle}</h2>
+      <ul class="informer-terms">${copy.terms.map(item => `<li>${item}</li>`).join('')}</ul>
+    </section>
+  </main>`;
+    const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.nav_home, item: `https://pogoda.kg${langUrl(lang, '/')}` },
+        { '@type': 'ListItem', position: 2, name: t.nav_informer, item: `https://pogoda.kg${url}` }
+    ] };
+    const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, '/informer')}" />`).join('')
+        + '\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg/informer" />';
+    return withHeadMeta(shell, normaliseMeta(copy.meta, lang))
+        .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="https://pogoda.kg${url}">${alternates}`)
+        .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${url}">`)
+        .replace(/<link rel="alternate" hreflang="[^"]+" href="https:\/\/pogoda\.kg(?:\/ru|\/en)?\/daily"\s*\/>\n?/g, '')
+        .replace(/<script type="module" src="[^"]*daily-briefing\.js\?v=\d+" defer><\/script>/, '<script type="module" src="/js/informer.js?v=1" defer></script>')
+        .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs)}</script>\n</head>`)
+        .replace(/(<div class="breadcrumbs-container"[^>]*>[\s\S]*?<span data-i18n=")nav_daily_briefing(">)[^<]*(<\/span>)/, `$1nav_informer$2${t.nav_informer}$3`)
         .replace(/<main>[\s\S]*<\/main>/, () => main);
 }
 
@@ -2314,6 +2468,10 @@ htmlFiles.forEach(file => {
                     sitemapUrls.push({ loc: langUrl(lang, climatePath(city, m)), sources: climateSources });
                 });
             });
+            fs.writeFileSync(path.join(OUT_DIR, prefix, 'informer.html'), finalisePage(renderInformerPage(translated, lang), lang, '/informer'));
+            sitemapUrls.push({ loc: langUrl(lang, '/informer'), sources: [] });
+            fs.mkdirSync(path.join(OUT_DIR, prefix, 'widget'), { recursive: true });
+            CITIES.forEach(city => fs.writeFileSync(path.join(OUT_DIR, prefix, 'widget', `${city.id}.html`), renderWidget(lang, city)));
             const warningsPath = path.join(OUT_DIR, prefix, 'warnings.html');
             fs.writeFileSync(warningsPath, finalisePage(renderWarningsPage(translated, lang), lang, '/warnings'));
             sitemapUrls.push({ loc: langUrl(lang, '/warnings'), sources: [], dates: [isoDay(WARNINGS && WARNINGS.fetchedAt)] });
@@ -2750,13 +2908,17 @@ const headers = `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: geolocation=(self), microphone=(), camera=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://api.open-meteo.com https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://yandex.ru https://cm.g.doubleclick.net https://stats.g.doubleclick.net wss://mc.yandex.ru; frame-src https://www.googletagmanager.com https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://api.open-meteo.com https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://yandex.ru https://cm.g.doubleclick.net https://stats.g.doubleclick.net wss://mc.yandex.ru; frame-src 'self' https://www.googletagmanager.com https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'
 
 /js/*
   Cache-Control: public, max-age=300, must-revalidate
 
 /sw.js
   Cache-Control: no-cache
+
+${['', '/ru', '/en'].map(prefix => `${prefix}/widget/*
+  ! X-Frame-Options
+  Cache-Control: public, max-age=900`).join('\n\n')}
 
 ${['', '/ru', '/en'].map(prefix => `${prefix}/manifest.webmanifest
   Content-Type: application/manifest+json
