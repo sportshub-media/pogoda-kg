@@ -1031,38 +1031,38 @@ const TOMORROW_COPY = {
     }
 };
 
-// ---- Official warnings (Kyrgyzhydromet, meteo.kg), copied each morning by
+// ---- Official warnings (Kyrgyzhydromet), copied each morning by
 // scripts/update-daily-briefing.mjs. Shown only when the copy is under 36 hours old,
-// always with the source and the time it was copied. The texts come from another
-// site, so they are escaped. ----
+// always with the time it was copied. Owner's decision (Dec 2026): the site they are
+// copied from is named only in the privacy policy and the terms, never on these pages.
+// The texts come from another site, so they are escaped. ----
 const WARNINGS_PATH = path.join(SRC_DIR, 'data', 'warnings.json');
 const WARNINGS = (() => {
     if (!fs.existsSync(WARNINGS_PATH)) return null;
     const data = JSON.parse(fs.readFileSync(WARNINGS_PATH, 'utf8'));
     return Date.now() - Date.parse(data.fetchedAt) < 36 * 3600 * 1000 ? data : null;
 })();
-const METEO_ALARMS_URL = { EN: 'https://www.meteo.kg/en/alarms', RU: 'https://www.meteo.kg/ru/alarms', KG: 'https://www.meteo.kg/alarms' };
 const LEVEL_ORDER = level => (level === null ? 4 : level / 100);
 const WARNING_COPY = {
     EN: {
         region: r => `Kyrgyzhydromet warning: ${r}`, all: 'Kyrgyzhydromet warnings today', more: 'All warnings',
-        source: (t, url) => `Source: <a href="${url}" rel="noopener">Kyrgyzhydromet (meteo.kg)</a>, copied ${t} (UTC+6). Warnings issued later in the day appear on meteo.kg.`,
+        source: t => `Updated ${t} (UTC+6). Warnings issued later in the day may not appear here yet.`,
         ruNote: 'Official text in Russian.', levels: { 100: 'Red level', 200: 'Orange level', 300: 'Yellow level' }, plain: 'Warning'
     },
     RU: {
         region: r => `Предупреждение Кыргызгидромета: ${r}`, all: 'Предупреждения Кыргызгидромета на сегодня', more: 'Все предупреждения',
-        source: (t, url) => `Источник: <a href="${url}" rel="noopener">Кыргызгидромет (meteo.kg)</a>, данные на ${t} (UTC+6). Предупреждения, выпущенные позже, публикуются на meteo.kg.`,
+        source: t => `Данные на ${t} (UTC+6). Предупреждения, выпущенные позже в течение дня, могут появиться здесь не сразу.`,
         ruNote: '', levels: { 100: 'Красный уровень', 200: 'Оранжевый уровень', 300: 'Жёлтый уровень' }, plain: 'Предупреждение'
     },
     KG: {
         region: r => `Кыргызгидрометтин эскертүүсү: ${r}`, all: 'Кыргызгидрометтин бүгүнкү эскертүүлөрү', more: 'Бардык эскертүүлөр',
-        source: (t, url) => `Булак: <a href="${url}" rel="noopener">Кыргызгидромет (meteo.kg)</a>, ${t} (UTC+6) абалы боюнча. Кийинчерээк чыккан эскертүүлөр meteo.kg сайтында жарыяланат.`,
+        source: t => `${t} (UTC+6) абалы боюнча. Кийинчерээк чыккан эскертүүлөр бул жерде дароо көрүнбөшү мүмкүн.`,
         ruNote: '', levels: { 100: 'Кызыл деңгээл', 200: 'Кызгылт сары деңгээл', 300: 'Сары деңгээл' }, plain: 'Эскертүү'
     }
 };
 const warningText = (warning, lang) => escAttr(lang === 'KG' ? warning.kg || warning.ru : warning.ru);
 const warningLevel = (level, lang) => `<span class="warning-level level-${level || 'none'}">${WARNING_COPY[lang].levels[level] || WARNING_COPY[lang].plain}</span>`;
-const warningSource = lang => `<p class="warning-source">${WARNING_COPY[lang].source(formatBriefingTime(WARNINGS.fetchedAt, lang), METEO_ALARMS_URL[lang])}${WARNING_COPY[lang].ruNote ? ` ${WARNING_COPY[lang].ruNote}` : ''}</p>`;
+const warningSource = lang => `<p class="warning-source">${WARNING_COPY[lang].source(formatBriefingTime(WARNINGS.fetchedAt, lang))}${WARNING_COPY[lang].ruNote ? ` ${WARNING_COPY[lang].ruNote}` : ''}</p>`;
 
 // The strip at the top of a city or tomorrow page (one region), or of the homepage
 // (every region, each warning once with the regions it covers).
@@ -1108,27 +1108,27 @@ function warningStrip(lang, regionKey) {
 
 const WARNINGS_PAGE_COPY = {
     EN: {
-        meta: { title: 'Weather Warnings in Kyrgyzstan Today', description: 'Official Kyrgyzhydromet weather warnings for every region of Kyrgyzstan: fog, ice, wind, snow. Copied from meteo.kg every morning, with the original wording.' },
+        meta: { title: 'Weather Warnings in Kyrgyzstan Today', description: 'Official Kyrgyzhydromet weather warnings for every region of Kyrgyzstan: fog, ice, wind, snow. Updated every morning, with the original wording.' },
         h1: 'Weather warnings in Kyrgyzstan', kicker: d => `As of ${d}`,
-        intro: 'Official warnings from Kyrgyzhydromet, the national weather service, for each region: fog, icy roads, strong wind, heavy snow and other hazards. We copy them from meteo.kg every morning and show the original text (in Russian on this page, as meteo.kg publishes no English version).',
+        intro: 'Official warnings from Kyrgyzhydromet, the national weather service, for each region: fog, icy roads, strong wind, heavy snow and other hazards. We update them every morning and show the original text (in Russian on this page, as the official warnings have no English version).',
         none: 'No warnings for this region this morning.', cities: 'Forecasts:',
-        levels: 'Colours follow the Kyrgyzhydromet map. In rising order of danger: yellow, orange, red. Avalanche danger is published separately on <a href="https://www.meteo.kg/en/avalanche-warning" rel="noopener">meteo.kg</a>; in an emergency, follow the <a href="https://www.mchs.gov.kg/" rel="noopener">Ministry of Emergency Situations</a>.',
+        levels: 'Colours follow the Kyrgyzhydromet map. In rising order of danger: yellow, orange, red. Kyrgyzhydromet publishes avalanche danger separately; in an emergency, follow the <a href="https://www.mchs.gov.kg/" rel="noopener">Ministry of Emergency Situations</a>.',
         empty: 'Kyrgyzhydromet had no warnings for any region this morning.'
     },
     RU: {
-        meta: { title: 'Штормовые предупреждения в Кыргызстане сегодня', description: 'Официальные штормовые предупреждения Кыргызгидромета по всем областям Кыргызстана: туман, гололедица, ветер, снег. Копия с meteo.kg, обновляется каждое утро.' },
+        meta: { title: 'Штормовые предупреждения в Кыргызстане сегодня', description: 'Официальные штормовые предупреждения Кыргызгидромета по всем областям Кыргызстана: туман, гололедица, ветер, снег. Обновляется каждое утро.' },
         h1: 'Штормовые предупреждения в Кыргызстане', kicker: d => `На ${d}`,
-        intro: 'Официальные предупреждения Кыргызгидромета об опасных явлениях погоды по областям: туман, гололедица, сильный ветер, снегопад и другие. Мы копируем их с сайта meteo.kg каждое утро без изменений.',
+        intro: 'Официальные предупреждения Кыргызгидромета об опасных явлениях погоды по областям: туман, гололедица, сильный ветер, снегопад и другие. Мы обновляем их каждое утро и публикуем без изменений.',
         none: 'Сегодня утром предупреждений для этой области нет.', cities: 'Прогноз:',
-        levels: 'Цвета — как на карте Кыргызгидромета, по возрастанию опасности: жёлтый, оранжевый, красный. Лавинную опасность Кыргызгидромет публикует отдельно на <a href="https://www.meteo.kg/ru/avalanche-warning" rel="noopener">meteo.kg</a>; в чрезвычайной ситуации следуйте указаниям <a href="https://www.mchs.gov.kg/" rel="noopener">МЧС</a>.',
+        levels: 'Цвета — как на карте Кыргызгидромета, по возрастанию опасности: жёлтый, оранжевый, красный. Лавинную опасность Кыргызгидромет публикует отдельно; в чрезвычайной ситуации следуйте указаниям <a href="https://www.mchs.gov.kg/" rel="noopener">МЧС</a>.',
         empty: 'Сегодня утром у Кыргызгидромета не было предупреждений ни для одной области.'
     },
     KG: {
-        meta: { title: 'Кыргызстандагы бороон эскертүүлөрү бүгүн', description: 'Кыргызгидрометтин Кыргызстандын бардык облустары боюнча расмий бороон эскертүүлөрү: туман, тайгак, шамал, кар. meteo.kg сайтынан ар күнү эртең менен көчүрүлөт.' },
+        meta: { title: 'Кыргызстандагы бороон эскертүүлөрү бүгүн', description: 'Кыргызгидрометтин Кыргызстандын бардык облустары боюнча расмий бороон эскертүүлөрү: туман, тайгак, шамал, кар. Ар күнү эртең менен жаңыланат.' },
         h1: 'Кыргызстандагы бороон эскертүүлөрү', kicker: d => `${d} абалы боюнча`,
-        intro: 'Кыргызгидрометтин облустар боюнча коркунучтуу аба ырайы кубулуштары тууралуу расмий эскертүүлөрү: туман, тайгак жол, катуу шамал, кар жана башкалар. Биз аларды meteo.kg сайтынан ар күнү эртең менен өзгөртпөй көчүрөбүз.',
+        intro: 'Кыргызгидрометтин облустар боюнча коркунучтуу аба ырайы кубулуштары тууралуу расмий эскертүүлөрү: туман, тайгак жол, катуу шамал, кар жана башкалар. Биз аларды ар күнү эртең менен жаңылап, өзгөртпөй жарыялайбыз.',
         none: 'Бүгүн эртең менен бул облус үчүн эскертүү жок.', cities: 'Божомол:',
-        levels: 'Түстөр Кыргызгидрометтин картасындагыдай, коркунуч өсүү тартибинде: сары, кызгылт сары, кызыл. Көчкү коркунучу тууралуу маалыматты Кыргызгидромет өзүнчө <a href="https://www.meteo.kg/avalanche-warning" rel="noopener">meteo.kg</a> сайтында жарыялайт; өзгөчө кырдаалда <a href="https://www.mchs.gov.kg/" rel="noopener">Өзгөчө кырдаалдар министрлигинин</a> көрсөтмөлөрүн аткарыңыз.',
+        levels: 'Түстөр Кыргызгидрометтин картасындагыдай, коркунуч өсүү тартибинде: сары, кызгылт сары, кызыл. Көчкү коркунучу тууралуу маалыматты Кыргызгидромет өзүнчө жарыялайт; өзгөчө кырдаалда <a href="https://www.mchs.gov.kg/" rel="noopener">Өзгөчө кырдаалдар министрлигинин</a> көрсөтмөлөрүн аткарыңыз.',
         empty: 'Бүгүн эртең менен Кыргызгидрометте эч бир облус үчүн эскертүү болгон жок.'
     }
 };
