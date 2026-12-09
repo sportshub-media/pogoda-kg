@@ -2808,3 +2808,15 @@ a.card-tomorrow:hover { text-decoration: underline; }
 .informer-terms { padding-left: 20px; display: grid; gap: 8px; color: var(--text-sub); }
 .informer-terms a { color: var(--text-main); text-decoration: underline; }
 @media (max-width: 760px) { .informer-grid { grid-template-columns: 1fr; } }
+/* Air quality pages and the city-page chip (US EPA AQI colours) */
+.aqi-chip { display: inline-block; white-space: nowrap; min-width: 44px; padding: 2px 8px; border-radius: 8px; font-weight: 700; text-align: center; color: #111827; }
+.aqi-0 { background: #00e400; } .aqi-1 { background: #ffff00; } .aqi-2 { background: #ff7e00; }
+.aqi-3 { background: #ff0000; color: #fff; } .aqi-4 { background: #8f3f97; color: #fff; } .aqi-5 { background: #7e0023; color: #fff; }
+.aqi-band { font-weight: 600; }
+.aqi-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.air-model-note { margin: 0 0 8px; padding: 16px 20px; border-radius: var(--card-radius-sm, 14px); border: 1px solid var(--border); border-left: 4px solid var(--primary); background: var(--surface); }
+.air-model-note h2 { margin: 0 0 6px; font-size: 18px; }
+.air-model-note p { margin: 0; color: var(--text-sub); line-height: 1.6; }
+.air-model-note a { color: var(--text-main); text-decoration: underline; }
+.air-table td, .air-table th { white-space: nowrap; }
+.air-bands td:last-child { white-space: normal; }

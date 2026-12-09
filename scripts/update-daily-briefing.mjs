@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { ALL_LOCATIONS } from '../src/js/config.js';
 import { KYRGYZSTAN_PASSES } from '../src/js/passes-data.js';
 import { LONG_CITIES, LONG_DAYS } from '../src/js/long-view.js';
+import { AIR_CITIES } from '../src/js/air-view.js';
 
 const cities = [
   ['bishkek', 'Bishkek', 'Бишкек', 42.8746, 74.5698],
@@ -106,6 +107,31 @@ try {
     }));
   } catch (error) {
     console.warn(`14-day snapshot not updated: ${error.message}`);
+  }
+  // Air quality for Bishkek and Osh: the CAMS model via Open-Meteo, hourly, for
+  // /bishkek/air-quality (air-view.js). A model estimate, labelled as such on the page.
+  try {
+    const airCities = AIR_CITIES.map(id => ALL_LOCATIONS.find(city => city.id === id));
+    const airParams = new URLSearchParams({
+      latitude: airCities.map(city => city.lat).join(','), longitude: airCities.map(city => city.lon).join(','),
+      hourly: 'pm2_5,pm10,us_aqi', forecast_days: '3', timezone: 'Asia/Bishkek'
+    });
+    const airResponse = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?${airParams}`);
+    if (!airResponse.ok) throw new Error(`Open-Meteo air quality returned ${airResponse.status}`);
+    const airJson = await airResponse.json();
+    const airRecords = Array.isArray(airJson) ? airJson : [airJson];
+    if (airRecords.length !== airCities.length || airRecords.some(record => !record.hourly?.time?.length)) throw new Error('Incomplete air quality data');
+    snapshot.air = Object.fromEntries(airCities.map((city, index) => {
+      const hourly = airRecords[index].hourly;
+      return [city.id, hourly.time.map((time, i) => ({
+        time,
+        pm25: hourly.pm2_5[i] == null ? null : Math.round(hourly.pm2_5[i] * 10) / 10,
+        pm10: hourly.pm10[i] == null ? null : Math.round(hourly.pm10[i] * 10) / 10,
+        aqi: hourly.us_aqi[i] == null ? null : Math.round(hourly.us_aqi[i])
+      }))];
+    }));
+  } catch (error) {
+    console.warn(`Air quality snapshot not updated: ${error.message}`);
   }
   await mkdir(new URL('../src/data/', import.meta.url), { recursive: true });
   await writeFile(new URL('../src/data/forecast-snapshot.json', import.meta.url), `${JSON.stringify(snapshot, null, 1)}\n`);

@@ -91,6 +91,7 @@ function loadPlainModule(file, names) {
 const UNITS = loadPlainModule('units.js', ['formatWind', 'formatVisibility', 'formatPressure']);
 const TOMORROW_VIEW = loadPlainModule('tomorrow-view.js', ['addDays', 'longDate', 'tomorrowBlocks']);
 const LONG_VIEW = loadPlainModule('long-view.js', ['LONG_CITIES', 'LONG_DAYS', 'longBlocks', 'longColumns']);
+const AIR_VIEW = loadPlainModule('air-view.js', ['AIR_CITIES', 'AIR_HOURS', 'AIR_COPY', 'BAND_COLORS', 'aqiBand', 'airBlocks', 'airColumns', 'bandChip']);
 // Bishkek calendar day of an ISO timestamp (or undefined).
 const isoDay = value => value && new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bishkek' }).format(new Date(value));
 const { OFFICIAL_ROAD_STATUS_URL, OFFICIAL_CAMERAS_URL } = Object.fromEntries(
@@ -302,7 +303,7 @@ function localiseHref(href, lang, baseDir) {
     if (post) return langUrl(lang, `/blog/${post[1]}`) + suffix;
     const segment = p.slice(1);
     if (PAGE_SLUGS.has(segment) || CITY_IDS.has(segment) || segment === 'informer') return langUrl(lang, p) + suffix;
-    const tomorrow = segment.match(/^([^/]+)\/(?:tomorrow|14-days|climate(?:\/[a-z]+)?)$/);
+    const tomorrow = segment.match(/^([^/]+)\/(?:tomorrow|14-days|air-quality|climate(?:\/[a-z]+)?)$/);
     if (tomorrow && CITY_IDS.has(tomorrow[1])) return langUrl(lang, p) + suffix;
     if (/^daily\/\d{4}-\d{2}$/.test(segment) || /^blog\/page\/\d+$/.test(segment)) return langUrl(lang, p) + suffix;
     const region = segment.match(/^region\/([a-z-]+)$/);
@@ -1717,6 +1718,123 @@ function renderLongPage(shell, lang, city) {
     return out;
 }
 
+// Air quality for Bishkek and Osh (/bishkek/air-quality; audit, 90 days: "качество
+// воздуха бишкек"). The CAMS model forecast from Open-Meteo, always labelled as a model
+// estimate (user decision 2026-12-09), with a pointer to station measurements.
+const AIR_CITY_SET = new Set(AIR_VIEW.AIR_CITIES);
+const STATION_URL = { bishkek: 'https://aqicn.org/city/bishkek/', osh: 'https://aqicn.org/map/kyrgyzstan/' };
+const bishkekHourIso = () => `${new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 13)}:00`;
+function airHours(city) {
+    const hours = (FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.air && FORECAST_SNAPSHOT.air[city.id]) || [];
+    const from = bishkekHourIso();
+    return hours.filter(h => h.time >= from);
+}
+const hasAirPage = city => AIR_CITY_SET.has(city.id) && airHours(city).some(h => h.aqi != null);
+const AIR_PAGE_COPY = {
+    EN: {
+        meta: city => ({ title: `Air Quality in ${city.name} Today: PM2.5 Forecast`, description: `PM2.5, PM10 and the US AQI in ${city.name} for the next 48 hours from the CAMS model, what each AQI level means and why the air is worse in winter.` }),
+        h1: city => `Air quality in ${city.name}`, kicker: 'CAMS model forecast', crumb: 'Air quality',
+        link: band => `Air quality: ${band.toLowerCase()} (model)`,
+        modelTitle: 'A model forecast, not a measurement',
+        model: (city, url) => `These values come from the CAMS forecast (the EU's Copernicus service) via Open-Meteo. The model works out an average for a grid cell about 45 km across and cannot see the smoke of single districts, so in winter, in fog and calm weather, stations in ${city.name} often show values several times higher. For live station readings see <a href="${url}" rel="noopener">aqicn.org</a>.`,
+        tableTitle: 'Next 48 hours', note: time => `Model run fetched ${time}; the page updates the values in your browser.`,
+        bandsTitle: 'What the AQI levels mean', bandCols: ['US AQI', 'Level', 'What to do'],
+        whyTitle: 'Why the air is worse in winter',
+        why: city => `In winter, smoke from heating with coal and other solid fuel and exhaust from traffic stay near the ground. On frosty, windless days a temperature inversion forms over the valley: a warmer layer of air above holds the smoke down. That is why the dirtiest hours in ${city.name} are usually in the evening and at night, and why wind, rain and snow clear the air.`,
+        pmTitle: 'What PM2.5 and the AQI are',
+        pm: 'PM2.5 are particles of 2.5 micrometres or smaller. They get deep into the lungs, so they matter most for health. The US AQI (0–500) turns the concentration into six levels; the higher the number, the worse the air.',
+        others: 'Air quality in another city', today: city => `Weather in ${city.name} today`
+    },
+    RU: {
+        meta: city => ({ title: `Качество воздуха в ${ruCity(city).prep} сегодня: прогноз PM2.5`, description: `PM2.5, PM10 и индекс US AQI в ${ruCity(city).prep} на 48 часов по модели CAMS, что означают уровни индекса и почему зимой воздух хуже.` }),
+        h1: city => `Качество воздуха в ${ruCity(city).prep}`, kicker: 'Прогноз модели CAMS', crumb: 'Качество воздуха',
+        link: band => `Воздух: ${band.toLowerCase()} (модель)`,
+        modelTitle: 'Это прогноз модели, а не измерения',
+        model: (city, url) => `Значения взяты из прогноза модели CAMS (служба Copernicus Евросоюза) через Open-Meteo. Модель считает средний уровень для ячейки размером около 45 км и не видит дым отдельных районов, поэтому зимой, в туман и безветрие, станции в ${ruCity(city).prep} часто показывают значения в несколько раз выше. Текущие измерения станций — на <a href="${url}" rel="noopener">aqicn.org</a>.`,
+        tableTitle: 'Ближайшие 48 часов', note: time => `Расчёт модели получен ${time}; на странице значения обновляются в браузере.`,
+        bandsTitle: 'Что означают уровни индекса', bandCols: ['US AQI', 'Уровень', 'Что делать'],
+        whyTitle: 'Почему зимой воздух хуже',
+        why: city => `Зимой дым от отопления углём и другим твёрдым топливом и выхлопы машин остаются у земли. В морозные безветренные дни над долиной образуется температурная инверсия: тёплый слой воздуха сверху не даёт дыму подняться. Поэтому самые грязные часы в ${ruCity(city).prep} обычно вечером и ночью, а ветер, дождь и снег очищают воздух.`,
+        pmTitle: 'Что такое PM2.5 и индекс AQI',
+        pm: 'PM2.5 — частицы размером 2,5 микрометра и меньше. Они проникают глубоко в лёгкие, поэтому важнее всего для здоровья. Индекс US AQI (0–500) переводит концентрацию в шесть уровней: чем выше число, тем хуже воздух.',
+        others: 'Качество воздуха в другом городе', today: city => `Погода в ${ruCity(city).prep} сегодня`
+    },
+    KG: {
+        meta: city => ({ title: `${KG_CITY_LOC[city.id]} абанын сапаты: PM2.5 божомолу`, description: `${KG_CITY_LOC[city.id]} 48 саатка PM2.5, PM10 жана US AQI индекси CAMS модели боюнча, индекстин деңгээлдери эмнени билдирет жана кышында аба эмне үчүн начарлайт.` }),
+        h1: city => `${KG_CITY_LOC[city.id]} абанын сапаты`, kicker: 'CAMS моделинин божомолу', crumb: 'Абанын сапаты',
+        link: band => `Аба: ${band.toLowerCase()} (модель)`,
+        modelTitle: 'Бул өлчөө эмес, моделдин божомолу',
+        model: (city, url) => `Маанилер Open-Meteo аркылуу CAMS моделинин (Евробиримдиктин Copernicus кызматы) божомолунан алынды. Модель болжол менен 45 км өлчөмүндөгү уячанын орточо деңгээлин эсептейт жана айрым райондордун түтүнүн көрбөйт, ошондуктан кышында, туманда жана шамалсыз күндөрү ${KG_CITY_LOC[city.id]} станциялар бир нече эсе жогору маанилерди көрсөтүшү мүмкүн. Станциялардын учурдагы өлчөөлөрү — <a href="${url}" rel="noopener">aqicn.org</a> сайтында.`,
+        tableTitle: 'Кийинки 48 саат', note: time => `Моделдин эсеби ${time} алынды; барактагы маанилер браузерде жаңыланат.`,
+        bandsTitle: 'Индекстин деңгээлдери эмнени билдирет', bandCols: ['US AQI', 'Деңгээл', 'Эмне кылуу керек'],
+        whyTitle: 'Кышында аба эмне үчүн начарлайт',
+        why: city => `Кышында көмүр жана башка катуу отун менен жылытуудан чыккан түтүн жана унаалардын түтүнү жерге жакын калат. Аяздуу, шамалсыз күндөрү өрөөндүн үстүндө температуралык инверсия пайда болот: үстүндөгү жылуу аба катмары түтүндүн көтөрүлүшүнө жол бербейт. Ошондуктан ${KG_CITY_LOC[city.id]} аба көбүнчө кечинде жана түнкүсүн эң булганыч болот, ал эми шамал, жаан жана кар абаны тазалайт.`,
+        pmTitle: 'PM2.5 жана AQI индекси деген эмне',
+        pm: 'PM2.5 — өлчөмү 2,5 микрометр жана андан кичине бөлүкчөлөр. Алар өпкөгө терең кирет, ошондуктан ден соолук үчүн эң маанилүү. US AQI индекси (0–500) концентрацияны алты деңгээлге бөлөт: сан канчалык жогору болсо, аба ошончолук начар.',
+        others: 'Башка шаардагы абанын сапаты', today: city => `${KG_CITY_LOC[city.id]} бүгүнкү аба ырайы`
+    }
+};
+const AQI_RANGES = ['0–50', '51–100', '101–150', '151–200', '201–300', '301–500'];
+function airTodayBand(city) {
+    const today = bishkekToday();
+    const hours = ((FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.air && FORECAST_SNAPSHOT.air[city.id]) || []).filter(h => h.time.startsWith(today) && h.aqi != null);
+    return hours.length ? AIR_VIEW.aqiBand(Math.max(...hours.map(h => h.aqi))) : null;
+}
+function airLink(lang, city) {
+    if (!hasAirPage(city)) return '';
+    const band = airTodayBand(city);
+    if (band == null) return '';
+    return `<a class="hero-city-link hero-air-link" href="${langUrl(lang, `/${city.id}/air-quality`)}"><span class="aqi-dot aqi-${band}" aria-hidden="true"></span>${AIR_PAGE_COPY[lang].link(AIR_VIEW.AIR_COPY[lang].bands[band])} →</a>`;
+}
+function renderAirPage(shell, lang, city) {
+    const t = TRANSLATIONS[lang], copy = AIR_PAGE_COPY[lang], air = AIR_VIEW.AIR_COPY[lang];
+    const name = cityDisplayName(lang, city), prep = ruCity(city).prep;
+    const blocks = AIR_VIEW.airBlocks({ lang, place: { name, prep }, hours: airHours(city) });
+    const url = langUrl(lang, `/${city.id}/air-quality`);
+    const cols = AIR_VIEW.airColumns(lang);
+    const bandRows = air.bands.map((band, i) => `<tr><th scope="row"><span class="aqi-chip aqi-${i}">${AQI_RANGES[i]}</span></th><td>${band}</td><td>${air.advice[i]}</td></tr>`).join('');
+    const others = AIR_VIEW.AIR_CITIES.filter(id => id !== city.id).map(id => CITIES.find(c => c.id === id)).filter(Boolean)
+        .map(other => `<li><a href="${langUrl(lang, `/${other.id}/air-quality`)}">${cityDisplayName(lang, other)}</a></li>`).join('');
+    const main = `<main id="airPage" data-city="${city.id}" data-lat="${city.lat}" data-lon="${city.lon}" data-name="${escAttr(name)}" data-prep="${escAttr(prep)}">
+    <section class="service-hero daily-hero"><div class="service-hero-content">
+      <p class="hero-kicker">${copy.kicker}</p>
+      <h1>${copy.h1(city)}</h1>
+      <p id="airSummary">${blocks.summary}</p>
+      <a class="hero-city-link" href="${langUrl(lang, `/${city.id}`)}">${copy.today(city)} →</a>
+    </div></section>
+    <section class="section-wrapper tomorrow-section air-section">
+      <div class="air-model-note"><h2>${copy.modelTitle}</h2><p>${copy.model(city, STATION_URL[city.id])}</p></div>
+      <h2 class="section-title">${copy.tableTitle}</h2>
+      <div class="table-scroll"><table class="forecast-table air-table"><thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody id="airRows">${blocks.rows}</tbody></table></div>
+      <p class="section-desc table-source" id="airNote">${FORECAST_SNAPSHOT ? copy.note(formatBriefingTime(FORECAST_SNAPSHOT.generatedAt, lang)) : ''}</p>
+      <h2 class="section-title">${copy.bandsTitle}</h2>
+      <div class="table-scroll"><table class="forecast-table air-bands"><thead><tr>${copy.bandCols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${bandRows}</tbody></table></div>
+      <h2 class="section-title">${copy.whyTitle}</h2>
+      <p class="section-desc">${copy.why(city)}</p>
+      <h2 class="section-title">${copy.pmTitle}</h2>
+      <p class="section-desc">${copy.pm}</p>
+      <h2 class="section-title">${copy.others}</h2>
+      <ul class="region-links">${others}<li><a href="${langUrl(lang, regionPath(city.regionKey))}">${regionName(lang, city.regionKey)}</a></li></ul>
+    </section>
+  </main>`;
+    const crumbs = placeCrumbs(lang, city, { name: copy.crumb, path: `/${city.id}/air-quality` });
+    const alternates = ['RU', 'KG', 'EN'].map(code => `\n  <link rel="alternate" hreflang="${LANG_CODES[code]}" href="https://pogoda.kg${langUrl(code, `/${city.id}/air-quality`)}" />`).join('')
+        + `\n  <link rel="alternate" hreflang="x-default" href="https://pogoda.kg/${city.id}/air-quality" />`;
+    let out = withHeadMeta(shell, normaliseMeta(copy.meta(city), lang))
+        .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+"\s*\/>\n?/g, '')
+        .replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="https://pogoda.kg${url}">${alternates}`)
+        .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pogoda.kg${url}">`)
+        .replace(/daily-briefing\.js\?v=\d+/, 'air.js?v=1')
+        .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(crumbs.schema)}</script>\n</head>`)
+        .replace(/<div class="breadcrumbs-container"([^>]*)>[\s\S]*?<\/div>\n/, (m, attrs) => `<div class="breadcrumbs-container"${attrs}>\n    ${crumbs.html}\n  </div>\n`)
+        .replace(/<main>[\s\S]*<\/main>/, () => main);
+    if (city.image) {
+        out = out.replace(/<meta property="og:image" content="[^"]+">/, `<meta property="og:image" content="https://pogoda.kg/${city.image}">`)
+            .replace(/<meta name="twitter:image" content="[^"]+">/, `<meta name="twitter:image" content="https://pogoda.kg/${city.image}">`);
+    }
+    return out;
+}
+
 // Climate by month for LONG_CITIES: /bishkek/climate (a 12-month table) and
 // /bishkek/climate/january ... (audit: "погода в Бишкеке в январе" queries).
 // Averages from climate-normals.json, day counts, records and year-to-year range
@@ -2451,6 +2569,11 @@ htmlFiles.forEach(file => {
                 fs.writeFileSync(tomorrowPath, finalisePage(renderTomorrowPage(translated, lang, city), lang, `/${city.id}/tomorrow`));
                 sitemapUrls.push({ loc: langUrl(lang, `/${city.id}/tomorrow`), sources: ['src/js/tomorrow-view.js'], dates: [isoDay(HOURLY && HOURLY.generatedAt)] });
             });
+            CITIES.filter(hasAirPage).forEach(city => {
+                fs.mkdirSync(path.join(OUT_DIR, prefix, city.id), { recursive: true });
+                fs.writeFileSync(path.join(OUT_DIR, prefix, city.id, 'air-quality.html'), finalisePage(renderAirPage(translated, lang, city), lang, `/${city.id}/air-quality`));
+                sitemapUrls.push({ loc: langUrl(lang, `/${city.id}/air-quality`), sources: [], dates: [isoDay(FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.generatedAt)] });
+            });
             if (FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.long) CITIES.filter(city => LONG_CITY_SET.has(city.id) && FORECAST_SNAPSHOT.long[city.id]).forEach(city => {
                 const longPath = path.join(OUT_DIR, prefix, city.id, '14-days.html');
                 fs.mkdirSync(path.dirname(longPath), { recursive: true });
@@ -2665,7 +2788,8 @@ htmlFiles.forEach(file => {
                 if (!city.kind) {
                     cityHtml = cityHtml.replace(/(<p class="hero-desc">[\s\S]*?<\/p>)/,
                         (m, desc) => `${desc}\n        <a class="hero-city-link" href="${langUrl(lang, `/${city.id}/tomorrow`)}">${dict.tomorrow_link} →</a>`
-                            + (LONG_CITY_SET.has(city.id) && FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.long ? `\n        <a class="hero-city-link" href="${langUrl(lang, `/${city.id}/14-days`)}">${LONG_COPY[lang].link} →</a>` : ''));
+                            + (LONG_CITY_SET.has(city.id) && FORECAST_SNAPSHOT && FORECAST_SNAPSHOT.long ? `\n        <a class="hero-city-link" href="${langUrl(lang, `/${city.id}/14-days`)}">${LONG_COPY[lang].link} →</a>` : '')
+                            + (airLink(lang, city) ? `\n        ${airLink(lang, city)}` : ''));
                 }
                 cityHtml = insertBefore(cityHtml, '<!-- Weather FAQ Section -->', cityClimateSection(lang, city) + cityPassesSection(lang, city) + placeGuidesSection(lang, city) + nearbySection(lang, city));
                 cityHtml = insertBefore(cityHtml, '<!-- Hero Section -->', warningStrip(lang, city.regionKey));
@@ -2811,7 +2935,7 @@ function sitemapGroup(loc) {
     if (/^\/blog(?:\/|$)/.test(p)) return 'news';
     if (/^\/daily\/\d{4}-\d{2}$/.test(p)) return 'daily-archive';
     if (/^\/region\//.test(p)) return 'regions';
-    const place = p.match(/^\/([^/]+)(?:\/tomorrow|\/14-days|\/climate(?:\/[a-z]+)?)?$/);
+    const place = p.match(/^\/([^/]+)(?:\/tomorrow|\/14-days|\/air-quality|\/climate(?:\/[a-z]+)?)?$/);
     return (place && placeGroup.get(place[1])) || 'pages';
 }
 const sitemapFiles = Object.fromEntries(SITEMAP_GROUPS.map(group => [group, []]));
@@ -2908,7 +3032,7 @@ const headers = `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: geolocation=(self), microphone=(), camera=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://api.open-meteo.com https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://yandex.ru https://cm.g.doubleclick.net https://stats.g.doubleclick.net wss://mc.yandex.ru; frame-src 'self' https://www.googletagmanager.com https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://yandex.ru https://cm.g.doubleclick.net https://stats.g.doubleclick.net wss://mc.yandex.ru; frame-src 'self' https://www.googletagmanager.com https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'
 
 /js/*
   Cache-Control: public, max-age=300, must-revalidate
