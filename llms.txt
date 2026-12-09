@@ -12,7 +12,7 @@
 - [Homepage (Kyrgyz)](https://pogoda.kg/): Weather across Kyrgyzstan: today's forecast for each region, live weather for Bishkek and links to every place.
 - [Homepage (English)](https://pogoda.kg/en/): English-language homepage.
 - [Homepage (Russian)](https://pogoda.kg/ru/): Russian-language homepage.
-- [Daily Briefing](https://pogoda.kg/daily): Today's and tomorrow's forecast for every city, town and village, updated every morning, with links to the monthly archive.
+- [Daily Briefing](https://pogoda.kg/daily): Today's and tomorrow's forecast for every city, town and village, updated every morning, with links to the latest daily forecast posts and the monthly archive.
 - [Daily forecast archive, December 2026](https://pogoda.kg/daily/2026-12): One page per month (/daily/YYYY-MM) with the forecast published each day for the 17 cities next to the actual high, low and precipitation (ERA5 reanalysis via Open-Meteo, available about 5 days after the day; grid values, not single-station readings), plus the month's extremes and forecast accuracy.
 - [Region pages](https://pogoda.kg/region/chuy): One page per region (/region/chuy, /region/issyk-kul, /region/naryn, /region/talas, /region/jalal-abad, /region/osh, /region/batken) listing every place in it with today's and tomorrow's forecast and a climate comparison (elevation, January night lows, July day highs). Every place page links to its region in the breadcrumbs.
 - [14-day forecast, Bishkek](https://pogoda.kg/bishkek/14-days): Day-by-day forecast for two weeks (high, low, chance and amount of precipitation, wind) with the coming week compared to the month's ERA5 average; also /osh/14-days, /jalal-abad/14-days, /karakol/14-days and /tokmok/14-days. Days 8-14 are marked as a trend.
@@ -22,7 +22,7 @@
 - [Air quality, Bishkek](https://pogoda.kg/bishkek/air-quality): PM2.5, PM10 and the US AQI for the next 48 hours, also /osh/air-quality. These are CAMS model forecasts via Open-Meteo, not station measurements; in winter smog stations in Bishkek usually read several times higher, and the page says so and links to station data (aqicn.org).
 - [Free weather informer](https://pogoda.kg/informer): Embed code for a small widget with the current weather in any of the 17 cities (Kyrgyz, Russian or English, dark or light). The widget pages live at /widget/<city> and are made to be framed by other sites.
 - [Interactive Weather Map](https://pogoda.kg/map): Live temperature markers for all 17 cities and the villages on a map of Kyrgyzstan, with a forecast list by region.
-- [Weather News](https://pogoda.kg/blog): Kyrgyzstan weather articles, mountain pass conditions and seasonal guides.
+- [Weather News](https://pogoda.kg/blog): Kyrgyzstan weather articles, mountain pass conditions and seasonal guides, plus a daily forecast post for the 17 main cities (/blog/daily-weather-forecast-kyrgyzstan-YYYY-MM-DD), newest first, paged at /blog/page/N.
 - [FAQ](https://pogoda.kg/faq): Climate questions and answers for Kyrgyzstan and each city.
 - [About](https://pogoda.kg/about): Data sources (Open-Meteo forecasts, ERA5 climate averages), how the daily briefing is produced, and the limits of mountain forecasts.
 - [Contact](https://pogoda.kg/contact): Weather data inquiries, partnerships and feedback.

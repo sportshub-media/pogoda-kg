@@ -5,6 +5,7 @@
     "build": "node build.js",
     "test": "node --test tests/*.test.mjs",
     "update:daily": "node scripts/update-daily-briefing.mjs",
-    "update:daily-archive": "node scripts/update-daily-archive.mjs"
+    "update:daily-archive": "node scripts/update-daily-archive.mjs",
+    "publish:daily-forecast": "node scripts/publish-daily-forecast.mjs"
   }
 }

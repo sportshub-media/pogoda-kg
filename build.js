@@ -275,6 +275,13 @@ function cityDisplayName(lang, city) {
     return city.name;
 }
 
+// Auto-generated daily forecast posts ("daily-weather-forecast-kyrgyzstan-YYYY-MM-DD").
+// Every post is indexable; daily posts get previous/next-day, month-archive and city
+// links so they read as one linked series rather than isolated pages. Owner's decision
+// (9 Dec 2026): the daily posts stay on the blog and the homepage, next to the archive.
+const DAILY_POST_RE = /^daily-weather-forecast-kyrgyzstan-(\d{4}-\d{2}-\d{2})$/;
+const DAILY_SLUGS = BLOG_POSTS.map(post => post.slug).filter(slug => DAILY_POST_RE.test(slug)).sort();
+const dailyPostSlug = date => `daily-weather-forecast-kyrgyzstan-${date}`;
 const KG_MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
 
 const PAGE_SLUGS = new Set(fs.readdirSync(SRC_DIR).filter(f => f.endsWith('.html') && f !== 'index.html' && f !== '404.html').map(f => f.replace('.html', '')));
@@ -2050,13 +2057,18 @@ function renderDailyExtras(lang) {
         }).join('');
         if (rows) table = `<h2 class="section-title">${t.title}</h2><div class="table-scroll"><table class="forecast-table"><thead><tr>${t.cols.map((c, i) => `<th scope="col"${i === 1 ? ' class="col-region"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
     }
+    const recent = DAILY_SLUGS.slice(-7).reverse().map(slug => {
+        const date = slug.match(DAILY_POST_RE)[1];
+        return `<li><a href="${langUrl(lang, `/blog/${slug}`)}">${dayMonth(lang, date)} ${date.slice(0, 4)}</a></li>`;
+    }).join('');
+    if (recent) table += `<h2 class="section-title">${t.recent}</h2><ul class="recent-daily-list">${recent}</ul>`;
     const months = ARCHIVE_MONTHS.slice().reverse().map(month => `<li><a href="${langUrl(lang, `/daily/${month}`)}">${ARCHIVE_COPY[lang].monthName(month)}</a></li>`).join('');
     return `${table}${months ? `<h2 class="section-title">${ARCHIVE_COPY[lang].listTitle}</h2><p class="section-desc">${ARCHIVE_COPY[lang].listDesc}</p><ul class="recent-daily-list daily-archive-months">${months}</ul>` : ''}`;
 }
 
 // /daily/YYYY-MM: the forecast published each day of the month next to the ERA5
-// reanalysis of the finished day, for the 17 cities. Replaces the dated daily posts,
-// which now 301 here (src/data/daily-archive, scripts/update-daily-archive.mjs).
+// reanalysis of the finished day, for the 17 cities, each day linked to its daily post
+// (src/data/daily-archive, scripts/update-daily-archive.mjs).
 const ARCHIVE_DIR = path.join(SRC_DIR, 'data', 'daily-archive');
 const DAILY_ARCHIVE = fs.existsSync(ARCHIVE_DIR)
     ? Object.fromEntries(fs.readdirSync(ARCHIVE_DIR).filter(f => /^\d{4}-\d{2}\.json$/.test(f)).map(f => {
@@ -2087,7 +2099,7 @@ const ARCHIVE_COPY = {
         days: (n, k) => `${n} ${n === 1 ? 'day' : 'days'} recorded${k < n ? `; actual values so far for ${k} ${k === 1 ? 'day' : 'days'}, and the figures below cover only those` : ''}.`,
         daysTitle: 'Day by day',
         dayBrief: (fc, ac) => `Bishkek: forecast ${fc}${ac ? `, actual ${ac}` : ''}`,
-        prev: 'Previous month', next: 'Next month', back: 'Today’s weather briefing', cities: '7-day forecast by city'
+        prev: 'Previous month', next: 'Next month', back: 'Today’s weather briefing', cities: '7-day forecast by city', post: 'Forecast post for this day →'
     },
     RU: {
         monthName: m => `${MONTH_NAMES.RU[monthIndex(m)]} ${m.slice(0, 4)}`,
@@ -2108,7 +2120,7 @@ const ARCHIVE_COPY = {
         days: (n, k) => `Записано дней: ${n}${k < n ? `; фактические значения пока есть за ${k} ${ruPlural(k, ['день', 'дня', 'дней'])}, и цифры ниже только по ним` : ''}.`,
         daysTitle: 'По дням',
         dayBrief: (fc, ac) => `Бишкек: прогноз ${fc}${ac ? `, факт ${ac}` : ''}`,
-        prev: 'Предыдущий месяц', next: 'Следующий месяц', back: 'Сводка погоды на сегодня', cities: 'Прогноз на 7 дней по городам'
+        prev: 'Предыдущий месяц', next: 'Следующий месяц', back: 'Сводка погоды на сегодня', cities: 'Прогноз на 7 дней по городам', post: 'Пост с прогнозом на этот день →'
     },
     KG: {
         monthName: m => `${m.slice(0, 4)}-жыл, ${KG_MONTHS[monthIndex(m)]}`,
@@ -2129,7 +2141,7 @@ const ARCHIVE_COPY = {
         days: (n, k) => `Жазылган күндөр: ${n}${k < n ? `; чыныгы маанилер азырынча ${k} күн үчүн гана бар, төмөнкү сандар ошол күндөр боюнча` : ''}.`,
         daysTitle: 'Күн сайын',
         dayBrief: (fc, ac) => `Бишкек: божомол ${fc}${ac ? `, факт ${ac}` : ''}`,
-        prev: 'Мурунку ай', next: 'Кийинки ай', back: 'Бүгүнкү аба ырайы сводкасы', cities: 'Шаарлар боюнча 7 күндүк божомол'
+        prev: 'Мурунку ай', next: 'Кийинки ай', back: 'Бүгүнкү аба ырайы сводкасы', cities: 'Шаарлар боюнча 7 күндүк божомол', post: 'Ушул күндүн божомол макаласы →'
     }
 };
 
@@ -2180,7 +2192,7 @@ function renderArchiveMonth(shell, lang, month) {
         }).join('');
         const b = id => (forecast[id] ? pair(forecast[id]) : '');
         const brief = forecast.bishkek ? copy.dayBrief(b('bishkek'), actual.bishkek ? pair(actual.bishkek) : '') : '';
-        return `<details class="archive-day" id="d${date.slice(8)}"${i === 0 ? ' open' : ''}><summary><span class="archive-date">${TOMORROW_VIEW.longDate(date, lang)}</span>${brief ? ` <span class="archive-brief">${brief}</span>` : ''}</summary><div class="table-scroll"><table class="forecast-table archive-table">${head}<tbody>${rows}</tbody></table></div></details>`;
+        return `<details class="archive-day" id="d${date.slice(8)}"${i === 0 ? ' open' : ''}><summary><span class="archive-date">${TOMORROW_VIEW.longDate(date, lang)}</span>${brief ? ` <span class="archive-brief">${brief}</span>` : ''}</summary><div class="table-scroll"><table class="forecast-table archive-table">${head}<tbody>${rows}</tbody></table></div>${DAILY_SLUGS.includes(dailyPostSlug(date)) ? `<p class="archive-post-link"><a href="${langUrl(lang, `/blog/${dailyPostSlug(date)}`)}">${copy.post}</a></p>` : ''}</details>`;
     }).join('\n      ');
 
     const i = ARCHIVE_MONTHS.indexOf(month);
@@ -2320,11 +2332,12 @@ function renderPassesPage(html, lang) {
 // Server-rendered /blog list (mirrors renderBlogPosts() in blog.js) so every post
 // has a crawlable link — 83 of 88 were reachable only through JavaScript (audit C1).
 // /blog: evergreen guides first, then the dated reports (audit R13: guides were
-// lost among 100+ cards). Daily forecasts live in the monthly archive.
+// lost among 100+ cards). Daily forecast posts are reports; the monthly archive keeps
+// each day's forecast next to the actual values.
 const BLOG_SECTIONS_COPY = {
-    EN: { guides: 'Guides: travel and seasonal weather', reports: 'Weather reports and forecasts', archive: url => `Daily forecasts since September 2026 are kept in the <a href="${url}">monthly archive, forecast vs actual</a>.` },
-    RU: { guides: 'Гиды: поездки и сезонная погода', reports: 'Обзоры и прогнозы погоды', archive: url => `Ежедневные прогнозы с сентября 2026 года хранятся в <a href="${url}">архиве по месяцам: прогноз и факт</a>.` },
-    KG: { guides: 'Колдонмолор: саякат жана мезгилдик аба ырайы', reports: 'Аба ырайы боюнча баяндамалар жана божомолдор', archive: url => `2026-жылдын сентябрынан бери күнүмдүк божомолдор <a href="${url}">айлар боюнча архивде (божомол жана факт)</a> сакталат.` }
+    EN: { guides: 'Guides: travel and seasonal weather', reports: 'Weather reports and forecasts', archive: url => `Every day’s forecast is also kept in the <a href="${url}">monthly archive, forecast vs actual</a>.` },
+    RU: { guides: 'Гиды: поездки и сезонная погода', reports: 'Обзоры и прогнозы погоды', archive: url => `Прогноз на каждый день также хранится в <a href="${url}">архиве по месяцам: прогноз и факт</a>.` },
+    KG: { guides: 'Колдонмолор: саякат жана мезгилдик аба ырайы', reports: 'Аба ырайы боюнча баяндамалар жана божомолдор', archive: url => `Ар бир күндүн божомолу <a href="${url}">айлар боюнча архивде (божомол жана факт)</a> да сакталат.` }
 };
 // Reports are paged with real URLs (/blog, /blog/page/2, ...) so the list stays short
 // as articles are added (audit R13: 103 cards on one page). Guides stay on page 1.
@@ -2831,6 +2844,29 @@ function mustReplace(html, pattern, replacement, what, slug) {
     return html.replace(pattern, replacement);
 }
 
+const DAILY_SERIES_COPY = {
+    KG: { heading: 'Башка күндөрдүн божомолу', prev: 'Мурунку күн', next: 'Кийинки күн', today: 'Бүгүнкү аба ырайы сводкасы', month: m => `Божомол жана факт: ${m}`, cities: 'Шаарлар боюнча 7 күндүк божомол' },
+    RU: { heading: 'Прогнозы на другие дни', prev: 'Предыдущий день', next: 'Следующий день', today: 'Сводка погоды на сегодня', month: m => `Прогноз и факт: ${m}`, cities: 'Прогноз на 7 дней по городам' },
+    EN: { heading: 'Forecasts for other days', prev: 'Previous day', next: 'Next day', today: "Today's weather briefing", month: m => `Forecast vs actual: ${m}`, cities: '7-day forecast by city' }
+};
+
+// Previous/next-day links, the month's forecast-vs-actual page, /daily and the 17
+// city pages under every daily post.
+function dailySeriesNav(post, lang) {
+    const i = DAILY_SLUGS.indexOf(post.slug);
+    if (i === -1) return '';
+    const t = DAILY_SERIES_COPY[lang];
+    const dateOf = slug => slug.match(DAILY_POST_RE)[1];
+    const links = [];
+    if (i > 0) links.push(`<li>← ${t.prev}: <a href="${langUrl(lang, `/blog/${DAILY_SLUGS[i - 1]}`)}">${dayMonth(lang, dateOf(DAILY_SLUGS[i - 1]))}</a></li>`);
+    if (i < DAILY_SLUGS.length - 1) links.push(`<li>${t.next} →: <a href="${langUrl(lang, `/blog/${DAILY_SLUGS[i + 1]}`)}">${dayMonth(lang, dateOf(DAILY_SLUGS[i + 1]))}</a></li>`);
+    const month = dateOf(post.slug).slice(0, 7);
+    if (ARCHIVE_MONTHS.includes(month)) links.push(`<li><a href="${langUrl(lang, `/daily/${month}`)}#d${dateOf(post.slug).slice(8)}">${t.month(ARCHIVE_COPY[lang].monthName(month))}</a></li>`);
+    links.push(`<li><a href="${langUrl(lang, '/daily')}">${t.today}</a></li>`);
+    const cities = CITIES.map(city => `<a href="${langUrl(lang, `/${city.id}`)}">${cityDisplayName(lang, city)}</a>`).join(', ');
+    return `<h2>${t.heading}</h2><ul>${links.join('')}</ul><p><strong>${t.cities}:</strong> ${cities}.</p>`;
+}
+
 const BACK_TO_NEWS = { KG: 'Жаңылыктарга кайтуу', RU: 'Назад к новостям', EN: 'Back to News' };
 
 // Each article is published in all three languages from its BLOG_POSTS translations:
@@ -2865,7 +2901,7 @@ function renderArticle(template, post, lang) {
         /(<div class="breadcrumbs-container"[^>]*>\s*<a [^>]*><svg[\s\S]*?<\/svg>)[^<]*(<\/a>\s*<span[^>]*>\/<\/span>\s*<a [^>]*>)[^<]*(<\/a>\s*<span[^>]*>\/<\/span>\s*<span>)[^<]*(<\/span>)/,
         (m, home, news, current, close) => `${home} ${dict.nav_home}${news}${dict.nav_news}${current}${data.title}${close}`, 'breadcrumbs', post.slug);
     html = replaceDivInner(html, '<div class="post-meta"', `\n      <span><svg class="icon"><use href="#icon-user"></use></svg> ${data.author}</span>\n      <span><svg class="icon"><use href="#icon-calendar"></use></svg> ${data.date}</span>\n    `);
-    html = replaceDivInner(html, '<div class="post-content"', `\n      ${data.content}\n    `);
+    html = replaceDivInner(html, '<div class="post-content"', `\n      ${data.content}${dailySeriesNav(post, lang)}\n    `);
 
     html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, open, body, close) => {
         let schema;
@@ -3000,17 +3036,12 @@ const placeRedirects = [
     ...LOCATIONS.flatMap(city => (city.oldIds || []).map(oldId => [oldId, city.id])),
     ...Object.entries(REMOVED_PLACES)
 ].flatMap(([from, to]) => ['', '/ru', '/en'].map(prefix => `${prefix}/${from}  ${prefix}/${to}  301`));
-// The dated daily posts were folded into one page per month (/daily/YYYY-MM).
-const dailyPostRedirects = ARCHIVE_MONTHS.flatMap(month => Object.keys(DAILY_ARCHIVE[month]).filter(date => DAILY_ARCHIVE[month][date].post).sort()
-    .flatMap(date => ['', '/ru', '/en'].map(prefix => `${prefix}/blog/daily-weather-forecast-kyrgyzstan-${date}  ${prefix}/daily/${month}  301`)));
 // Static rules must come before any splat rule: after one, Cloudflare treats every
 // rule as dynamic, and only the first 100 dynamic rules are applied.
 const redirects = `# Clean URLs
 /kg  /  301
 # Renamed or merged places
 ${placeRedirects.join('\n')}
-# Dated daily forecast posts -> monthly forecast vs actual archive
-${dailyPostRedirects.join('\n')}
 # Old /kg/ prefix (splat rules last)
 /kg/*  /:splat  301
 `;

@@ -4,6 +4,2708 @@
 // blog.js's own DOMContentLoaded listener.
 
 export const BLOG_POSTS = [
+  // AUTO_DAILY_FORECASTS_START — maintained by scripts/publish-daily-forecast.mjs.
+  {
+    "id": "daily-forecast-2026-12-09",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-12-09",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 9 Dec 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 9 Dec 2026",
+        "seoDesc": "Kyrgyzstan weather on 9 December 2026 for 17 cities. Warmest: Jalal-Abad +10°C; coldest night: Karakol -12°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "9 December 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 9 December 2026. Warmest: Jalal-Abad +10°C; coldest night: Karakol -12°C.",
+        "content": "<p>Weather across Kyrgyzstan on 9 December 2026: forecast highs, lows, rain chances and wind for Kyrgyzstan’s 17 main cities. Figures come from the Open-Meteo forecast collected at 18:17 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/jalal-abad\">Jalal-Abad</a>, up to +10°C.</li><li>Coldest night: <a href=\"/karakol\">Karakol</a>, down to -12°C.</li><li>No city has more than a 5% chance of rain or snow, so it should be a mostly dry day.</li><li>Strongest wind: <a href=\"/tokmok\">Tokmok</a>, up to 16 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 4°C, 2° warmer than yesterday (2°C). The biggest change is in <a href=\"/tokmok\">Tokmok</a>: 0°C yesterday, +6°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+1°C / -10°C</td><td>0%</td><td>6 km/h</td><td>fog</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+8°C / -1°C</td><td>0%</td><td>7 km/h</td><td>overcast</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+10°C / -3°C</td><td>0%</td><td>8 km/h</td><td>fog</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>-5°C / -12°C</td><td>0%</td><td>4 km/h</td><td>partly cloudy</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+6°C / -5°C</td><td>0%</td><td>16 km/h</td><td>partly cloudy</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+9°C / -2°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>0°C / -10°C</td><td>0%</td><td>7 km/h</td><td>fog</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+2°C / -5°C</td><td>0%</td><td>7 km/h</td><td>fog</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+2°C / -8°C</td><td>0%</td><td>9 km/h</td><td>overcast</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+5°C / -1°C</td><td>2%</td><td>10 km/h</td><td>overcast</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+7°C / -1°C</td><td>3%</td><td>7 km/h</td><td>overcast</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>0°C / -5°C</td><td>0%</td><td>4 km/h</td><td>fog</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+2°C / -11°C</td><td>0%</td><td>13 km/h</td><td>fog</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+5°C / -4°C</td><td>0%</td><td>12 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+7°C / 0°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+6°C / +1°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+7°C / -3°C</td><td>5%</td><td>6 km/h</td><td>fog</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 6°C tomorrow and 3°C the day after. Bishkek tomorrow: +7°C / -4°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 9 дек 2026",
+        "seoTitle": "Погода в Кыргызстане: 9 дек 2026",
+        "seoDesc": "Погода в Кыргызстане на 9 декабря 2026 г. по 17 городам. Теплее всего: Джалал-Абад +10°C; самая холодная ночь: Каракол -12°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "9 декабря 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 9 декабря 2026 г. Теплее всего: Джалал-Абад +10°C; самая холодная ночь: Каракол -12°C.",
+        "content": "<p>Погода в Кыргызстане на 9 декабря 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для 17 основных городов Кыргызстана. Данные — прогноз Open-Meteo, полученный в 18:17 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/jalal-abad\">Джалал-Абад</a>: до +10°C.</li><li>Самая холодная ночь — <a href=\"/karakol\">Каракол</a>: до -12°C.</li><li>Ни в одном городе вероятность осадков не превышает 5% — день в основном сухой.</li><li>Самый сильный ветер — <a href=\"/tokmok\">Токмок</a>: до 5 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 4°C, на 2° теплее, чем вчера (2°C). Сильнее всего изменилась погода — <a href=\"/tokmok\">Токмок</a>: вчера 0°C, сегодня +6°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+1°C / -10°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+8°C / -1°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+10°C / -3°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>-5°C / -12°C</td><td>0%</td><td>1 м/с</td><td>переменная облачность</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+6°C / -5°C</td><td>0%</td><td>5 м/с</td><td>переменная облачность</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+9°C / -2°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>0°C / -10°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+2°C / -5°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+2°C / -8°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+5°C / -1°C</td><td>2%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+7°C / -1°C</td><td>3%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>0°C / -5°C</td><td>0%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+2°C / -11°C</td><td>0%</td><td>4 м/с</td><td>туман</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+5°C / -4°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+7°C / 0°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+6°C / +1°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+7°C / -3°C</td><td>5%</td><td>2 м/с</td><td>туман</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 6°C завтра и 3°C послезавтра. Бишкек завтра: +7°C / -4°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 9 дек 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 9 дек 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (9-декабрь, 2026-ж.), 17 шаар. Эң жылуу: Жалал-Абад +10°C; эң суук түн: Каракол -12°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "9-декабрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (9-декабрь, 2026-ж.). Эң жылуу: Жалал-Абад +10°C; эң суук түн: Каракол -12°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (9-декабрь, 2026-ж.): 17 негизги шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Open-Meteo божомолуна негизделет (Бишкек убактысы менен саат 18:17 абалы боюнча) жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/jalal-abad\">Жалал-Абад</a>: +10°C.</li><li>Түнкүсүн эң суук — <a href=\"/karakol\">Каракол</a>: -12°C.</li><li>Бир да шаарда жаан-чачын ыктымалдыгы 5% ашпайт — күн негизинен кургак.</li><li>Шамал эң катуу — <a href=\"/tokmok\">Токмок</a>: 5 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 4°C, кечээкиден 2° жылуу (2°C). Эң чоң өзгөрүү — <a href=\"/tokmok\">Токмок</a>: кечээ 0°C, бүгүн +6°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+1°C / -10°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+8°C / -1°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+10°C / -3°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>-5°C / -12°C</td><td>0%</td><td>1 м/с</td><td>ала булуттуу</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+6°C / -5°C</td><td>0%</td><td>5 м/с</td><td>ала булуттуу</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+9°C / -2°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>0°C / -10°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+2°C / -5°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+2°C / -8°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+5°C / -1°C</td><td>2%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+7°C / -1°C</td><td>3%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>0°C / -5°C</td><td>0%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+2°C / -11°C</td><td>0%</td><td>4 м/с</td><td>туман</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+5°C / -4°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+7°C / 0°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+6°C / +1°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+7°C / -3°C</td><td>5%</td><td>2 м/с</td><td>туман</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 6°C, бүрсүгүнү 3°C. Бишкекте эртең: +7°C / -4°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-12-07",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-12-07",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 7 Dec 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 7 Dec 2026",
+        "seoDesc": "Kyrgyzstan weather on 7 December 2026 for 17 cities. Warmest: Jalal-Abad +7°C; coldest night: Karakol -10°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "7 December 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 7 December 2026. Warmest: Jalal-Abad +7°C; coldest night: Karakol -10°C.",
+        "content": "<p>Weather across Kyrgyzstan on 7 December 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/jalal-abad\">Jalal-Abad</a>, up to +7°C.</li><li>Coldest night: <a href=\"/karakol\">Karakol</a>, down to -10°C.</li><li>Highest chance of rain or snow: <a href=\"/karakol\">Karakol</a> (100%). 8 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/osh\">Osh</a>, up to 10 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 2°C, 1° warmer than yesterday (1°C). The biggest change is in <a href=\"/jalal-abad\">Jalal-Abad</a>: +3°C yesterday, +7°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+1°C / -6°C</td><td>90%</td><td>8 km/h</td><td>snow</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+6°C / +1°C</td><td>76%</td><td>10 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+7°C / -1°C</td><td>79% (1.7 mm)</td><td>10 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>-4°C / -10°C</td><td>100% (16.9 mm)</td><td>8 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+1°C / -6°C</td><td>55% (1.7 mm)</td><td>8 km/h</td><td>snow</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+5°C / -2°C</td><td>96%</td><td>5 km/h</td><td>snow</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>0°C / -6°C</td><td>27%</td><td>10 km/h</td><td>overcast</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+2°C / -5°C</td><td>44%</td><td>9 km/h</td><td>overcast</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>-1°C / -5°C</td><td>86% (1.3 mm)</td><td>8 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>-1°C / -7°C</td><td>0%</td><td>9 km/h</td><td>fog</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+5°C / 0°C</td><td>27%</td><td>9 km/h</td><td>fog</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>-1°C / -6°C</td><td>57% (1.2 mm)</td><td>5 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+1°C / -7°C</td><td>45%</td><td>10 km/h</td><td>snow</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>0°C / -7°C</td><td>47%</td><td>7 km/h</td><td>snow</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+6°C / +1°C</td><td>12%</td><td>8 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+5°C / +3°C</td><td>31%</td><td>6 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+4°C / -4°C</td><td>18%</td><td>8 km/h</td><td>fog</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 2°C tomorrow and 4°C the day after. Bishkek tomorrow: -2°C / -8°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 7 дек 2026",
+        "seoTitle": "Погода в Кыргызстане: 7 дек 2026",
+        "seoDesc": "Погода в Кыргызстане на 7 декабря 2026 г. по 17 городам. Теплее всего: Джалал-Абад +7°C; самая холодная ночь: Каракол -10°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "7 декабря 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 7 декабря 2026 г. Теплее всего: Джалал-Абад +7°C; самая холодная ночь: Каракол -10°C.",
+        "content": "<p>Погода в Кыргызстане на 7 декабря 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/jalal-abad\">Джалал-Абад</a>: до +7°C.</li><li>Самая холодная ночь — <a href=\"/karakol\">Каракол</a>: до -10°C.</li><li>Наибольшая вероятность осадков — <a href=\"/karakol\">Каракол</a> (100%). Вероятность 50% и выше — в 8 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/osh\">Ош</a>: до 3 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 2°C, на 1° теплее, чем вчера (1°C). Сильнее всего изменилась погода — <a href=\"/jalal-abad\">Джалал-Абад</a>: вчера +3°C, сегодня +7°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+1°C / -6°C</td><td>90%</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+6°C / +1°C</td><td>76%</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+7°C / -1°C</td><td>79% (1,7 мм)</td><td>3 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>-4°C / -10°C</td><td>100% (16,9 мм)</td><td>2 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+1°C / -6°C</td><td>55% (1,7 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+5°C / -2°C</td><td>96%</td><td>1 м/с</td><td>снег</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>0°C / -6°C</td><td>27%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+2°C / -5°C</td><td>44%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>-1°C / -5°C</td><td>86% (1,3 мм)</td><td>2 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>-1°C / -7°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+5°C / 0°C</td><td>27%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>-1°C / -6°C</td><td>57% (1,2 мм)</td><td>1 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+1°C / -7°C</td><td>45%</td><td>3 м/с</td><td>снег</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>0°C / -7°C</td><td>47%</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+6°C / +1°C</td><td>12%</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+5°C / +3°C</td><td>31%</td><td>2 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+4°C / -4°C</td><td>18%</td><td>2 м/с</td><td>туман</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 2°C завтра и 4°C послезавтра. Бишкек завтра: -2°C / -8°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 7 дек 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 7 дек 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (7-декабрь, 2026-ж.), 17 шаар. Эң жылуу: Жалал-Абад +7°C; эң суук түн: Каракол -10°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "7-декабрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (7-декабрь, 2026-ж.). Эң жылуу: Жалал-Абад +7°C; эң суук түн: Каракол -10°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (7-декабрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/jalal-abad\">Жалал-Абад</a>: +7°C.</li><li>Түнкүсүн эң суук — <a href=\"/karakol\">Каракол</a>: -10°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/karakol\">Каракол</a> (100%). 17 шаардын 8 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/osh\">Ош</a>: 3 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 2°C, кечээкиден 1° жылуу (1°C). Эң чоң өзгөрүү — <a href=\"/jalal-abad\">Жалал-Абад</a>: кечээ +3°C, бүгүн +7°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+1°C / -6°C</td><td>90%</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+6°C / +1°C</td><td>76%</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+7°C / -1°C</td><td>79% (1,7 мм)</td><td>3 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>-4°C / -10°C</td><td>100% (16,9 мм)</td><td>2 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+1°C / -6°C</td><td>55% (1,7 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+5°C / -2°C</td><td>96%</td><td>1 м/с</td><td>кар</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>0°C / -6°C</td><td>27%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+2°C / -5°C</td><td>44%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>-1°C / -5°C</td><td>86% (1,3 мм)</td><td>2 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>-1°C / -7°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+5°C / 0°C</td><td>27%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>-1°C / -6°C</td><td>57% (1,2 мм)</td><td>1 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+1°C / -7°C</td><td>45%</td><td>3 м/с</td><td>кар</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>0°C / -7°C</td><td>47%</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+6°C / +1°C</td><td>12%</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+5°C / +3°C</td><td>31%</td><td>2 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+4°C / -4°C</td><td>18%</td><td>2 м/с</td><td>туман</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 2°C, бүрсүгүнү 4°C. Бишкекте эртең: -2°C / -8°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-12-06",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-12-06",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 6 Dec 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 6 Dec 2026",
+        "seoDesc": "Kyrgyzstan weather on 6 December 2026 for 17 cities. Warmest: Batken +5°C; coldest night: Karakol -9°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "6 December 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 6 December 2026. Warmest: Batken +5°C; coldest night: Karakol -9°C.",
+        "content": "<p>Weather across Kyrgyzstan on 6 December 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/batken\">Batken</a>, up to +5°C.</li><li>Coldest night: <a href=\"/karakol\">Karakol</a>, down to -9°C.</li><li>Highest chance of rain or snow: <a href=\"/osh\">Osh</a> (100%). 15 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/balykchy\">Balykchy</a>, up to 11 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 1°C, about the same as yesterday (1°C). The biggest change is in <a href=\"/bishkek\">Bishkek</a>: -3°C yesterday, 0°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>0°C / -4°C</td><td>96% (3.6 mm)</td><td>7 km/h</td><td>snow</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+3°C / +1°C</td><td>100% (2.5 mm)</td><td>4 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+3°C / 0°C</td><td>100% (5.4 mm)</td><td>7 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>-2°C / -9°C</td><td>100% (6.9 mm)</td><td>9 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+1°C / -4°C</td><td>96% (2.4 mm)</td><td>6 km/h</td><td>snow</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+2°C / 0°C</td><td>100% (4.4 mm)</td><td>3 km/h</td><td>snow</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>0°C / -3°C</td><td>82% (0.9 mm)</td><td>9 km/h</td><td>snow</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+1°C / -4°C</td><td>100%</td><td>11 km/h</td><td>fog</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>0°C / -3°C</td><td>65% (0.6 mm)</td><td>7 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>-4°C / -7°C</td><td>0%</td><td>6 km/h</td><td>fog</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+5°C / 0°C</td><td>51%</td><td>8 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+1°C / -5°C</td><td>86% (10.6 mm)</td><td>5 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>0°C / -5°C</td><td>100% (1.5 mm)</td><td>8 km/h</td><td>snow</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>0°C / -5°C</td><td>98% (0.9 mm)</td><td>5 km/h</td><td>snow</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+4°C / +1°C</td><td>86%</td><td>6 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+5°C / +3°C</td><td>100%</td><td>4 km/h</td><td>fog</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+2°C / -2°C</td><td>22% (0.9 mm)</td><td>7 km/h</td><td>snow</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 2°C tomorrow and 2°C the day after. Bishkek tomorrow: 0°C / -6°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 6 дек 2026",
+        "seoTitle": "Погода в Кыргызстане: 6 дек 2026",
+        "seoDesc": "Погода в Кыргызстане на 6 декабря 2026 г. по 17 городам. Теплее всего: Баткен +5°C; самая холодная ночь: Каракол -9°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "6 декабря 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 6 декабря 2026 г. Теплее всего: Баткен +5°C; самая холодная ночь: Каракол -9°C.",
+        "content": "<p>Погода в Кыргызстане на 6 декабря 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/batken\">Баткен</a>: до +5°C.</li><li>Самая холодная ночь — <a href=\"/karakol\">Каракол</a>: до -9°C.</li><li>Наибольшая вероятность осадков — <a href=\"/osh\">Ош</a> (100%). Вероятность 50% и выше — в 15 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/balykchy\">Балыкчы</a>: до 3 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 1°C, почти как вчера (1°C). Сильнее всего изменилась погода — <a href=\"/bishkek\">Бишкек</a>: вчера -3°C, сегодня 0°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>0°C / -4°C</td><td>96% (3,6 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+3°C / +1°C</td><td>100% (2,5 мм)</td><td>1 м/с</td><td>морось</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+3°C / 0°C</td><td>100% (5,4 мм)</td><td>2 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>-2°C / -9°C</td><td>100% (6,9 мм)</td><td>3 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+1°C / -4°C</td><td>96% (2,4 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+2°C / 0°C</td><td>100% (4,4 мм)</td><td>1 м/с</td><td>снег</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>0°C / -3°C</td><td>82% (0,9 мм)</td><td>3 м/с</td><td>снег</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+1°C / -4°C</td><td>100%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>0°C / -3°C</td><td>65% (0,6 мм)</td><td>2 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>-4°C / -7°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+5°C / 0°C</td><td>51%</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+1°C / -5°C</td><td>86% (10,6 мм)</td><td>1 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>0°C / -5°C</td><td>100% (1,5 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>0°C / -5°C</td><td>98% (0,9 мм)</td><td>1 м/с</td><td>снег</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+4°C / +1°C</td><td>86%</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+5°C / +3°C</td><td>100%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+2°C / -2°C</td><td>22% (0,9 мм)</td><td>2 м/с</td><td>снег</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 2°C завтра и 2°C послезавтра. Бишкек завтра: 0°C / -6°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 6 дек 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 6 дек 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (6-декабрь, 2026-ж.), 17 шаар. Эң жылуу: Баткен +5°C; эң суук түн: Каракол -9°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "6-декабрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (6-декабрь, 2026-ж.). Эң жылуу: Баткен +5°C; эң суук түн: Каракол -9°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (6-декабрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/batken\">Баткен</a>: +5°C.</li><li>Түнкүсүн эң суук — <a href=\"/karakol\">Каракол</a>: -9°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/osh\">Ош</a> (100%). 17 шаардын 15 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/balykchy\">Балыкчы</a>: 3 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 1°C, кечээкидей эле (1°C). Эң чоң өзгөрүү — <a href=\"/bishkek\">Бишкек</a>: кечээ -3°C, бүгүн 0°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>0°C / -4°C</td><td>96% (3,6 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+3°C / +1°C</td><td>100% (2,5 мм)</td><td>1 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+3°C / 0°C</td><td>100% (5,4 мм)</td><td>2 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>-2°C / -9°C</td><td>100% (6,9 мм)</td><td>3 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+1°C / -4°C</td><td>96% (2,4 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+2°C / 0°C</td><td>100% (4,4 мм)</td><td>1 м/с</td><td>кар</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>0°C / -3°C</td><td>82% (0,9 мм)</td><td>3 м/с</td><td>кар</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+1°C / -4°C</td><td>100%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>0°C / -3°C</td><td>65% (0,6 мм)</td><td>2 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>-4°C / -7°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+5°C / 0°C</td><td>51%</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+1°C / -5°C</td><td>86% (10,6 мм)</td><td>1 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>0°C / -5°C</td><td>100% (1,5 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>0°C / -5°C</td><td>98% (0,9 мм)</td><td>1 м/с</td><td>кар</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+4°C / +1°C</td><td>86%</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+5°C / +3°C</td><td>100%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+2°C / -2°C</td><td>22% (0,9 мм)</td><td>2 м/с</td><td>кар</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 2°C, бүрсүгүнү 2°C. Бишкекте эртең: 0°C / -6°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-12-05",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-12-05",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 5 Dec 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 5 Dec 2026",
+        "seoDesc": "Kyrgyzstan weather on 5 December 2026 for 17 cities. Warmest: Toktogul +5°C; coldest night: Kara-Balta -8°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "5 December 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 5 December 2026. Warmest: Toktogul +5°C; coldest night: Kara-Balta -8°C.",
+        "content": "<p>Weather across Kyrgyzstan on 5 December 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/toktogul\">Toktogul</a>, up to +5°C.</li><li>Coldest night: <a href=\"/kara-balta\">Kara-Balta</a>, down to -8°C.</li><li>Highest chance of rain or snow: <a href=\"/bishkek\">Bishkek</a> (100%). 16 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/balykchy\">Balykchy</a>, up to 13 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 1°C, 1° cooler than yesterday (2°C). The biggest change is in <a href=\"/jalal-abad\">Jalal-Abad</a>: +6°C yesterday, +1°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>-3°C / -6°C</td><td>100% (3.1 mm)</td><td>5 km/h</td><td>snow</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+2°C / +1°C</td><td>100% (5.9 mm)</td><td>11 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+1°C / 0°C</td><td>100% (11.5 mm)</td><td>5 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>0°C / -3°C</td><td>100% (10.9 mm)</td><td>10 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+1°C / -4°C</td><td>97% (3.7 mm)</td><td>8 km/h</td><td>snow</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+1°C / 0°C</td><td>100% (9.6 mm)</td><td>4 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>-3°C / -8°C</td><td>100% (3.1 mm)</td><td>4 km/h</td><td>snow</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+3°C / -2°C</td><td>99%</td><td>13 km/h</td><td>snow</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+2°C / -2°C</td><td>11%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>-2°C / -6°C</td><td>100% (2.6 mm)</td><td>5 km/h</td><td>snow</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+2°C / -1°C</td><td>100% (2 mm)</td><td>7 km/h</td><td>snow</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+2°C / 0°C</td><td>100% (24.8 mm)</td><td>7 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>-3°C / -6°C</td><td>98% (3.1 mm)</td><td>7 km/h</td><td>snow</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>0°C / -3°C</td><td>98% (2.1 mm)</td><td>9 km/h</td><td>snow</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+2°C / 0°C</td><td>88% (2.3 mm)</td><td>5 km/h</td><td>snow</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+5°C / +4°C</td><td>100% (1.6 mm)</td><td>6 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+1°C / -1°C</td><td>100% (2.8 mm)</td><td>13 km/h</td><td>snow showers</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 1°C tomorrow and 2°C the day after. Bishkek tomorrow: -1°C / -4°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 5 дек 2026",
+        "seoTitle": "Погода в Кыргызстане: 5 дек 2026",
+        "seoDesc": "Погода в Кыргызстане на 5 декабря 2026 г. по 17 городам. Теплее всего: Токтогул +5°C; самая холодная ночь: Кара-Балта -8°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "5 декабря 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 5 декабря 2026 г. Теплее всего: Токтогул +5°C; самая холодная ночь: Кара-Балта -8°C.",
+        "content": "<p>Погода в Кыргызстане на 5 декабря 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/toktogul\">Токтогул</a>: до +5°C.</li><li>Самая холодная ночь — <a href=\"/kara-balta\">Кара-Балта</a>: до -8°C.</li><li>Наибольшая вероятность осадков — <a href=\"/bishkek\">Бишкек</a> (100%). Вероятность 50% и выше — в 16 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/balykchy\">Балыкчы</a>: до 4 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 1°C, на 1° холоднее, чем вчера (2°C). Сильнее всего изменилась погода — <a href=\"/jalal-abad\">Джалал-Абад</a>: вчера +6°C, сегодня +1°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>-3°C / -6°C</td><td>100% (3,1 мм)</td><td>1 м/с</td><td>снег</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+2°C / +1°C</td><td>100% (5,9 мм)</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+1°C / 0°C</td><td>100% (11,5 мм)</td><td>1 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>0°C / -3°C</td><td>100% (10,9 мм)</td><td>3 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+1°C / -4°C</td><td>97% (3,7 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+1°C / 0°C</td><td>100% (9,6 мм)</td><td>1 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>-3°C / -8°C</td><td>100% (3,1 мм)</td><td>1 м/с</td><td>снег</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+3°C / -2°C</td><td>99%</td><td>4 м/с</td><td>снег</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+2°C / -2°C</td><td>11%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>-2°C / -6°C</td><td>100% (2,6 мм)</td><td>1 м/с</td><td>снег</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+2°C / -1°C</td><td>100% (2 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+2°C / 0°C</td><td>100% (24,8 мм)</td><td>2 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>-3°C / -6°C</td><td>98% (3,1 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>0°C / -3°C</td><td>98% (2,1 мм)</td><td>3 м/с</td><td>снег</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+2°C / 0°C</td><td>88% (2,3 мм)</td><td>1 м/с</td><td>снег</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+5°C / +4°C</td><td>100% (1,6 мм)</td><td>2 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+1°C / -1°C</td><td>100% (2,8 мм)</td><td>4 м/с</td><td>снегопад</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 1°C завтра и 2°C послезавтра. Бишкек завтра: -1°C / -4°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 5 дек 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 5 дек 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (5-декабрь, 2026-ж.), 17 шаар. Эң жылуу: Токтогул +5°C; эң суук түн: Кара-Балта -8°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "5-декабрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (5-декабрь, 2026-ж.). Эң жылуу: Токтогул +5°C; эң суук түн: Кара-Балта -8°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (5-декабрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/toktogul\">Токтогул</a>: +5°C.</li><li>Түнкүсүн эң суук — <a href=\"/kara-balta\">Кара-Балта</a>: -8°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/bishkek\">Бишкек</a> (100%). 17 шаардын 16 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/balykchy\">Балыкчы</a>: 4 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 1°C, кечээкиден 1° суук (2°C). Эң чоң өзгөрүү — <a href=\"/jalal-abad\">Жалал-Абад</a>: кечээ +6°C, бүгүн +1°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>-3°C / -6°C</td><td>100% (3,1 мм)</td><td>1 м/с</td><td>кар</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+2°C / +1°C</td><td>100% (5,9 мм)</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+1°C / 0°C</td><td>100% (11,5 мм)</td><td>1 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>0°C / -3°C</td><td>100% (10,9 мм)</td><td>3 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+1°C / -4°C</td><td>97% (3,7 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+1°C / 0°C</td><td>100% (9,6 мм)</td><td>1 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>-3°C / -8°C</td><td>100% (3,1 мм)</td><td>1 м/с</td><td>кар</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+3°C / -2°C</td><td>99%</td><td>4 м/с</td><td>кар</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+2°C / -2°C</td><td>11%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>-2°C / -6°C</td><td>100% (2,6 мм)</td><td>1 м/с</td><td>кар</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+2°C / -1°C</td><td>100% (2 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+2°C / 0°C</td><td>100% (24,8 мм)</td><td>2 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>-3°C / -6°C</td><td>98% (3,1 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>0°C / -3°C</td><td>98% (2,1 мм)</td><td>3 м/с</td><td>кар</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+2°C / 0°C</td><td>88% (2,3 мм)</td><td>1 м/с</td><td>кар</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+5°C / +4°C</td><td>100% (1,6 мм)</td><td>2 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+1°C / -1°C</td><td>100% (2,8 мм)</td><td>4 м/с</td><td>кар жаайт</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 1°C, бүрсүгүнү 2°C. Бишкекте эртең: -1°C / -4°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-12-04",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-12-04",
+    "image": "/assets/images/generated/bishkek-chuy-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 4 Dec 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 4 Dec 2026",
+        "seoDesc": "Kyrgyzstan weather on 4 December 2026 for 17 cities. Warmest: Toktogul +7°C; coldest night: Kara-Balta -6°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "4 December 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 4 December 2026. Warmest: Toktogul +7°C; coldest night: Kara-Balta -6°C.",
+        "content": "<p>Weather across Kyrgyzstan on 4 December 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/toktogul\">Toktogul</a>, up to +7°C.</li><li>Coldest night: <a href=\"/kara-balta\">Kara-Balta</a>, down to -6°C.</li><li>Highest chance of rain or snow: <a href=\"/bishkek\">Bishkek</a> (100%). 17 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/uzgen\">Uzgen</a>, up to 14 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 2°C, 4° cooler than yesterday (6°C). The biggest change is in <a href=\"/razzakov\">Razzakov</a>: +8°C yesterday, +2°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>-2°C / -4°C</td><td>100% (5.5 mm)</td><td>11 km/h</td><td>snow</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+5°C / +1°C</td><td>100% (4.1 mm)</td><td>12 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+6°C / +1°C</td><td>100% (9.5 mm)</td><td>10 km/h</td><td>snow</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+2°C / -3°C</td><td>100% (5.9 mm)</td><td>11 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>0°C / -5°C</td><td>100% (6.1 mm)</td><td>8 km/h</td><td>snow</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+6°C / +1°C</td><td>100% (4.5 mm)</td><td>14 km/h</td><td>snow</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>-2°C / -6°C</td><td>100% (5.1 mm)</td><td>7 km/h</td><td>snow</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+2°C / -2°C</td><td>100% (2.9 mm)</td><td>13 km/h</td><td>snow</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+4°C / -1°C</td><td>83% (1.2 mm)</td><td>12 km/h</td><td>snow</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>-2°C / -5°C</td><td>100% (9.1 mm)</td><td>7 km/h</td><td>snow</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+4°C / +1°C</td><td>100% (1.4 mm)</td><td>10 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+5°C / +1°C</td><td>100% (14.1 mm)</td><td>10 km/h</td><td>showers</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>-3°C / -4°C</td><td>100% (5.4 mm)</td><td>7 km/h</td><td>snow</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>-1°C / -4°C</td><td>100% (5.4 mm)</td><td>7 km/h</td><td>snow</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+5°C / +1°C</td><td>94% (1.7 mm)</td><td>13 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+7°C / +5°C</td><td>100% (11 mm)</td><td>6 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+2°C / -3°C</td><td>100% (5 mm)</td><td>11 km/h</td><td>snow</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 1°C tomorrow and 1°C the day after. Bishkek tomorrow: -2°C / -4°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 4 дек 2026",
+        "seoTitle": "Погода в Кыргызстане: 4 дек 2026",
+        "seoDesc": "Погода в Кыргызстане на 4 декабря 2026 г. по 17 городам. Теплее всего: Токтогул +7°C; самая холодная ночь: Кара-Балта -6°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "4 декабря 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 4 декабря 2026 г. Теплее всего: Токтогул +7°C; самая холодная ночь: Кара-Балта -6°C.",
+        "content": "<p>Погода в Кыргызстане на 4 декабря 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/toktogul\">Токтогул</a>: до +7°C.</li><li>Самая холодная ночь — <a href=\"/kara-balta\">Кара-Балта</a>: до -6°C.</li><li>Наибольшая вероятность осадков — <a href=\"/bishkek\">Бишкек</a> (100%). Вероятность 50% и выше — в 17 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/uzgen\">Узген</a>: до 4 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 2°C, на 4° холоднее, чем вчера (6°C). Сильнее всего изменилась погода — <a href=\"/razzakov\">Раззаков</a>: вчера +8°C, сегодня +2°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>-2°C / -4°C</td><td>100% (5,5 мм)</td><td>3 м/с</td><td>снег</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+5°C / +1°C</td><td>100% (4,1 мм)</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+6°C / +1°C</td><td>100% (9,5 мм)</td><td>3 м/с</td><td>снег</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+2°C / -3°C</td><td>100% (5,9 мм)</td><td>3 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>0°C / -5°C</td><td>100% (6,1 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+6°C / +1°C</td><td>100% (4,5 мм)</td><td>4 м/с</td><td>снег</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>-2°C / -6°C</td><td>100% (5,1 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+2°C / -2°C</td><td>100% (2,9 мм)</td><td>4 м/с</td><td>снег</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+4°C / -1°C</td><td>83% (1,2 мм)</td><td>3 м/с</td><td>снег</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>-2°C / -5°C</td><td>100% (9,1 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+4°C / +1°C</td><td>100% (1,4 мм)</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+5°C / +1°C</td><td>100% (14,1 мм)</td><td>3 м/с</td><td>ливни</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>-3°C / -4°C</td><td>100% (5,4 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>-1°C / -4°C</td><td>100% (5,4 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+5°C / +1°C</td><td>94% (1,7 мм)</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+7°C / +5°C</td><td>100% (11 мм)</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+2°C / -3°C</td><td>100% (5 мм)</td><td>3 м/с</td><td>снег</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 1°C завтра и 1°C послезавтра. Бишкек завтра: -2°C / -4°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 4 дек 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 4 дек 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (4-декабрь, 2026-ж.), 17 шаар. Эң жылуу: Токтогул +7°C; эң суук түн: Кара-Балта -6°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "4-декабрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (4-декабрь, 2026-ж.). Эң жылуу: Токтогул +7°C; эң суук түн: Кара-Балта -6°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (4-декабрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/toktogul\">Токтогул</a>: +7°C.</li><li>Түнкүсүн эң суук — <a href=\"/kara-balta\">Кара-Балта</a>: -6°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/bishkek\">Бишкек</a> (100%). 17 шаардын 17 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/uzgen\">Өзгөн</a>: 4 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 2°C, кечээкиден 4° суук (6°C). Эң чоң өзгөрүү — <a href=\"/razzakov\">Раззаков</a>: кечээ +8°C, бүгүн +2°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>-2°C / -4°C</td><td>100% (5,5 мм)</td><td>3 м/с</td><td>кар</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+5°C / +1°C</td><td>100% (4,1 мм)</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+6°C / +1°C</td><td>100% (9,5 мм)</td><td>3 м/с</td><td>кар</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+2°C / -3°C</td><td>100% (5,9 мм)</td><td>3 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>0°C / -5°C</td><td>100% (6,1 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+6°C / +1°C</td><td>100% (4,5 мм)</td><td>4 м/с</td><td>кар</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>-2°C / -6°C</td><td>100% (5,1 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+2°C / -2°C</td><td>100% (2,9 мм)</td><td>4 м/с</td><td>кар</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+4°C / -1°C</td><td>83% (1,2 мм)</td><td>3 м/с</td><td>кар</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>-2°C / -5°C</td><td>100% (9,1 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+4°C / +1°C</td><td>100% (1,4 мм)</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+5°C / +1°C</td><td>100% (14,1 мм)</td><td>3 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>-3°C / -4°C</td><td>100% (5,4 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>-1°C / -4°C</td><td>100% (5,4 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+5°C / +1°C</td><td>94% (1,7 мм)</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+7°C / +5°C</td><td>100% (11 мм)</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+2°C / -3°C</td><td>100% (5 мм)</td><td>3 м/с</td><td>кар</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 1°C, бүрсүгүнү 1°C. Бишкекте эртең: -2°C / -4°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-12-03",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-12-03",
+    "image": "/assets/images/generated/daily-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 3 Dec 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 3 Dec 2026",
+        "seoDesc": "Kyrgyzstan weather on 3 December 2026 for 17 cities. Warmest: Batken +9°C; coldest night: Bishkek -3°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "3 December 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 3 December 2026. Warmest: Batken +9°C; coldest night: Bishkek -3°C.",
+        "content": "<p>Weather across Kyrgyzstan on 3 December 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/batken\">Batken</a>, up to +9°C.</li><li>Coldest night: <a href=\"/bishkek\">Bishkek</a>, down to -3°C.</li><li>Highest chance of rain or snow: <a href=\"/bishkek\">Bishkek</a> (100%). 15 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/batken\">Batken</a>, up to 20 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 6°C, 5° cooler than yesterday (11°C). The biggest change is in <a href=\"/jalal-abad\">Jalal-Abad</a>: +18°C yesterday, +8°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+2°C / -3°C</td><td>100% (4.3 mm)</td><td>19 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+8°C / +6°C</td><td>100% (4.7 mm)</td><td>9 km/h</td><td>showers</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+8°C / +6°C</td><td>100% (20.2 mm)</td><td>8 km/h</td><td>showers</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+4°C / -2°C</td><td>96% (8.5 mm)</td><td>5 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+3°C / 0°C</td><td>100% (7.3 mm)</td><td>15 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+8°C / +5°C</td><td>100% (10.8 mm)</td><td>11 km/h</td><td>showers</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+1°C / -2°C</td><td>100% (4.9 mm)</td><td>13 km/h</td><td>snow</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+7°C / -2°C</td><td>18% (0.6 mm)</td><td>16 km/h</td><td>snow</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+5°C / -1°C</td><td>59% (0.6 mm)</td><td>7 km/h</td><td>snow</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+2°C / -3°C</td><td>100% (3.4 mm)</td><td>12 km/h</td><td>snow</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+9°C / +5°C</td><td>18%</td><td>20 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+7°C / +2°C</td><td>100% (10.5 mm)</td><td>7 km/h</td><td>showers</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+2°C / -3°C</td><td>100% (4.2 mm)</td><td>15 km/h</td><td>snow</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+3°C / -1°C</td><td>100% (5.2 mm)</td><td>14 km/h</td><td>snow</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+9°C / +5°C</td><td>93% (0.5 mm)</td><td>8 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+8°C / +6°C</td><td>100% (10.1 mm)</td><td>7 km/h</td><td>showers</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+8°C / +1°C</td><td>100% (1.7 mm)</td><td>10 km/h</td><td>drizzle</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 3°C tomorrow and 1°C the day after. Bishkek tomorrow: -1°C / -4°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 3 дек 2026",
+        "seoTitle": "Погода в Кыргызстане: 3 дек 2026",
+        "seoDesc": "Погода в Кыргызстане на 3 декабря 2026 г. по 17 городам. Теплее всего: Баткен +9°C; самая холодная ночь: Бишкек -3°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "3 декабря 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 3 декабря 2026 г. Теплее всего: Баткен +9°C; самая холодная ночь: Бишкек -3°C.",
+        "content": "<p>Погода в Кыргызстане на 3 декабря 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/batken\">Баткен</a>: до +9°C.</li><li>Самая холодная ночь — <a href=\"/bishkek\">Бишкек</a>: до -3°C.</li><li>Наибольшая вероятность осадков — <a href=\"/bishkek\">Бишкек</a> (100%). Вероятность 50% и выше — в 15 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/batken\">Баткен</a>: до 6 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 6°C, на 5° холоднее, чем вчера (11°C). Сильнее всего изменилась погода — <a href=\"/jalal-abad\">Джалал-Абад</a>: вчера +18°C, сегодня +8°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+2°C / -3°C</td><td>100% (4,3 мм)</td><td>5 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+8°C / +6°C</td><td>100% (4,7 мм)</td><td>3 м/с</td><td>ливни</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+8°C / +6°C</td><td>100% (20,2 мм)</td><td>2 м/с</td><td>ливни</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+4°C / -2°C</td><td>96% (8,5 мм)</td><td>1 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+3°C / 0°C</td><td>100% (7,3 мм)</td><td>4 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+8°C / +5°C</td><td>100% (10,8 мм)</td><td>3 м/с</td><td>ливни</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+1°C / -2°C</td><td>100% (4,9 мм)</td><td>4 м/с</td><td>снег</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+7°C / -2°C</td><td>18% (0,6 мм)</td><td>4 м/с</td><td>снег</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+5°C / -1°C</td><td>59% (0,6 мм)</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+2°C / -3°C</td><td>100% (3,4 мм)</td><td>3 м/с</td><td>снег</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+9°C / +5°C</td><td>18%</td><td>6 м/с</td><td>морось</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+7°C / +2°C</td><td>100% (10,5 мм)</td><td>2 м/с</td><td>ливни</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+2°C / -3°C</td><td>100% (4,2 мм)</td><td>4 м/с</td><td>снег</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+3°C / -1°C</td><td>100% (5,2 мм)</td><td>4 м/с</td><td>снег</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+9°C / +5°C</td><td>93% (0,5 мм)</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+8°C / +6°C</td><td>100% (10,1 мм)</td><td>2 м/с</td><td>ливни</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+8°C / +1°C</td><td>100% (1,7 мм)</td><td>3 м/с</td><td>морось</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 3°C завтра и 1°C послезавтра. Бишкек завтра: -1°C / -4°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 3 дек 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 3 дек 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (3-декабрь, 2026-ж.), 17 шаар. Эң жылуу: Баткен +9°C; эң суук түн: Бишкек -3°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "3-декабрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (3-декабрь, 2026-ж.). Эң жылуу: Баткен +9°C; эң суук түн: Бишкек -3°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (3-декабрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/batken\">Баткен</a>: +9°C.</li><li>Түнкүсүн эң суук — <a href=\"/bishkek\">Бишкек</a>: -3°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/bishkek\">Бишкек</a> (100%). 17 шаардын 15 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/batken\">Баткен</a>: 6 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 6°C, кечээкиден 5° суук (11°C). Эң чоң өзгөрүү — <a href=\"/jalal-abad\">Жалал-Абад</a>: кечээ +18°C, бүгүн +8°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+2°C / -3°C</td><td>100% (4,3 мм)</td><td>5 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+8°C / +6°C</td><td>100% (4,7 мм)</td><td>3 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+8°C / +6°C</td><td>100% (20,2 мм)</td><td>2 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+4°C / -2°C</td><td>96% (8,5 мм)</td><td>1 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+3°C / 0°C</td><td>100% (7,3 мм)</td><td>4 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+8°C / +5°C</td><td>100% (10,8 мм)</td><td>3 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+1°C / -2°C</td><td>100% (4,9 мм)</td><td>4 м/с</td><td>кар</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+7°C / -2°C</td><td>18% (0,6 мм)</td><td>4 м/с</td><td>кар</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+5°C / -1°C</td><td>59% (0,6 мм)</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+2°C / -3°C</td><td>100% (3,4 мм)</td><td>3 м/с</td><td>кар</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+9°C / +5°C</td><td>18%</td><td>6 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+7°C / +2°C</td><td>100% (10,5 мм)</td><td>2 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+2°C / -3°C</td><td>100% (4,2 мм)</td><td>4 м/с</td><td>кар</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+3°C / -1°C</td><td>100% (5,2 мм)</td><td>4 м/с</td><td>кар</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+9°C / +5°C</td><td>93% (0,5 мм)</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+8°C / +6°C</td><td>100% (10,1 мм)</td><td>2 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+8°C / +1°C</td><td>100% (1,7 мм)</td><td>3 м/с</td><td>майда жамгыр</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 3°C, бүрсүгүнү 1°C. Бишкекте эртең: -1°C / -4°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-12-02",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-12-02",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 2 Dec 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 2 Dec 2026",
+        "seoDesc": "Kyrgyzstan weather on 2 December 2026 for 17 cities. Warmest: Jalal-Abad +16°C; coldest night: Karakol 0°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "2 December 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 2 December 2026. Warmest: Jalal-Abad +16°C; coldest night: Karakol 0°C.",
+        "content": "<p>Weather across Kyrgyzstan on 2 December 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/jalal-abad\">Jalal-Abad</a>, up to +16°C.</li><li>Coldest night: <a href=\"/karakol\">Karakol</a>, down to 0°C.</li><li>Highest chance of rain or snow: <a href=\"/bishkek\">Bishkek</a> (100%). 9 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/kemin\">Kemin</a>, up to 18 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 11°C, about the same as yesterday (11°C). The biggest change is in <a href=\"/razzakov\">Razzakov</a>: +17°C yesterday, +13°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+10°C / +2°C</td><td>100% (2.6 mm)</td><td>13 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+13°C / +8°C</td><td>0%</td><td>7 km/h</td><td>overcast</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+16°C / +7°C</td><td>45%</td><td>17 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+4°C / 0°C</td><td>76% (0.6 mm)</td><td>5 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+10°C / +2°C</td><td>82% (2.2 mm)</td><td>17 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+15°C / +6°C</td><td>4%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+9°C / +1°C</td><td>99% (4.1 mm)</td><td>11 km/h</td><td>snow</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+8°C / +1°C</td><td>52%</td><td>6 km/h</td><td>fog</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+5°C / 0°C</td><td>27%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+11°C / +2°C</td><td>47%</td><td>15 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+13°C / +6°C</td><td>0%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+8°C / +4°C</td><td>94%</td><td>7 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+10°C / +3°C</td><td>99% (0.8 mm)</td><td>16 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+11°C / +2°C</td><td>78% (0.5 mm)</td><td>18 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+13°C / +7°C</td><td>0%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+10°C / +7°C</td><td>100% (5.4 mm)</td><td>9 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+13°C / +5°C</td><td>0%</td><td>12 km/h</td><td>overcast</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 6°C tomorrow and 2°C the day after. Bishkek tomorrow: +2°C / -3°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 2 дек 2026",
+        "seoTitle": "Погода в Кыргызстане: 2 дек 2026",
+        "seoDesc": "Погода в Кыргызстане на 2 декабря 2026 г. по 17 городам. Теплее всего: Джалал-Абад +16°C; самая холодная ночь: Каракол 0°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "2 декабря 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 2 декабря 2026 г. Теплее всего: Джалал-Абад +16°C; самая холодная ночь: Каракол 0°C.",
+        "content": "<p>Погода в Кыргызстане на 2 декабря 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/jalal-abad\">Джалал-Абад</a>: до +16°C.</li><li>Самая холодная ночь — <a href=\"/karakol\">Каракол</a>: до 0°C.</li><li>Наибольшая вероятность осадков — <a href=\"/bishkek\">Бишкек</a> (100%). Вероятность 50% и выше — в 9 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/kemin\">Кемин</a>: до 5 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 11°C, почти как вчера (11°C). Сильнее всего изменилась погода — <a href=\"/razzakov\">Раззаков</a>: вчера +17°C, сегодня +13°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+10°C / +2°C</td><td>100% (2,6 мм)</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+13°C / +8°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+16°C / +7°C</td><td>45%</td><td>5 м/с</td><td>морось</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+4°C / 0°C</td><td>76% (0,6 мм)</td><td>1 м/с</td><td>морось</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+10°C / +2°C</td><td>82% (2,2 мм)</td><td>5 м/с</td><td>морось</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+15°C / +6°C</td><td>4%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+9°C / +1°C</td><td>99% (4,1 мм)</td><td>3 м/с</td><td>снег</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+8°C / +1°C</td><td>52%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+5°C / 0°C</td><td>27%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+11°C / +2°C</td><td>47%</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+13°C / +6°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+8°C / +4°C</td><td>94%</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+10°C / +3°C</td><td>99% (0,8 мм)</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+11°C / +2°C</td><td>78% (0,5 мм)</td><td>5 м/с</td><td>морось</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+13°C / +7°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+10°C / +7°C</td><td>100% (5,4 мм)</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+13°C / +5°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 6°C завтра и 2°C послезавтра. Бишкек завтра: +2°C / -3°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 2 дек 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 2 дек 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (2-декабрь, 2026-ж.), 17 шаар. Эң жылуу: Жалал-Абад +16°C; эң суук түн: Каракол 0°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "2-декабрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (2-декабрь, 2026-ж.). Эң жылуу: Жалал-Абад +16°C; эң суук түн: Каракол 0°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (2-декабрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/jalal-abad\">Жалал-Абад</a>: +16°C.</li><li>Түнкүсүн эң суук — <a href=\"/karakol\">Каракол</a>: 0°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/bishkek\">Бишкек</a> (100%). 17 шаардын 9 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/kemin\">Кемин</a>: 5 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 11°C, кечээкидей эле (11°C). Эң чоң өзгөрүү — <a href=\"/razzakov\">Раззаков</a>: кечээ +17°C, бүгүн +13°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+10°C / +2°C</td><td>100% (2,6 мм)</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+13°C / +8°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+16°C / +7°C</td><td>45%</td><td>5 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+4°C / 0°C</td><td>76% (0,6 мм)</td><td>1 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+10°C / +2°C</td><td>82% (2,2 мм)</td><td>5 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+15°C / +6°C</td><td>4%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+9°C / +1°C</td><td>99% (4,1 мм)</td><td>3 м/с</td><td>кар</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+8°C / +1°C</td><td>52%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+5°C / 0°C</td><td>27%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+11°C / +2°C</td><td>47%</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+13°C / +6°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+8°C / +4°C</td><td>94%</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+10°C / +3°C</td><td>99% (0,8 мм)</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+11°C / +2°C</td><td>78% (0,5 мм)</td><td>5 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+13°C / +7°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+10°C / +7°C</td><td>100% (5,4 мм)</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+13°C / +5°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 6°C, бүрсүгүнү 2°C. Бишкекте эртең: +2°C / -3°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-30",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-30",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 30 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 30 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather on 30 November 2026 for 17 cities. Warmest: Jalal-Abad +17°C; coldest night: Naryn -1°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "30 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 30 November 2026. Warmest: Jalal-Abad +17°C; coldest night: Naryn -1°C.",
+        "content": "<p>Weather across Kyrgyzstan on 30 November 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/jalal-abad\">Jalal-Abad</a>, up to +17°C.</li><li>Coldest night: <a href=\"/naryn\">Naryn</a>, down to -1°C.</li><li>Highest chance of rain or snow: <a href=\"/karakol\">Karakol</a> (88%). 3 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/jalal-abad\">Jalal-Abad</a>, up to 13 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 11°C, 1° warmer than yesterday (10°C). The biggest change is in <a href=\"/jalal-abad\">Jalal-Abad</a>: +13°C yesterday, +17°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+10°C / +3°C</td><td>55%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+15°C / +6°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+17°C / +4°C</td><td>14%</td><td>13 km/h</td><td>overcast</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+6°C / +1°C</td><td>88% (1.2 mm)</td><td>6 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+11°C / +3°C</td><td>24%</td><td>8 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+17°C / +5°C</td><td>0%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+10°C / +1°C</td><td>33%</td><td>10 km/h</td><td>overcast</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+8°C / 0°C</td><td>37% (0.9 mm)</td><td>7 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+6°C / -1°C</td><td>25%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+12°C / +4°C</td><td>25%</td><td>10 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+14°C / +6°C</td><td>0%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+6°C / +3°C</td><td>84% (1.5 mm)</td><td>6 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+10°C / 0°C</td><td>20%</td><td>10 km/h</td><td>fog</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+10°C / +3°C</td><td>31%</td><td>5 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+14°C / +7°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+12°C / +6°C</td><td>9% (1.4 mm)</td><td>7 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+15°C / +6°C</td><td>0%</td><td>9 km/h</td><td>overcast</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 11°C tomorrow and 10°C the day after. Bishkek tomorrow: +8°C / +1°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 30 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 30 ноя 2026",
+        "seoDesc": "Погода в Кыргызстане на 30 ноября 2026 г. по 17 городам. Теплее всего: Джалал-Абад +17°C; самая холодная ночь: Нарын -1°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "30 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 30 ноября 2026 г. Теплее всего: Джалал-Абад +17°C; самая холодная ночь: Нарын -1°C.",
+        "content": "<p>Погода в Кыргызстане на 30 ноября 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/jalal-abad\">Джалал-Абад</a>: до +17°C.</li><li>Самая холодная ночь — <a href=\"/naryn\">Нарын</a>: до -1°C.</li><li>Наибольшая вероятность осадков — <a href=\"/karakol\">Каракол</a> (88%). Вероятность 50% и выше — в 3 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/jalal-abad\">Джалал-Абад</a>: до 4 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 11°C, на 1° теплее, чем вчера (10°C). Сильнее всего изменилась погода — <a href=\"/jalal-abad\">Джалал-Абад</a>: вчера +13°C, сегодня +17°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+10°C / +3°C</td><td>55%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+15°C / +6°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+17°C / +4°C</td><td>14%</td><td>4 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+6°C / +1°C</td><td>88% (1,2 мм)</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+11°C / +3°C</td><td>24%</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+17°C / +5°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+10°C / +1°C</td><td>33%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+8°C / 0°C</td><td>37% (0,9 мм)</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+6°C / -1°C</td><td>25%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+12°C / +4°C</td><td>25%</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+14°C / +6°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+6°C / +3°C</td><td>84% (1,5 мм)</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+10°C / 0°C</td><td>20%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+10°C / +3°C</td><td>31%</td><td>1 м/с</td><td>морось</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+14°C / +7°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+12°C / +6°C</td><td>9% (1,4 мм)</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+15°C / +6°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 11°C завтра и 10°C послезавтра. Бишкек завтра: +8°C / +1°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 30 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 30 ноя 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (30-ноябрь, 2026-ж.), 17 шаар. Эң жылуу: Жалал-Абад +17°C; эң суук түн: Нарын -1°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "30-ноябрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (30-ноябрь, 2026-ж.). Эң жылуу: Жалал-Абад +17°C; эң суук түн: Нарын -1°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (30-ноябрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/jalal-abad\">Жалал-Абад</a>: +17°C.</li><li>Түнкүсүн эң суук — <a href=\"/naryn\">Нарын</a>: -1°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/karakol\">Каракол</a> (88%). 17 шаардын 3 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/jalal-abad\">Жалал-Абад</a>: 4 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 11°C, кечээкиден 1° жылуу (10°C). Эң чоң өзгөрүү — <a href=\"/jalal-abad\">Жалал-Абад</a>: кечээ +13°C, бүгүн +17°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+10°C / +3°C</td><td>55%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+15°C / +6°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+17°C / +4°C</td><td>14%</td><td>4 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+6°C / +1°C</td><td>88% (1,2 мм)</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+11°C / +3°C</td><td>24%</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+17°C / +5°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+10°C / +1°C</td><td>33%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+8°C / 0°C</td><td>37% (0,9 мм)</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+6°C / -1°C</td><td>25%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+12°C / +4°C</td><td>25%</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+14°C / +6°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+6°C / +3°C</td><td>84% (1,5 мм)</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+10°C / 0°C</td><td>20%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+10°C / +3°C</td><td>31%</td><td>1 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+14°C / +7°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+12°C / +6°C</td><td>9% (1,4 мм)</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+15°C / +6°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 11°C, бүрсүгүнү 10°C. Бишкекте эртең: +8°C / +1°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-29",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-29",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 29 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 29 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather on 29 November 2026 for 17 cities. Warmest: Jalal-Abad +14°C; coldest night: Balykchy -2°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "29 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 29 November 2026. Warmest: Jalal-Abad +14°C; coldest night: Balykchy -2°C.",
+        "content": "<p>Weather across Kyrgyzstan on 29 November 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/jalal-abad\">Jalal-Abad</a>, up to +14°C.</li><li>Coldest night: <a href=\"/balykchy\">Balykchy</a>, down to -2°C.</li><li>No city has more than a 10% chance of rain or snow, so it should be a mostly dry day.</li><li>Strongest wind: <a href=\"/kara-balta\">Kara-Balta</a>, up to 11 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 10°C, 1° warmer than yesterday (9°C). The biggest change is in <a href=\"/tokmok\">Tokmok</a>: +13°C yesterday, +9°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+8°C / 0°C</td><td>0%</td><td>9 km/h</td><td>overcast</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+13°C / +7°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+14°C / +4°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+5°C / -1°C</td><td>0%</td><td>2 km/h</td><td>overcast</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+9°C / +1°C</td><td>0%</td><td>10 km/h</td><td>overcast</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+13°C / +5°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+7°C / -1°C</td><td>0%</td><td>11 km/h</td><td>overcast</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+7°C / -2°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+8°C / -2°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+11°C / +1°C</td><td>0%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+12°C / +4°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+6°C / +3°C</td><td>10%</td><td>7 km/h</td><td>fog</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+7°C / -1°C</td><td>0%</td><td>10 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+12°C / +1°C</td><td>0%</td><td>7 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+13°C / +6°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+11°C / +6°C</td><td>0%</td><td>5 km/h</td><td>fog</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+14°C / +6°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 11°C tomorrow and 11°C the day after. Bishkek tomorrow: +8°C / +2°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 29 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 29 ноя 2026",
+        "seoDesc": "Погода в Кыргызстане на 29 ноября 2026 г. по 17 городам. Теплее всего: Джалал-Абад +14°C; самая холодная ночь: Балыкчы -2°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "29 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 29 ноября 2026 г. Теплее всего: Джалал-Абад +14°C; самая холодная ночь: Балыкчы -2°C.",
+        "content": "<p>Погода в Кыргызстане на 29 ноября 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/jalal-abad\">Джалал-Абад</a>: до +14°C.</li><li>Самая холодная ночь — <a href=\"/balykchy\">Балыкчы</a>: до -2°C.</li><li>Ни в одном городе вероятность осадков не превышает 10% — день в основном сухой.</li><li>Самый сильный ветер — <a href=\"/kara-balta\">Кара-Балта</a>: до 3 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 10°C, на 1° теплее, чем вчера (9°C). Сильнее всего изменилась погода — <a href=\"/tokmok\">Токмок</a>: вчера +13°C, сегодня +9°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+8°C / 0°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+13°C / +7°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+14°C / +4°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+5°C / -1°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+9°C / +1°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+13°C / +5°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+7°C / -1°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+7°C / -2°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+8°C / -2°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+11°C / +1°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+12°C / +4°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+6°C / +3°C</td><td>10%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+7°C / -1°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+12°C / +1°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+13°C / +6°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+11°C / +6°C</td><td>0%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+14°C / +6°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 11°C завтра и 11°C послезавтра. Бишкек завтра: +8°C / +2°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 29 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 29 ноя 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (29-ноябрь, 2026-ж.), 17 шаар. Эң жылуу: Жалал-Абад +14°C; эң суук түн: Балыкчы -2°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "29-ноябрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (29-ноябрь, 2026-ж.). Эң жылуу: Жалал-Абад +14°C; эң суук түн: Балыкчы -2°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (29-ноябрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/jalal-abad\">Жалал-Абад</a>: +14°C.</li><li>Түнкүсүн эң суук — <a href=\"/balykchy\">Балыкчы</a>: -2°C.</li><li>Бир да шаарда жаан-чачын ыктымалдыгы 10% ашпайт — күн негизинен кургак.</li><li>Шамал эң катуу — <a href=\"/kara-balta\">Кара-Балта</a>: 3 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 10°C, кечээкиден 1° жылуу (9°C). Эң чоң өзгөрүү — <a href=\"/tokmok\">Токмок</a>: кечээ +13°C, бүгүн +9°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+8°C / 0°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+13°C / +7°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+14°C / +4°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+5°C / -1°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+9°C / +1°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+13°C / +5°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+7°C / -1°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+7°C / -2°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+8°C / -2°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+11°C / +1°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+12°C / +4°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+6°C / +3°C</td><td>10%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+7°C / -1°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+12°C / +1°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+13°C / +6°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+11°C / +6°C</td><td>0%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+14°C / +6°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 11°C, бүрсүгүнү 11°C. Бишкекте эртең: +8°C / +2°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-28",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-28",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 28 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 28 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather on 28 November 2026 for 17 cities. Warmest: Jalal-Abad +13°C; coldest night: Karakol -3°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "28 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 28 November 2026. Warmest: Jalal-Abad +13°C; coldest night: Karakol -3°C.",
+        "content": "<p>Weather across Kyrgyzstan on 28 November 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/jalal-abad\">Jalal-Abad</a>, up to +13°C.</li><li>Coldest night: <a href=\"/karakol\">Karakol</a>, down to -3°C.</li><li>Highest chance of rain or snow: <a href=\"/karakol\">Karakol</a> (100%). 8 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/cholpon-ata\">Cholpon-Ata</a>, up to 20 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 9°C, about the same as yesterday (9°C). The biggest change is in <a href=\"/jalal-abad\">Jalal-Abad</a>: +9°C yesterday, +13°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+9°C / 0°C</td><td>88%</td><td>8 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+12°C / +5°C</td><td>0%</td><td>7 km/h</td><td>overcast</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+13°C / +5°C</td><td>86%</td><td>9 km/h</td><td>overcast</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+3°C / -3°C</td><td>100% (6.2 mm)</td><td>10 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+11°C / 0°C</td><td>84% (0.6 mm)</td><td>14 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+13°C / +5°C</td><td>14%</td><td>10 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+8°C / 0°C</td><td>12%</td><td>15 km/h</td><td>overcast</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+4°C / -3°C</td><td>98% (0.7 mm)</td><td>11 km/h</td><td>snow</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+7°C / -2°C</td><td>24%</td><td>7 km/h</td><td>snow</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+9°C / -1°C</td><td>0%</td><td>11 km/h</td><td>fog</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+9°C / +3°C</td><td>0%</td><td>8 km/h</td><td>fog</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+4°C / +2°C</td><td>100% (4.9 mm)</td><td>20 km/h</td><td>showers</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+10°C / 0°C</td><td>80%</td><td>11 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+7°C / -1°C</td><td>100%</td><td>9 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+10°C / +4°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+10°C / +6°C</td><td>10%</td><td>8 km/h</td><td>fog</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+10°C / +2°C</td><td>0%</td><td>9 km/h</td><td>fog</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 10°C tomorrow and 10°C the day after. Bishkek tomorrow: +7°C / 0°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 28 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 28 ноя 2026",
+        "seoDesc": "Погода в Кыргызстане на 28 ноября 2026 г. по 17 городам. Теплее всего: Джалал-Абад +13°C; самая холодная ночь: Каракол -3°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "28 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 28 ноября 2026 г. Теплее всего: Джалал-Абад +13°C; самая холодная ночь: Каракол -3°C.",
+        "content": "<p>Погода в Кыргызстане на 28 ноября 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/jalal-abad\">Джалал-Абад</a>: до +13°C.</li><li>Самая холодная ночь — <a href=\"/karakol\">Каракол</a>: до -3°C.</li><li>Наибольшая вероятность осадков — <a href=\"/karakol\">Каракол</a> (100%). Вероятность 50% и выше — в 8 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/cholpon-ata\">Чолпон-Ата</a>: до 6 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 9°C, почти как вчера (9°C). Сильнее всего изменилась погода — <a href=\"/jalal-abad\">Джалал-Абад</a>: вчера +9°C, сегодня +13°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+9°C / 0°C</td><td>88%</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+12°C / +5°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+13°C / +5°C</td><td>86%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+3°C / -3°C</td><td>100% (6,2 мм)</td><td>3 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+11°C / 0°C</td><td>84% (0,6 мм)</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+13°C / +5°C</td><td>14%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+8°C / 0°C</td><td>12%</td><td>4 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+4°C / -3°C</td><td>98% (0,7 мм)</td><td>3 м/с</td><td>снег</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+7°C / -2°C</td><td>24%</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+9°C / -1°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+9°C / +3°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+4°C / +2°C</td><td>100% (4,9 мм)</td><td>6 м/с</td><td>ливни</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+10°C / 0°C</td><td>80%</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+7°C / -1°C</td><td>100%</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+10°C / +4°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+10°C / +6°C</td><td>10%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+10°C / +2°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 10°C завтра и 10°C послезавтра. Бишкек завтра: +7°C / 0°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 28 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 28 ноя 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (28-ноябрь, 2026-ж.), 17 шаар. Эң жылуу: Жалал-Абад +13°C; эң суук түн: Каракол -3°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "28-ноябрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (28-ноябрь, 2026-ж.). Эң жылуу: Жалал-Абад +13°C; эң суук түн: Каракол -3°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (28-ноябрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/jalal-abad\">Жалал-Абад</a>: +13°C.</li><li>Түнкүсүн эң суук — <a href=\"/karakol\">Каракол</a>: -3°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/karakol\">Каракол</a> (100%). 17 шаардын 8 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/cholpon-ata\">Чолпон-Ата</a>: 6 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 9°C, кечээкидей эле (9°C). Эң чоң өзгөрүү — <a href=\"/jalal-abad\">Жалал-Абад</a>: кечээ +9°C, бүгүн +13°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+9°C / 0°C</td><td>88%</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+12°C / +5°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+13°C / +5°C</td><td>86%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+3°C / -3°C</td><td>100% (6,2 мм)</td><td>3 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+11°C / 0°C</td><td>84% (0,6 мм)</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+13°C / +5°C</td><td>14%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+8°C / 0°C</td><td>12%</td><td>4 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+4°C / -3°C</td><td>98% (0,7 мм)</td><td>3 м/с</td><td>кар</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+7°C / -2°C</td><td>24%</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+9°C / -1°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+9°C / +3°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+4°C / +2°C</td><td>100% (4,9 мм)</td><td>6 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+10°C / 0°C</td><td>80%</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+7°C / -1°C</td><td>100%</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+10°C / +4°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+10°C / +6°C</td><td>10%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+10°C / +2°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 10°C, бүрсүгүнү 10°C. Бишкекте эртең: +7°C / 0°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-27",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-27",
+    "image": "/assets/images/generated/bishkek-chuy-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 27 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 27 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather on 27 November 2026 for 17 cities. Warmest: Uzgen +11°C; coldest night: Balykchy -3°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "27 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 27 November 2026. Warmest: Uzgen +11°C; coldest night: Balykchy -3°C.",
+        "content": "<p>Weather across Kyrgyzstan on 27 November 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/uzgen\">Uzgen</a>, up to +11°C.</li><li>Coldest night: <a href=\"/balykchy\">Balykchy</a>, down to -3°C.</li><li>Highest chance of rain or snow: <a href=\"/bishkek\">Bishkek</a> (100%). 14 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/karakol\">Karakol</a>, up to 22 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 9°C, 8° cooler than yesterday (17°C). The biggest change is in <a href=\"/razzakov\">Razzakov</a>: +21°C yesterday, +6°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+9°C / +1°C</td><td>100% (29.6 mm)</td><td>17 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+10°C / +6°C</td><td>16%</td><td>13 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+9°C / +6°C</td><td>100% (9.1 mm)</td><td>8 km/h</td><td>showers</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+6°C / -2°C</td><td>72% (2.3 mm)</td><td>22 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+10°C / +1°C</td><td>100% (21.7 mm)</td><td>20 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+11°C / +6°C</td><td>61% (1.8 mm)</td><td>12 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+8°C / +1°C</td><td>100% (19.5 mm)</td><td>10 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+7°C / -3°C</td><td>100% (5.4 mm)</td><td>13 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+7°C / 0°C</td><td>75%</td><td>6 km/h</td><td>snow</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+6°C / -1°C</td><td>100% (10.7 mm)</td><td>12 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+11°C / +5°C</td><td>10%</td><td>17 km/h</td><td>overcast</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+7°C / +2°C</td><td>100% (8 mm)</td><td>10 km/h</td><td>showers</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+9°C / 0°C</td><td>100% (19.2 mm)</td><td>19 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+9°C / +1°C</td><td>100% (13.2 mm)</td><td>19 km/h</td><td>showers</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+11°C / +6°C</td><td>4%</td><td>11 km/h</td><td>overcast</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+10°C / +7°C</td><td>100% (19.6 mm)</td><td>8 km/h</td><td>showers</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+6°C / +2°C</td><td>100% (0.5 mm)</td><td>13 km/h</td><td>drizzle</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 8°C tomorrow and 9°C the day after. Bishkek tomorrow: +7°C / -2°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 27 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 27 ноя 2026",
+        "seoDesc": "Погода в Кыргызстане на 27 ноября 2026 г. по 17 городам. Теплее всего: Узген +11°C; самая холодная ночь: Балыкчы -3°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "27 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 27 ноября 2026 г. Теплее всего: Узген +11°C; самая холодная ночь: Балыкчы -3°C.",
+        "content": "<p>Погода в Кыргызстане на 27 ноября 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/uzgen\">Узген</a>: до +11°C.</li><li>Самая холодная ночь — <a href=\"/balykchy\">Балыкчы</a>: до -3°C.</li><li>Наибольшая вероятность осадков — <a href=\"/bishkek\">Бишкек</a> (100%). Вероятность 50% и выше — в 14 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/karakol\">Каракол</a>: до 6 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 9°C, на 8° холоднее, чем вчера (17°C). Сильнее всего изменилась погода — <a href=\"/razzakov\">Раззаков</a>: вчера +21°C, сегодня +6°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+9°C / +1°C</td><td>100% (29,6 мм)</td><td>5 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+10°C / +6°C</td><td>16%</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+9°C / +6°C</td><td>100% (9,1 мм)</td><td>2 м/с</td><td>ливни</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+6°C / -2°C</td><td>72% (2,3 мм)</td><td>6 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+10°C / +1°C</td><td>100% (21,7 мм)</td><td>6 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+11°C / +6°C</td><td>61% (1,8 мм)</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+8°C / +1°C</td><td>100% (19,5 мм)</td><td>3 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+7°C / -3°C</td><td>100% (5,4 мм)</td><td>4 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+7°C / 0°C</td><td>75%</td><td>2 м/с</td><td>снег</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+6°C / -1°C</td><td>100% (10,7 мм)</td><td>3 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+11°C / +5°C</td><td>10%</td><td>5 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+7°C / +2°C</td><td>100% (8 мм)</td><td>3 м/с</td><td>ливни</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+9°C / 0°C</td><td>100% (19,2 мм)</td><td>5 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+9°C / +1°C</td><td>100% (13,2 мм)</td><td>5 м/с</td><td>ливни</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+11°C / +6°C</td><td>4%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+10°C / +7°C</td><td>100% (19,6 мм)</td><td>2 м/с</td><td>ливни</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+6°C / +2°C</td><td>100% (0,5 мм)</td><td>4 м/с</td><td>морось</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 8°C завтра и 9°C послезавтра. Бишкек завтра: +7°C / -2°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 27 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 27 ноя 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (27-ноябрь, 2026-ж.), 17 шаар. Эң жылуу: Өзгөн +11°C; эң суук түн: Балыкчы -3°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "27-ноябрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (27-ноябрь, 2026-ж.). Эң жылуу: Өзгөн +11°C; эң суук түн: Балыкчы -3°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (27-ноябрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/uzgen\">Өзгөн</a>: +11°C.</li><li>Түнкүсүн эң суук — <a href=\"/balykchy\">Балыкчы</a>: -3°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/bishkek\">Бишкек</a> (100%). 17 шаардын 14 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/karakol\">Каракол</a>: 6 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 9°C, кечээкиден 8° суук (17°C). Эң чоң өзгөрүү — <a href=\"/razzakov\">Раззаков</a>: кечээ +21°C, бүгүн +6°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+9°C / +1°C</td><td>100% (29,6 мм)</td><td>5 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+10°C / +6°C</td><td>16%</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+9°C / +6°C</td><td>100% (9,1 мм)</td><td>2 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+6°C / -2°C</td><td>72% (2,3 мм)</td><td>6 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+10°C / +1°C</td><td>100% (21,7 мм)</td><td>6 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+11°C / +6°C</td><td>61% (1,8 мм)</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+8°C / +1°C</td><td>100% (19,5 мм)</td><td>3 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+7°C / -3°C</td><td>100% (5,4 мм)</td><td>4 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+7°C / 0°C</td><td>75%</td><td>2 м/с</td><td>кар</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+6°C / -1°C</td><td>100% (10,7 мм)</td><td>3 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+11°C / +5°C</td><td>10%</td><td>5 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+7°C / +2°C</td><td>100% (8 мм)</td><td>3 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+9°C / 0°C</td><td>100% (19,2 мм)</td><td>5 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+9°C / +1°C</td><td>100% (13,2 мм)</td><td>5 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+11°C / +6°C</td><td>4%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+10°C / +7°C</td><td>100% (19,6 мм)</td><td>2 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+6°C / +2°C</td><td>100% (0,5 мм)</td><td>4 м/с</td><td>майда жамгыр</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 8°C, бүрсүгүнү 9°C. Бишкекте эртең: +7°C / -2°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-26",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-26",
+    "image": "/assets/images/generated/daily-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 26 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 26 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather on 26 November 2026 for 17 cities. Warmest: Kant +22°C; coldest night: Karakol -3°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "26 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 26 November 2026. Warmest: Kant +22°C; coldest night: Karakol -3°C.",
+        "content": "<p>Weather across Kyrgyzstan on 26 November 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/kant\">Kant</a>, up to +22°C.</li><li>Coldest night: <a href=\"/karakol\">Karakol</a>, down to -3°C.</li><li>Highest chance of rain or snow: <a href=\"/razzakov\">Razzakov</a> (94%). 6 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/razzakov\">Razzakov</a>, up to 25 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 17°C, 3° warmer than yesterday (14°C). The biggest change is in <a href=\"/bishkek\">Bishkek</a>: +15°C yesterday, +20°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+20°C / +6°C</td><td>73% (2.3 mm)</td><td>21 km/h</td><td>showers</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+18°C / +7°C</td><td>0%</td><td>19 km/h</td><td>overcast</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+18°C / +5°C</td><td>0%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+7°C / -3°C</td><td>0%</td><td>4 km/h</td><td>fog</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+21°C / +10°C</td><td>47%</td><td>20 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+17°C / +6°C</td><td>0%</td><td>11 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+19°C / +3°C</td><td>81% (1.6 mm)</td><td>18 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+9°C / 0°C</td><td>0%</td><td>9 km/h</td><td>fog</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+11°C / -1°C</td><td>0%</td><td>8 km/h</td><td>fog</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+20°C / +4°C</td><td>55%</td><td>13 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+18°C / +8°C</td><td>0%</td><td>9 km/h</td><td>overcast</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+8°C / +4°C</td><td>0%</td><td>6 km/h</td><td>fog</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+22°C / +9°C</td><td>71% (1 mm)</td><td>24 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+19°C / +7°C</td><td>59%</td><td>19 km/h</td><td>fog</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+19°C / +8°C</td><td>0%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+14°C / +7°C</td><td>0%</td><td>9 km/h</td><td>fog</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+21°C / +6°C</td><td>94% (1.7 mm)</td><td>25 km/h</td><td>drizzle</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 8°C tomorrow and 8°C the day after. Bishkek tomorrow: +8°C / +1°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 26 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 26 ноя 2026",
+        "seoDesc": "Погода в Кыргызстане на 26 ноября 2026 г. по 17 городам. Теплее всего: Кант +22°C; самая холодная ночь: Каракол -3°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "26 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 26 ноября 2026 г. Теплее всего: Кант +22°C; самая холодная ночь: Каракол -3°C.",
+        "content": "<p>Погода в Кыргызстане на 26 ноября 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/kant\">Кант</a>: до +22°C.</li><li>Самая холодная ночь — <a href=\"/karakol\">Каракол</a>: до -3°C.</li><li>Наибольшая вероятность осадков — <a href=\"/razzakov\">Раззаков</a> (94%). Вероятность 50% и выше — в 6 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/razzakov\">Раззаков</a>: до 7 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 17°C, на 3° теплее, чем вчера (14°C). Сильнее всего изменилась погода — <a href=\"/bishkek\">Бишкек</a>: вчера +15°C, сегодня +20°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+20°C / +6°C</td><td>73% (2,3 мм)</td><td>6 м/с</td><td>ливни</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+18°C / +7°C</td><td>0%</td><td>5 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+18°C / +5°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+7°C / -3°C</td><td>0%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+21°C / +10°C</td><td>47%</td><td>6 м/с</td><td>морось</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+17°C / +6°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+19°C / +3°C</td><td>81% (1,6 мм)</td><td>5 м/с</td><td>морось</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+9°C / 0°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+11°C / -1°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+20°C / +4°C</td><td>55%</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+18°C / +8°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+8°C / +4°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+22°C / +9°C</td><td>71% (1 мм)</td><td>7 м/с</td><td>морось</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+19°C / +7°C</td><td>59%</td><td>5 м/с</td><td>туман</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+19°C / +8°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+14°C / +7°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+21°C / +6°C</td><td>94% (1,7 мм)</td><td>7 м/с</td><td>морось</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 8°C завтра и 8°C послезавтра. Бишкек завтра: +8°C / +1°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 26 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 26 ноя 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (26-ноябрь, 2026-ж.), 17 шаар. Эң жылуу: Кант +22°C; эң суук түн: Каракол -3°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "26-ноябрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (26-ноябрь, 2026-ж.). Эң жылуу: Кант +22°C; эң суук түн: Каракол -3°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (26-ноябрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/kant\">Кант</a>: +22°C.</li><li>Түнкүсүн эң суук — <a href=\"/karakol\">Каракол</a>: -3°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/razzakov\">Раззаков</a> (94%). 17 шаардын 6 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/razzakov\">Раззаков</a>: 7 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 17°C, кечээкиден 3° жылуу (14°C). Эң чоң өзгөрүү — <a href=\"/bishkek\">Бишкек</a>: кечээ +15°C, бүгүн +20°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+20°C / +6°C</td><td>73% (2,3 мм)</td><td>6 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+18°C / +7°C</td><td>0%</td><td>5 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+18°C / +5°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+7°C / -3°C</td><td>0%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+21°C / +10°C</td><td>47%</td><td>6 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+17°C / +6°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+19°C / +3°C</td><td>81% (1,6 мм)</td><td>5 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+9°C / 0°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+11°C / -1°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+20°C / +4°C</td><td>55%</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+18°C / +8°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+8°C / +4°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+22°C / +9°C</td><td>71% (1 мм)</td><td>7 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+19°C / +7°C</td><td>59%</td><td>5 м/с</td><td>туман</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+19°C / +8°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+14°C / +7°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+21°C / +6°C</td><td>94% (1,7 мм)</td><td>7 м/с</td><td>майда жамгыр</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 8°C, бүрсүгүнү 8°C. Бишкекте эртең: +8°C / +1°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-25",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-25",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 25 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 25 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather on 25 November 2026 for 17 cities. Warmest: Jalal-Abad +19°C; coldest night: Karakol -2°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "25 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 25 November 2026. Warmest: Jalal-Abad +19°C; coldest night: Karakol -2°C.",
+        "content": "<p>Weather across Kyrgyzstan on 25 November 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/jalal-abad\">Jalal-Abad</a>, up to +19°C.</li><li>Coldest night: <a href=\"/karakol\">Karakol</a>, down to -2°C.</li><li>Highest chance of rain or snow: <a href=\"/karakol\">Karakol</a> (100%). 9 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/kant\">Kant</a>, up to 18 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 14°C, 1° warmer than yesterday (13°C). The biggest change is in <a href=\"/karakol\">Karakol</a>: +10°C yesterday, +4°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+15°C / +4°C</td><td>88% (0.6 mm)</td><td>9 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+17°C / +6°C</td><td>0%</td><td>7 km/h</td><td>fog</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+19°C / +6°C</td><td>26%</td><td>8 km/h</td><td>partly cloudy</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+4°C / -2°C</td><td>100% (10.6 mm)</td><td>7 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+18°C / +5°C</td><td>61%</td><td>16 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+18°C / +6°C</td><td>0%</td><td>6 km/h</td><td>partly cloudy</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+14°C / +5°C</td><td>98%</td><td>8 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+10°C / +1°C</td><td>86%</td><td>10 km/h</td><td>fog</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+9°C / -1°C</td><td>76% (2.4 mm)</td><td>6 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+17°C / +5°C</td><td>6%</td><td>10 km/h</td><td>fog</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+15°C / +6°C</td><td>0%</td><td>6 km/h</td><td>partly cloudy</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+7°C / +4°C</td><td>65% (3.6 mm)</td><td>9 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+17°C / +5°C</td><td>55%</td><td>18 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+16°C / +3°C</td><td>65%</td><td>11 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+15°C / +8°C</td><td>0%</td><td>5 km/h</td><td>partly cloudy</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+14°C / +8°C</td><td>47%</td><td>5 km/h</td><td>fog</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+17°C / +5°C</td><td>0%</td><td>11 km/h</td><td>fog</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 16°C tomorrow and 8°C the day after. Bishkek tomorrow: +20°C / +6°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 25 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 25 ноя 2026",
+        "seoDesc": "Погода в Кыргызстане на 25 ноября 2026 г. по 17 городам. Теплее всего: Джалал-Абад +19°C; самая холодная ночь: Каракол -2°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "25 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 25 ноября 2026 г. Теплее всего: Джалал-Абад +19°C; самая холодная ночь: Каракол -2°C.",
+        "content": "<p>Погода в Кыргызстане на 25 ноября 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/jalal-abad\">Джалал-Абад</a>: до +19°C.</li><li>Самая холодная ночь — <a href=\"/karakol\">Каракол</a>: до -2°C.</li><li>Наибольшая вероятность осадков — <a href=\"/karakol\">Каракол</a> (100%). Вероятность 50% и выше — в 9 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/kant\">Кант</a>: до 5 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 14°C, на 1° теплее, чем вчера (13°C). Сильнее всего изменилась погода — <a href=\"/karakol\">Каракол</a>: вчера +10°C, сегодня +4°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+15°C / +4°C</td><td>88% (0,6 мм)</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+17°C / +6°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+19°C / +6°C</td><td>26%</td><td>2 м/с</td><td>переменная облачность</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+4°C / -2°C</td><td>100% (10,6 мм)</td><td>2 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+18°C / +5°C</td><td>61%</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+18°C / +6°C</td><td>0%</td><td>2 м/с</td><td>переменная облачность</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+14°C / +5°C</td><td>98%</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+10°C / +1°C</td><td>86%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+9°C / -1°C</td><td>76% (2,4 мм)</td><td>2 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+17°C / +5°C</td><td>6%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+15°C / +6°C</td><td>0%</td><td>2 м/с</td><td>переменная облачность</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+7°C / +4°C</td><td>65% (3,6 мм)</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+17°C / +5°C</td><td>55%</td><td>5 м/с</td><td>морось</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+16°C / +3°C</td><td>65%</td><td>3 м/с</td><td>морось</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+15°C / +8°C</td><td>0%</td><td>1 м/с</td><td>переменная облачность</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+14°C / +8°C</td><td>47%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+17°C / +5°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 16°C завтра и 8°C послезавтра. Бишкек завтра: +20°C / +6°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 25 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 25 ноя 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (25-ноябрь, 2026-ж.), 17 шаар. Эң жылуу: Жалал-Абад +19°C; эң суук түн: Каракол -2°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "25-ноябрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (25-ноябрь, 2026-ж.). Эң жылуу: Жалал-Абад +19°C; эң суук түн: Каракол -2°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (25-ноябрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/jalal-abad\">Жалал-Абад</a>: +19°C.</li><li>Түнкүсүн эң суук — <a href=\"/karakol\">Каракол</a>: -2°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/karakol\">Каракол</a> (100%). 17 шаардын 9 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/kant\">Кант</a>: 5 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 14°C, кечээкиден 1° жылуу (13°C). Эң чоң өзгөрүү — <a href=\"/karakol\">Каракол</a>: кечээ +10°C, бүгүн +4°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+15°C / +4°C</td><td>88% (0,6 мм)</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+17°C / +6°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+19°C / +6°C</td><td>26%</td><td>2 м/с</td><td>ала булуттуу</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+4°C / -2°C</td><td>100% (10,6 мм)</td><td>2 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+18°C / +5°C</td><td>61%</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+18°C / +6°C</td><td>0%</td><td>2 м/с</td><td>ала булуттуу</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+14°C / +5°C</td><td>98%</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+10°C / +1°C</td><td>86%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+9°C / -1°C</td><td>76% (2,4 мм)</td><td>2 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+17°C / +5°C</td><td>6%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+15°C / +6°C</td><td>0%</td><td>2 м/с</td><td>ала булуттуу</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+7°C / +4°C</td><td>65% (3,6 мм)</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+17°C / +5°C</td><td>55%</td><td>5 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+16°C / +3°C</td><td>65%</td><td>3 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+15°C / +8°C</td><td>0%</td><td>1 м/с</td><td>ала булуттуу</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+14°C / +8°C</td><td>47%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+17°C / +5°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 16°C, бүрсүгүнү 8°C. Бишкекте эртең: +20°C / +6°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-24",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-24",
+    "image": "/assets/images/generated/toktogul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 24 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 24 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather on 24 November 2026 for 17 cities. Warmest: Jalal-Abad +19°C; coldest night: Karakol 0°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "24 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 24 November 2026. Warmest: Jalal-Abad +19°C; coldest night: Karakol 0°C.",
+        "content": "<p>Weather across Kyrgyzstan on 24 November 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/jalal-abad\">Jalal-Abad</a>, up to +19°C.</li><li>Coldest night: <a href=\"/karakol\">Karakol</a>, down to 0°C.</li><li>Highest chance of rain or snow: <a href=\"/kant\">Kant</a> (100%). 10 of 17 cities have a chance of 50% or more.</li><li>Strongest wind: <a href=\"/bishkek\">Bishkek</a>, up to 21 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 13°C, 3° cooler than yesterday (16°C). The biggest change is in <a href=\"/tokmok\">Tokmok</a>: +21°C yesterday, +13°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+14°C / +8°C</td><td>95% (9.7 mm)</td><td>21 km/h</td><td>showers</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+16°C / +8°C</td><td>4%</td><td>15 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+19°C / +6°C</td><td>22%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+10°C / 0°C</td><td>51% (0.6 mm)</td><td>7 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+13°C / +9°C</td><td>92% (5.5 mm)</td><td>15 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+17°C / +6°C</td><td>2%</td><td>11 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+12°C / +6°C</td><td>96% (4.3 mm)</td><td>16 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+12°C / +2°C</td><td>70%</td><td>7 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+10°C / +1°C</td><td>61%</td><td>8 km/h</td><td>snow showers</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+12°C / +5°C</td><td>43%</td><td>14 km/h</td><td>overcast</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+16°C / +8°C</td><td>0%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+9°C / +5°C</td><td>66% (0.8 mm)</td><td>7 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+12°C / +8°C</td><td>100% (1.7 mm)</td><td>17 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+13°C / +8°C</td><td>85% (1.5 mm)</td><td>13 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+16°C / +9°C</td><td>2%</td><td>8 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+13°C / +9°C</td><td>97% (2.5 mm)</td><td>8 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+14°C / +7°C</td><td>6%</td><td>10 km/h</td><td>fog</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 14°C tomorrow and 16°C the day after. Bishkek tomorrow: +14°C / +4°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 24 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 24 ноя 2026",
+        "seoDesc": "Погода в Кыргызстане на 24 ноября 2026 г. по 17 городам. Теплее всего: Джалал-Абад +19°C; самая холодная ночь: Каракол 0°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "24 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 24 ноября 2026 г. Теплее всего: Джалал-Абад +19°C; самая холодная ночь: Каракол 0°C.",
+        "content": "<p>Погода в Кыргызстане на 24 ноября 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/jalal-abad\">Джалал-Абад</a>: до +19°C.</li><li>Самая холодная ночь — <a href=\"/karakol\">Каракол</a>: до 0°C.</li><li>Наибольшая вероятность осадков — <a href=\"/kant\">Кант</a> (100%). Вероятность 50% и выше — в 10 из 17 городов.</li><li>Самый сильный ветер — <a href=\"/bishkek\">Бишкек</a>: до 6 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 13°C, на 3° холоднее, чем вчера (16°C). Сильнее всего изменилась погода — <a href=\"/tokmok\">Токмок</a>: вчера +21°C, сегодня +13°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+14°C / +8°C</td><td>95% (9,7 мм)</td><td>6 м/с</td><td>ливни</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+16°C / +8°C</td><td>4%</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+19°C / +6°C</td><td>22%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+10°C / 0°C</td><td>51% (0,6 мм)</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+13°C / +9°C</td><td>92% (5,5 мм)</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+17°C / +6°C</td><td>2%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+12°C / +6°C</td><td>96% (4,3 мм)</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+12°C / +2°C</td><td>70%</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+10°C / +1°C</td><td>61%</td><td>2 м/с</td><td>снегопад</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+12°C / +5°C</td><td>43%</td><td>4 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+16°C / +8°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+9°C / +5°C</td><td>66% (0,8 мм)</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+12°C / +8°C</td><td>100% (1,7 мм)</td><td>5 м/с</td><td>морось</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+13°C / +8°C</td><td>85% (1,5 мм)</td><td>4 м/с</td><td>морось</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+16°C / +9°C</td><td>2%</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+13°C / +9°C</td><td>97% (2,5 мм)</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+14°C / +7°C</td><td>6%</td><td>3 м/с</td><td>туман</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 14°C завтра и 16°C послезавтра. Бишкек завтра: +14°C / +4°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 24 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 24 ноя 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (24-ноябрь, 2026-ж.), 17 шаар. Эң жылуу: Жалал-Абад +19°C; эң суук түн: Каракол 0°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "24-ноябрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (24-ноябрь, 2026-ж.). Эң жылуу: Жалал-Абад +19°C; эң суук түн: Каракол 0°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (24-ноябрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/jalal-abad\">Жалал-Абад</a>: +19°C.</li><li>Түнкүсүн эң суук — <a href=\"/karakol\">Каракол</a>: 0°C.</li><li>Жаан-чачын ыктымалдыгы эң жогору — <a href=\"/kant\">Кант</a> (100%). 17 шаардын 10 шаарында ыктымалдык 50% же андан жогору.</li><li>Шамал эң катуу — <a href=\"/bishkek\">Бишкек</a>: 6 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 13°C, кечээкиден 3° суук (16°C). Эң чоң өзгөрүү — <a href=\"/tokmok\">Токмок</a>: кечээ +21°C, бүгүн +13°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+14°C / +8°C</td><td>95% (9,7 мм)</td><td>6 м/с</td><td>нөшөр</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+16°C / +8°C</td><td>4%</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+19°C / +6°C</td><td>22%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+10°C / 0°C</td><td>51% (0,6 мм)</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+13°C / +9°C</td><td>92% (5,5 мм)</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+17°C / +6°C</td><td>2%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+12°C / +6°C</td><td>96% (4,3 мм)</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+12°C / +2°C</td><td>70%</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+10°C / +1°C</td><td>61%</td><td>2 м/с</td><td>кар жаайт</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+12°C / +5°C</td><td>43%</td><td>4 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+16°C / +8°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+9°C / +5°C</td><td>66% (0,8 мм)</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+12°C / +8°C</td><td>100% (1,7 мм)</td><td>5 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+13°C / +8°C</td><td>85% (1,5 мм)</td><td>4 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+16°C / +9°C</td><td>2%</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+13°C / +9°C</td><td>97% (2,5 мм)</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+14°C / +7°C</td><td>6%</td><td>3 м/с</td><td>туман</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 14°C, бүрсүгүнү 16°C. Бишкекте эртең: +14°C / +4°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-23",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-23",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 23 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 23 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather on 23 November 2026 for 17 cities. Warmest: Tokmok +20°C; coldest night: Karakol -3°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "23 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 23 November 2026. Warmest: Tokmok +20°C; coldest night: Karakol -3°C.",
+        "content": "<p>Weather across Kyrgyzstan on 23 November 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/tokmok\">Tokmok</a>, up to +20°C.</li><li>Coldest night: <a href=\"/karakol\">Karakol</a>, down to -3°C.</li><li>No city has more than a 0% chance of rain or snow, so it should be a mostly dry day.</li><li>Strongest wind: <a href=\"/tokmok\">Tokmok</a>, up to 16 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 16°C, 2° warmer than yesterday (14°C). The biggest change is in <a href=\"/tokmok\">Tokmok</a>: +16°C yesterday, +20°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+19°C / +5°C</td><td>0%</td><td>11 km/h</td><td>overcast</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+17°C / +5°C</td><td>0%</td><td>11 km/h</td><td>overcast</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+18°C / +4°C</td><td>0%</td><td>7 km/h</td><td>overcast</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+7°C / -3°C</td><td>0%</td><td>4 km/h</td><td>fog</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+20°C / +7°C</td><td>0%</td><td>16 km/h</td><td>overcast</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+19°C / +4°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+20°C / +2°C</td><td>0%</td><td>9 km/h</td><td>overcast</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+9°C / 0°C</td><td>0%</td><td>7 km/h</td><td>fog</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+11°C / -2°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+20°C / +6°C</td><td>0%</td><td>12 km/h</td><td>overcast</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+16°C / +6°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+7°C / +3°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+20°C / +6°C</td><td>0%</td><td>12 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+18°C / +5°C</td><td>0%</td><td>14 km/h</td><td>fog</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+16°C / +7°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+14°C / +6°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+19°C / +5°C</td><td>0%</td><td>9 km/h</td><td>overcast</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 14°C tomorrow and 14°C the day after. Bishkek tomorrow: +14°C / +8°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 23 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 23 ноя 2026",
+        "seoDesc": "Погода в Кыргызстане на 23 ноября 2026 г. по 17 городам. Теплее всего: Токмок +20°C; самая холодная ночь: Каракол -3°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "23 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 23 ноября 2026 г. Теплее всего: Токмок +20°C; самая холодная ночь: Каракол -3°C.",
+        "content": "<p>Погода в Кыргызстане на 23 ноября 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/tokmok\">Токмок</a>: до +20°C.</li><li>Самая холодная ночь — <a href=\"/karakol\">Каракол</a>: до -3°C.</li><li>Ни в одном городе вероятность осадков не превышает 0% — день в основном сухой.</li><li>Самый сильный ветер — <a href=\"/tokmok\">Токмок</a>: до 4 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 16°C, на 2° теплее, чем вчера (14°C). Сильнее всего изменилась погода — <a href=\"/tokmok\">Токмок</a>: вчера +16°C, сегодня +20°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+19°C / +5°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+17°C / +5°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+18°C / +4°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+7°C / -3°C</td><td>0%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+20°C / +7°C</td><td>0%</td><td>4 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+19°C / +4°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+20°C / +2°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+9°C / 0°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+11°C / -2°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+20°C / +6°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+16°C / +6°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+7°C / +3°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+20°C / +6°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+18°C / +5°C</td><td>0%</td><td>4 м/с</td><td>туман</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+16°C / +7°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+14°C / +6°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+19°C / +5°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 14°C завтра и 14°C послезавтра. Бишкек завтра: +14°C / +8°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 23 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 23 ноя 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (23-ноябрь, 2026-ж.), 17 шаар. Эң жылуу: Токмок +20°C; эң суук түн: Каракол -3°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "23-ноябрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (23-ноябрь, 2026-ж.). Эң жылуу: Токмок +20°C; эң суук түн: Каракол -3°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (23-ноябрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/tokmok\">Токмок</a>: +20°C.</li><li>Түнкүсүн эң суук — <a href=\"/karakol\">Каракол</a>: -3°C.</li><li>Бир да шаарда жаан-чачын ыктымалдыгы 0% ашпайт — күн негизинен кургак.</li><li>Шамал эң катуу — <a href=\"/tokmok\">Токмок</a>: 4 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 16°C, кечээкиден 2° жылуу (14°C). Эң чоң өзгөрүү — <a href=\"/tokmok\">Токмок</a>: кечээ +16°C, бүгүн +20°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+19°C / +5°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+17°C / +5°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+18°C / +4°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+7°C / -3°C</td><td>0%</td><td>1 м/с</td><td>туман</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+20°C / +7°C</td><td>0%</td><td>4 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+19°C / +4°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+20°C / +2°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+9°C / 0°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+11°C / -2°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+20°C / +6°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+16°C / +6°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+7°C / +3°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+20°C / +6°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+18°C / +5°C</td><td>0%</td><td>4 м/с</td><td>туман</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+16°C / +7°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+14°C / +6°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+19°C / +5°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 14°C, бүрсүгүнү 14°C. Бишкекте эртең: +14°C / +8°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-22",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-22",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 22 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 22 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather on 22 November 2026 for 17 cities. Warmest: Jalal-Abad +17°C; coldest night: Karakol -4°C. Rain chances, wind and a two-day outlook.",
+        "category": "Weather Forecast",
+        "date": "22 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Weather in 17 Kyrgyzstan cities on 22 November 2026. Warmest: Jalal-Abad +17°C; coldest night: Karakol -4°C.",
+        "content": "<p>Weather across Kyrgyzstan on 22 November 2026: forecast highs, lows, rain chances and wind for all 17 cities covered by Pogoda.kg. Figures come from the Open-Meteo forecast collected at 09:20 Bishkek time and can change during the day.</p><h3>Today’s highlights</h3><ul><li>Warmest afternoon: <a href=\"/jalal-abad\">Jalal-Abad</a>, up to +17°C.</li><li>Coldest night: <a href=\"/karakol\">Karakol</a>, down to -4°C.</li><li>No city has more than a 4% chance of rain or snow, so it should be a mostly dry day.</li><li>Strongest wind: <a href=\"/tokmok\">Tokmok</a>, up to 10 km/h.</li></ul><h3>Compared with yesterday</h3><p>The average daytime high across the 17 cities is 14°C, 1° cooler than yesterday (15°C). The biggest change is in <a href=\"/tokmok\">Tokmok</a>: +20°C yesterday, +16°C today.</p><h3>All 17 cities</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">City</th><th scope=\"col\">Region</th><th scope=\"col\">High / low</th><th scope=\"col\">Rain chance</th><th scope=\"col\">Wind</th><th scope=\"col\">Sky</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Bishkek</a></td><td>Chuy Region</td><td>+16°C / +6°C</td><td>0%</td><td>7 km/h</td><td>overcast</td></tr><tr><td><a href=\"/osh\">Osh</a></td><td>Osh Region</td><td>+15°C / +5°C</td><td>0%</td><td>9 km/h</td><td>overcast</td></tr><tr><td><a href=\"/jalal-abad\">Jalal-Abad</a></td><td>Jalal-Abad Region</td><td>+17°C / +3°C</td><td>0%</td><td>6 km/h</td><td>overcast</td></tr><tr><td><a href=\"/karakol\">Karakol</a></td><td>Issyk-Kul Region</td><td>+6°C / -4°C</td><td>0%</td><td>6 km/h</td><td>fog</td></tr><tr><td><a href=\"/tokmok\">Tokmok</a></td><td>Chuy Region</td><td>+16°C / +5°C</td><td>0%</td><td>10 km/h</td><td>overcast</td></tr><tr><td><a href=\"/uzgen\">Uzgen</a></td><td>Osh Region</td><td>+16°C / +5°C</td><td>0%</td><td>5 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kara-balta\">Kara-Balta</a></td><td>Chuy Region</td><td>+17°C / +3°C</td><td>0%</td><td>9 km/h</td><td>overcast</td></tr><tr><td><a href=\"/balykchy\">Balykchy</a></td><td>Issyk-Kul Region</td><td>+8°C / 0°C</td><td>0%</td><td>7 km/h</td><td>fog</td></tr><tr><td><a href=\"/naryn\">Naryn</a></td><td>Naryn Region</td><td>+9°C / -2°C</td><td>4%</td><td>4 km/h</td><td>overcast</td></tr><tr><td><a href=\"/talas\">Talas</a></td><td>Talas Region</td><td>+17°C / +5°C</td><td>2%</td><td>9 km/h</td><td>overcast</td></tr><tr><td><a href=\"/batken\">Batken</a></td><td>Batken Region</td><td>+14°C / +6°C</td><td>0%</td><td>8 km/h</td><td>overcast</td></tr><tr><td><a href=\"/cholpon-ata\">Cholpon-Ata</a></td><td>Issyk-Kul Region</td><td>+7°C / +3°C</td><td>4%</td><td>7 km/h</td><td>drizzle</td></tr><tr><td><a href=\"/kant\">Kant</a></td><td>Chuy Region</td><td>+16°C / +5°C</td><td>0%</td><td>10 km/h</td><td>overcast</td></tr><tr><td><a href=\"/kemin\">Kemin</a></td><td>Chuy Region</td><td>+15°C / +3°C</td><td>0%</td><td>9 km/h</td><td>fog</td></tr><tr><td><a href=\"/kyzyl-kiya\">Kyzyl-Kiya</a></td><td>Batken Region</td><td>+14°C / +5°C</td><td>0%</td><td>6 km/h</td><td>mostly clear</td></tr><tr><td><a href=\"/toktogul\">Toktogul</a></td><td>Jalal-Abad Region</td><td>+13°C / +7°C</td><td>0%</td><td>4 km/h</td><td>overcast</td></tr><tr><td><a href=\"/razzakov\">Razzakov</a></td><td>Batken Region</td><td>+15°C / +4°C</td><td>0%</td><td>10 km/h</td><td>fog</td></tr></tbody></table></div><h3>Next two days</h3><p>Average daytime highs across the country: 16°C tomorrow and 14°C the day after. Bishkek tomorrow: +18°C / +5°C.</p><h3>Before travelling</h3><p>Mountain weather changes faster than city weather. Before crossing a pass, check the <a href=\"/passes\">mountain pass forecast</a> and official road information from the Ministry of Transport.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 22 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 22 ноя 2026",
+        "seoDesc": "Погода в Кыргызстане на 22 ноября 2026 г. по 17 городам. Теплее всего: Джалал-Абад +17°C; самая холодная ночь: Каракол -4°C. Осадки, ветер и прогноз на два дня.",
+        "category": "Прогноз погоды",
+        "date": "22 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Погода в 17 городах Кыргызстана на 22 ноября 2026 г. Теплее всего: Джалал-Абад +17°C; самая холодная ночь: Каракол -4°C.",
+        "content": "<p>Погода в Кыргызстане на 22 ноября 2026 г.: прогноз максимальной и минимальной температуры, вероятности осадков и ветра для всех 17 городов на Pogoda.kg. Данные — прогноз Open-Meteo, полученный в 09:20 по времени Бишкека; в течение дня он может измениться.</p><h3>Главное за день</h3><ul><li>Самый тёплый день — <a href=\"/jalal-abad\">Джалал-Абад</a>: до +17°C.</li><li>Самая холодная ночь — <a href=\"/karakol\">Каракол</a>: до -4°C.</li><li>Ни в одном городе вероятность осадков не превышает 4% — день в основном сухой.</li><li>Самый сильный ветер — <a href=\"/tokmok\">Токмок</a>: до 3 м/с.</li></ul><h3>По сравнению со вчерашним днём</h3><p>Средняя дневная температура по 17 городам — 14°C, на 1° холоднее, чем вчера (15°C). Сильнее всего изменилась погода — <a href=\"/tokmok\">Токмок</a>: вчера +20°C, сегодня +16°C.</p><h3>Все 17 городов</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Город</th><th scope=\"col\">Область</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Осадки</th><th scope=\"col\">Ветер</th><th scope=\"col\">Погода</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чуйская область</td><td>+16°C / +6°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ошская область</td><td>+15°C / +5°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/jalal-abad\">Джалал-Абад</a></td><td>Джалал-Абадская область</td><td>+17°C / +3°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Иссык-Кульская область</td><td>+6°C / -4°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чуйская область</td><td>+16°C / +5°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/uzgen\">Узген</a></td><td>Ошская область</td><td>+16°C / +5°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чуйская область</td><td>+17°C / +3°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Иссык-Кульская область</td><td>+8°C / 0°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарынская область</td><td>+9°C / -2°C</td><td>4%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Таласская область</td><td>+17°C / +5°C</td><td>2%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткенская область</td><td>+14°C / +6°C</td><td>0%</td><td>2 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Иссык-Кульская область</td><td>+7°C / +3°C</td><td>4%</td><td>2 м/с</td><td>морось</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чуйская область</td><td>+16°C / +5°C</td><td>0%</td><td>3 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чуйская область</td><td>+15°C / +3°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кия</a></td><td>Баткенская область</td><td>+14°C / +5°C</td><td>0%</td><td>2 м/с</td><td>в основном ясно</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Джалал-Абадская область</td><td>+13°C / +7°C</td><td>0%</td><td>1 м/с</td><td>пасмурно</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткенская область</td><td>+15°C / +4°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr></tbody></table></div><h3>Следующие два дня</h3><p>Средняя дневная температура по стране: 16°C завтра и 14°C послезавтра. Бишкек завтра: +18°C / +5°C.</p><h3>Перед поездкой</h3><p>В горах погода меняется быстрее, чем в городах. Перед поездкой через перевал посмотрите <a href=\"/passes\">прогноз для перевалов</a> и официальную информацию о проезжаемости Министерства транспорта.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 22 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 22 ноя 2026",
+        "seoDesc": "Кыргызстандагы аба ырайы (22-ноябрь, 2026-ж.), 17 шаар. Эң жылуу: Жалал-Абад +17°C; эң суук түн: Каракол -4°C. Жаан-чачын, шамал жана эки күндүк божомол.",
+        "category": "Аба ырайы божомолу",
+        "date": "22-ноябрь, 2026-ж.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Кыргызстандын 17 шаарындагы аба ырайы (22-ноябрь, 2026-ж.). Эң жылуу: Жалал-Абад +17°C; эң суук түн: Каракол -4°C.",
+        "content": "<p>Кыргызстандагы аба ырайы (22-ноябрь, 2026-ж.): Pogoda.kg камтыган 17 шаар боюнча эң жогорку жана эң төмөнкү температура, жаан-чачын ыктымалдыгы жана шамал. Маалымат Бишкек убактысы менен саат 09:20да алынган Open-Meteo божомолуна негизделет жана күн ичинде өзгөрүшү мүмкүн.</p><h3>Күндүн негизгилери</h3><ul><li>Күндүз эң жылуу — <a href=\"/jalal-abad\">Жалал-Абад</a>: +17°C.</li><li>Түнкүсүн эң суук — <a href=\"/karakol\">Каракол</a>: -4°C.</li><li>Бир да шаарда жаан-чачын ыктымалдыгы 4% ашпайт — күн негизинен кургак.</li><li>Шамал эң катуу — <a href=\"/tokmok\">Токмок</a>: 3 м/с.</li></ul><h3>Кечээ менен салыштырганда</h3><p>17 шаардын орточо күндүзгү температурасы — 14°C, кечээкиден 1° суук (15°C). Эң чоң өзгөрүү — <a href=\"/tokmok\">Токмок</a>: кечээ +20°C, бүгүн +16°C.</p><h3>17 шаардын баары</h3><div class=\"table-scroll\"><table class=\"forecast-table\"><thead><tr><th scope=\"col\">Шаар</th><th scope=\"col\">Облус</th><th scope=\"col\">Макс. / мин.</th><th scope=\"col\">Жаан-чачын</th><th scope=\"col\">Шамал</th><th scope=\"col\">Абал</th></tr></thead><tbody><tr><td><a href=\"/bishkek\">Бишкек</a></td><td>Чүй облусу</td><td>+16°C / +6°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/osh\">Ош</a></td><td>Ош облусу</td><td>+15°C / +5°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/jalal-abad\">Жалал-Абад</a></td><td>Жалал-Абад облусу</td><td>+17°C / +3°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/karakol\">Каракол</a></td><td>Ысык-Көл облусу</td><td>+6°C / -4°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/tokmok\">Токмок</a></td><td>Чүй облусу</td><td>+16°C / +5°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/uzgen\">Өзгөн</a></td><td>Ош облусу</td><td>+16°C / +5°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kara-balta\">Кара-Балта</a></td><td>Чүй облусу</td><td>+17°C / +3°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/balykchy\">Балыкчы</a></td><td>Ысык-Көл облусу</td><td>+8°C / 0°C</td><td>0%</td><td>2 м/с</td><td>туман</td></tr><tr><td><a href=\"/naryn\">Нарын</a></td><td>Нарын облусу</td><td>+9°C / -2°C</td><td>4%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/talas\">Талас</a></td><td>Талас облусу</td><td>+17°C / +5°C</td><td>2%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/batken\">Баткен</a></td><td>Баткен облусу</td><td>+14°C / +6°C</td><td>0%</td><td>2 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/cholpon-ata\">Чолпон-Ата</a></td><td>Ысык-Көл облусу</td><td>+7°C / +3°C</td><td>4%</td><td>2 м/с</td><td>майда жамгыр</td></tr><tr><td><a href=\"/kant\">Кант</a></td><td>Чүй облусу</td><td>+16°C / +5°C</td><td>0%</td><td>3 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/kemin\">Кемин</a></td><td>Чүй облусу</td><td>+15°C / +3°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr><tr><td><a href=\"/kyzyl-kiya\">Кызыл-Кыя</a></td><td>Баткен облусу</td><td>+14°C / +5°C</td><td>0%</td><td>2 м/с</td><td>негизинен ачык</td></tr><tr><td><a href=\"/toktogul\">Токтогул</a></td><td>Жалал-Абад облусу</td><td>+13°C / +7°C</td><td>0%</td><td>1 м/с</td><td>бүркөк</td></tr><tr><td><a href=\"/razzakov\">Раззаков</a></td><td>Баткен облусу</td><td>+15°C / +4°C</td><td>0%</td><td>3 м/с</td><td>туман</td></tr></tbody></table></div><h3>Кийинки эки күн</h3><p>Өлкө боюнча орточо күндүзгү температура: эртең 16°C, бүрсүгүнү 14°C. Бишкекте эртең: +18°C / +5°C.</p><h3>Жолго чыгаарда</h3><p>Тоолордо аба ырайы шаарларга караганда тезирээк өзгөрөт. Ашуу аркылуу жолго чыгардан мурун <a href=\"/passes\">ашуулардын божомолун</a> жана Транспорт министрлигинин расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-21",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-21",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 21 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 21 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 21 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "21 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 21 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 21 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +18°C / +7°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +16°C / +5°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +5°C / -5°C, rain chance 0%, foggy.</li><li><strong>Naryn:</strong> +9°C / -2°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +17°C / +4°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 21 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 21 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 21 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "21 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 21 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 21 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +18°C / +7°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +16°C / +5°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +5°C / -5°C, вероятность осадков 0%, туман.</li><li><strong>Нарын:</strong> +9°C / -2°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +17°C / +4°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 21 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 21 ноя 2026",
+        "seoDesc": "2026-ж., 21-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 21-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 21-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 21-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +18°C / +7°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +16°C / +5°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +5°C / -5°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Нарын:</strong> +9°C / -2°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +17°C / +4°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-20",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-20",
+    "image": "/assets/images/generated/bishkek-chuy-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 20 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 20 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 20 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "20 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 20 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 20 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +18°C / +6°C, rain chance 10%, overcast.</li><li><strong>Osh:</strong> +18°C / +4°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +4°C / -5°C, rain chance 6%, foggy.</li><li><strong>Naryn:</strong> +9°C / -2°C, rain chance 0%, mostly clear.</li><li><strong>Jalal-Abad:</strong> +21°C / +4°C, rain chance 18%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 20 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 20 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 20 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "20 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 20 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 20 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +18°C / +6°C, вероятность осадков 10%, пасмурно.</li><li><strong>Ош:</strong> +18°C / +4°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +4°C / -5°C, вероятность осадков 6%, туман.</li><li><strong>Нарын:</strong> +9°C / -2°C, вероятность осадков 0%, в основном ясно.</li><li><strong>Жалал-Абад:</strong> +21°C / +4°C, вероятность осадков 18%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 20 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 20 ноя 2026",
+        "seoDesc": "2026-ж., 20-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 20-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 20-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 20-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +18°C / +6°C, жаан-чачын ыктымалдыгы 10%, булуттуу.</li><li><strong>Ош:</strong> +18°C / +4°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +4°C / -5°C, жаан-чачын ыктымалдыгы 6%, туман.</li><li><strong>Нарын:</strong> +9°C / -2°C, жаан-чачын ыктымалдыгы 0%, негизинен ачык.</li><li><strong>Жалал-Абад:</strong> +21°C / +4°C, жаан-чачын ыктымалдыгы 18%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-19",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-19",
+    "image": "/assets/images/generated/daily-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 19 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 19 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 19 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "19 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 19 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 19 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +18°C / +3°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +15°C / +4°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +3°C / -7°C, rain chance 0%, foggy.</li><li><strong>Naryn:</strong> +9°C / -3°C, rain chance 0%, partly cloudy.</li><li><strong>Jalal-Abad:</strong> +18°C / +3°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 19 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 19 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 19 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "19 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 19 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 19 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +18°C / +3°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +15°C / +4°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +3°C / -7°C, вероятность осадков 0%, туман.</li><li><strong>Нарын:</strong> +9°C / -3°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Жалал-Абад:</strong> +18°C / +3°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 19 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 19 ноя 2026",
+        "seoDesc": "2026-ж., 19-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 19-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 19-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 19-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +18°C / +3°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +15°C / +4°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +3°C / -7°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Нарын:</strong> +9°C / -3°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Жалал-Абад:</strong> +18°C / +3°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-18",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-18",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 18 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 18 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 18 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "18 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 18 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 18 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +13°C / +2°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +12°C / +5°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +2°C / -9°C, rain chance 0%, foggy.</li><li><strong>Naryn:</strong> +7°C / -4°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +15°C / +3°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 18 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 18 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 18 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "18 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 18 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 18 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +13°C / +2°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +12°C / +5°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +2°C / -9°C, вероятность осадков 0%, туман.</li><li><strong>Нарын:</strong> +7°C / -4°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +15°C / +3°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 18 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 18 ноя 2026",
+        "seoDesc": "2026-ж., 18-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 18-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 18-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 18-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +13°C / +2°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +12°C / +5°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +2°C / -9°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Нарын:</strong> +7°C / -4°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +15°C / +3°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-17",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-17",
+    "image": "/assets/images/generated/toktogul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 17 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 17 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 17 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "17 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 17 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 17 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +13°C / -3°C, rain chance 0%, foggy.</li><li><strong>Osh:</strong> +13°C / +2°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> -1°C / -13°C, rain chance 0%, foggy.</li><li><strong>Naryn:</strong> +7°C / -5°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +14°C / +1°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 17 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 17 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 17 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "17 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 17 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 17 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +13°C / -3°C, вероятность осадков 0%, туман.</li><li><strong>Ош:</strong> +13°C / +2°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> -1°C / -13°C, вероятность осадков 0%, туман.</li><li><strong>Нарын:</strong> +7°C / -5°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +14°C / +1°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 17 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 17 ноя 2026",
+        "seoDesc": "2026-ж., 17-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 17-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 17-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 17-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +13°C / -3°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Ош:</strong> +13°C / +2°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> -1°C / -13°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Нарын:</strong> +7°C / -5°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +14°C / +1°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-16",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-16",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 16 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 16 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 16 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "16 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 16 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 16 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +9°C / -2°C, rain chance 2%, foggy.</li><li><strong>Osh:</strong> +12°C / +1°C, rain chance 0%, clear.</li><li><strong>Karakol:</strong> -1°C / -9°C, rain chance 100%, unavailable.</li><li><strong>Naryn:</strong> +5°C / -5°C, rain chance 0%, clear.</li><li><strong>Jalal-Abad:</strong> +14°C / 0°C, rain chance 0%, clear.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 16 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 16 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 16 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "16 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 16 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 16 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +9°C / -2°C, вероятность осадков 2%, туман.</li><li><strong>Ош:</strong> +12°C / +1°C, вероятность осадков 0%, ясно.</li><li><strong>Каракол:</strong> -1°C / -9°C, вероятность осадков 100%, нет данных.</li><li><strong>Нарын:</strong> +5°C / -5°C, вероятность осадков 0%, ясно.</li><li><strong>Жалал-Абад:</strong> +14°C / 0°C, вероятность осадков 0%, ясно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 16 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 16 ноя 2026",
+        "seoDesc": "2026-ж., 16-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 16-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 16-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 16-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +9°C / -2°C, жаан-чачын ыктымалдыгы 2%, туман.</li><li><strong>Ош:</strong> +12°C / +1°C, жаан-чачын ыктымалдыгы 0%, ачык.</li><li><strong>Каракол:</strong> -1°C / -9°C, жаан-чачын ыктымалдыгы 100%, маалымат жок.</li><li><strong>Нарын:</strong> +5°C / -5°C, жаан-чачын ыктымалдыгы 0%, ачык.</li><li><strong>Жалал-Абад:</strong> +14°C / 0°C, жаан-чачын ыктымалдыгы 0%, ачык.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-15",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-15",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 15 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 15 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 15 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "15 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 15 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 15 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +9°C / -1°C, rain chance 1%, overcast.</li><li><strong>Osh:</strong> +11°C / +1°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +4°C / -5°C, rain chance 93%, unavailable.</li><li><strong>Naryn:</strong> +5°C / -5°C, rain chance 0%, foggy.</li><li><strong>Jalal-Abad:</strong> +13°C / +1°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 15 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 15 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 15 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "15 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 15 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 15 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +9°C / -1°C, вероятность осадков 1%, пасмурно.</li><li><strong>Ош:</strong> +11°C / +1°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +4°C / -5°C, вероятность осадков 93%, нет данных.</li><li><strong>Нарын:</strong> +5°C / -5°C, вероятность осадков 0%, туман.</li><li><strong>Жалал-Абад:</strong> +13°C / +1°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 15 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 15 ноя 2026",
+        "seoDesc": "2026-ж., 15-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 15-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 15-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 15-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +9°C / -1°C, жаан-чачын ыктымалдыгы 1%, булуттуу.</li><li><strong>Ош:</strong> +11°C / +1°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +4°C / -5°C, жаан-чачын ыктымалдыгы 93%, маалымат жок.</li><li><strong>Нарын:</strong> +5°C / -5°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Жалал-Абад:</strong> +13°C / +1°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-14",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-14",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 14 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 14 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 14 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "14 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 14 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 14 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +9°C / -4°C, rain chance 0%, foggy.</li><li><strong>Osh:</strong> +9°C / -2°C, rain chance 0%, foggy.</li><li><strong>Karakol:</strong> +5°C / -4°C, rain chance 39%, snowy.</li><li><strong>Naryn:</strong> +3°C / -5°C, rain chance 33%, overcast.</li><li><strong>Jalal-Abad:</strong> +10°C / +2°C, rain chance 4%, foggy.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 14 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 14 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 14 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "14 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 14 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 14 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +9°C / -4°C, вероятность осадков 0%, туман.</li><li><strong>Ош:</strong> +9°C / -2°C, вероятность осадков 0%, туман.</li><li><strong>Каракол:</strong> +5°C / -4°C, вероятность осадков 39%, снег.</li><li><strong>Нарын:</strong> +3°C / -5°C, вероятность осадков 33%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +10°C / +2°C, вероятность осадков 4%, туман.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 14 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 14 ноя 2026",
+        "seoDesc": "2026-ж., 14-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 14-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 14-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 14-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +9°C / -4°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Ош:</strong> +9°C / -2°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Каракол:</strong> +5°C / -4°C, жаан-чачын ыктымалдыгы 39%, кар.</li><li><strong>Нарын:</strong> +3°C / -5°C, жаан-чачын ыктымалдыгы 33%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +10°C / +2°C, жаан-чачын ыктымалдыгы 4%, туман.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-13",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-13",
+    "image": "/assets/images/generated/bishkek-chuy-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 13 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 13 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 13 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "13 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 13 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 13 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +6°C / 0°C, rain chance 0%, foggy.</li><li><strong>Osh:</strong> +6°C / +2°C, rain chance 100%, rainy.</li><li><strong>Karakol:</strong> +7°C / -1°C, rain chance 49%, drizzly.</li><li><strong>Naryn:</strong> +7°C / -2°C, rain chance 100%, unavailable.</li><li><strong>Jalal-Abad:</strong> +6°C / +4°C, rain chance 100%, showery.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 13 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 13 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 13 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "13 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 13 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 13 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +6°C / 0°C, вероятность осадков 0%, туман.</li><li><strong>Ош:</strong> +6°C / +2°C, вероятность осадков 100%, дождь.</li><li><strong>Каракол:</strong> +7°C / -1°C, вероятность осадков 49%, морось.</li><li><strong>Нарын:</strong> +7°C / -2°C, вероятность осадков 100%, нет данных.</li><li><strong>Жалал-Абад:</strong> +6°C / +4°C, вероятность осадков 100%, ливни.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 13 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 13 ноя 2026",
+        "seoDesc": "2026-ж., 13-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 13-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 13-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 13-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +6°C / 0°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Ош:</strong> +6°C / +2°C, жаан-чачын ыктымалдыгы 100%, жамгыр.</li><li><strong>Каракол:</strong> +7°C / -1°C, жаан-чачын ыктымалдыгы 49%, майда жамгыр.</li><li><strong>Нарын:</strong> +7°C / -2°C, жаан-чачын ыктымалдыгы 100%, маалымат жок.</li><li><strong>Жалал-Абад:</strong> +6°C / +4°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-12",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-12",
+    "image": "/assets/images/generated/daily-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 12 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 12 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 12 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "12 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 12 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 12 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +3°C / +1°C, rain chance 90%, unavailable.</li><li><strong>Osh:</strong> +9°C / +3°C, rain chance 2%, foggy.</li><li><strong>Karakol:</strong> +7°C / -2°C, rain chance 46%, snowy.</li><li><strong>Naryn:</strong> +6°C / -2°C, rain chance 90%, unavailable.</li><li><strong>Jalal-Abad:</strong> +11°C / +3°C, rain chance 69%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 12 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 12 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 12 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "12 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 12 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 12 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +3°C / +1°C, вероятность осадков 90%, нет данных.</li><li><strong>Ош:</strong> +9°C / +3°C, вероятность осадков 2%, туман.</li><li><strong>Каракол:</strong> +7°C / -2°C, вероятность осадков 46%, снег.</li><li><strong>Нарын:</strong> +6°C / -2°C, вероятность осадков 90%, нет данных.</li><li><strong>Жалал-Абад:</strong> +11°C / +3°C, вероятность осадков 69%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 12 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 12 ноя 2026",
+        "seoDesc": "2026-ж., 12-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 12-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 12-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 12-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +3°C / +1°C, жаан-чачын ыктымалдыгы 90%, маалымат жок.</li><li><strong>Ош:</strong> +9°C / +3°C, жаан-чачын ыктымалдыгы 2%, туман.</li><li><strong>Каракол:</strong> +7°C / -2°C, жаан-чачын ыктымалдыгы 46%, кар.</li><li><strong>Нарын:</strong> +6°C / -2°C, жаан-чачын ыктымалдыгы 90%, маалымат жок.</li><li><strong>Жалал-Абад:</strong> +11°C / +3°C, жаан-чачын ыктымалдыгы 69%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-11",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-11",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 11 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 11 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 11 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "11 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 11 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 11 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +12°C / +2°C, rain chance 100%, unavailable.</li><li><strong>Osh:</strong> +10°C / +5°C, rain chance 100%, showery.</li><li><strong>Karakol:</strong> +7°C / +1°C, rain chance 80%, drizzly.</li><li><strong>Naryn:</strong> +6°C / +1°C, rain chance 94%, unavailable.</li><li><strong>Jalal-Abad:</strong> +10°C / +7°C, rain chance 100%, showery.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 11 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 11 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 11 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "11 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 11 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 11 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +12°C / +2°C, вероятность осадков 100%, нет данных.</li><li><strong>Ош:</strong> +10°C / +5°C, вероятность осадков 100%, ливни.</li><li><strong>Каракол:</strong> +7°C / +1°C, вероятность осадков 80%, морось.</li><li><strong>Нарын:</strong> +6°C / +1°C, вероятность осадков 94%, нет данных.</li><li><strong>Жалал-Абад:</strong> +10°C / +7°C, вероятность осадков 100%, ливни.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 11 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 11 ноя 2026",
+        "seoDesc": "2026-ж., 11-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 11-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 11-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 11-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +12°C / +2°C, жаан-чачын ыктымалдыгы 100%, маалымат жок.</li><li><strong>Ош:</strong> +10°C / +5°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li><li><strong>Каракол:</strong> +7°C / +1°C, жаан-чачын ыктымалдыгы 80%, майда жамгыр.</li><li><strong>Нарын:</strong> +6°C / +1°C, жаан-чачын ыктымалдыгы 94%, маалымат жок.</li><li><strong>Жалал-Абад:</strong> +10°C / +7°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-10",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-10",
+    "image": "/assets/images/generated/toktogul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 10 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 10 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 10 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "10 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 10 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 10 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +19°C / +10°C, rain chance 97%, showery.</li><li><strong>Osh:</strong> +16°C / +10°C, rain chance 63%, showery.</li><li><strong>Karakol:</strong> +13°C / +2°C, rain chance 2%, overcast.</li><li><strong>Naryn:</strong> +13°C / +1°C, rain chance 6%, overcast.</li><li><strong>Jalal-Abad:</strong> +17°C / +9°C, rain chance 49%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 10 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 10 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 10 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "10 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 10 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 10 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +19°C / +10°C, вероятность осадков 97%, ливни.</li><li><strong>Ош:</strong> +16°C / +10°C, вероятность осадков 63%, ливни.</li><li><strong>Каракол:</strong> +13°C / +2°C, вероятность осадков 2%, пасмурно.</li><li><strong>Нарын:</strong> +13°C / +1°C, вероятность осадков 6%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +17°C / +9°C, вероятность осадков 49%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 10 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 10 ноя 2026",
+        "seoDesc": "2026-ж., 10-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 10-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 10-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 10-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +19°C / +10°C, жаан-чачын ыктымалдыгы 97%, нөшөр.</li><li><strong>Ош:</strong> +16°C / +10°C, жаан-чачын ыктымалдыгы 63%, нөшөр.</li><li><strong>Каракол:</strong> +13°C / +2°C, жаан-чачын ыктымалдыгы 2%, булуттуу.</li><li><strong>Нарын:</strong> +13°C / +1°C, жаан-чачын ыктымалдыгы 6%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +17°C / +9°C, жаан-чачын ыктымалдыгы 49%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-09",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-09",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 9 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 9 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 9 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "9 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 9 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 9 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +25°C / +9°C, rain chance 2%, overcast.</li><li><strong>Osh:</strong> +20°C / +10°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +12°C / 0°C, rain chance 0%, foggy.</li><li><strong>Naryn:</strong> +12°C / -1°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +22°C / +10°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 9 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 9 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 9 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "9 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 9 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 9 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +25°C / +9°C, вероятность осадков 2%, пасмурно.</li><li><strong>Ош:</strong> +20°C / +10°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +12°C / 0°C, вероятность осадков 0%, туман.</li><li><strong>Нарын:</strong> +12°C / -1°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +22°C / +10°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 9 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 9 ноя 2026",
+        "seoDesc": "2026-ж., 9-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 9-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 9-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 9-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +25°C / +9°C, жаан-чачын ыктымалдыгы 2%, булуттуу.</li><li><strong>Ош:</strong> +20°C / +10°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +12°C / 0°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Нарын:</strong> +12°C / -1°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +22°C / +10°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-08",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-08",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 8 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 8 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 8 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "8 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 8 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 8 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +25°C / +8°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +21°C / +10°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +13°C / -1°C, rain chance 0%, foggy.</li><li><strong>Naryn:</strong> +13°C / 0°C, rain chance 0%, partly cloudy.</li><li><strong>Jalal-Abad:</strong> +24°C / +7°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 8 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 8 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 8 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "8 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 8 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 8 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +25°C / +8°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +21°C / +10°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +13°C / -1°C, вероятность осадков 0%, туман.</li><li><strong>Нарын:</strong> +13°C / 0°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Жалал-Абад:</strong> +24°C / +7°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 8 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 8 ноя 2026",
+        "seoDesc": "2026-ж., 8-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 8-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 8-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 8-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +25°C / +8°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +21°C / +10°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +13°C / -1°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Нарын:</strong> +13°C / 0°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Жалал-Абад:</strong> +24°C / +7°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-07",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-07",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 7 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 7 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 7 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "7 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 7 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 7 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +23°C / +8°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +19°C / +9°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +10°C / 0°C, rain chance 0%, partly cloudy.</li><li><strong>Naryn:</strong> +13°C / -1°C, rain chance 0%, partly cloudy.</li><li><strong>Jalal-Abad:</strong> +20°C / +8°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 7 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 7 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 7 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "7 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 7 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 7 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +23°C / +8°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +19°C / +9°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +10°C / 0°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Нарын:</strong> +13°C / -1°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Жалал-Абад:</strong> +20°C / +8°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 7 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 7 ноя 2026",
+        "seoDesc": "2026-ж., 7-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 7-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 7-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 7-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +23°C / +8°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +19°C / +9°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +10°C / 0°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Нарын:</strong> +13°C / -1°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Жалал-Абад:</strong> +20°C / +8°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-06",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-06",
+    "image": "/assets/images/generated/bishkek-chuy-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 6 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 6 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 6 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "6 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 6 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 6 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +21°C / +3°C, rain chance 0%, foggy.</li><li><strong>Osh:</strong> +17°C / +6°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +8°C / -2°C, rain chance 96%, drizzly.</li><li><strong>Naryn:</strong> +11°C / 0°C, rain chance 0%, foggy.</li><li><strong>Jalal-Abad:</strong> +18°C / +6°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 6 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 6 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 6 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "6 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 6 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 6 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +21°C / +3°C, вероятность осадков 0%, туман.</li><li><strong>Ош:</strong> +17°C / +6°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +8°C / -2°C, вероятность осадков 96%, морось.</li><li><strong>Нарын:</strong> +11°C / 0°C, вероятность осадков 0%, туман.</li><li><strong>Жалал-Абад:</strong> +18°C / +6°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 6 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 6 ноя 2026",
+        "seoDesc": "2026-ж., 6-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 6-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 6-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 6-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +21°C / +3°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Ош:</strong> +17°C / +6°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +8°C / -2°C, жаан-чачын ыктымалдыгы 96%, майда жамгыр.</li><li><strong>Нарын:</strong> +11°C / 0°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Жалал-Абад:</strong> +18°C / +6°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-05",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-05",
+    "image": "/assets/images/generated/daily-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 5 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 5 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 5 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "5 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 5 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 5 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +11°C / +6°C, rain chance 100%, drizzly.</li><li><strong>Osh:</strong> +14°C / +9°C, rain chance 91%, drizzly.</li><li><strong>Karakol:</strong> +8°C / 0°C, rain chance 100%, showery.</li><li><strong>Naryn:</strong> +8°C / +1°C, rain chance 14%, unavailable.</li><li><strong>Jalal-Abad:</strong> +15°C / +8°C, rain chance 100%, showery.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 5 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 5 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 5 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "5 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 5 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 5 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +11°C / +6°C, вероятность осадков 100%, морось.</li><li><strong>Ош:</strong> +14°C / +9°C, вероятность осадков 91%, морось.</li><li><strong>Каракол:</strong> +8°C / 0°C, вероятность осадков 100%, ливни.</li><li><strong>Нарын:</strong> +8°C / +1°C, вероятность осадков 14%, нет данных.</li><li><strong>Жалал-Абад:</strong> +15°C / +8°C, вероятность осадков 100%, ливни.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 5 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 5 ноя 2026",
+        "seoDesc": "2026-ж., 5-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 5-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 5-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 5-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +11°C / +6°C, жаан-чачын ыктымалдыгы 100%, майда жамгыр.</li><li><strong>Ош:</strong> +14°C / +9°C, жаан-чачын ыктымалдыгы 91%, майда жамгыр.</li><li><strong>Каракол:</strong> +8°C / 0°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li><li><strong>Нарын:</strong> +8°C / +1°C, жаан-чачын ыктымалдыгы 14%, маалымат жок.</li><li><strong>Жалал-Абад:</strong> +15°C / +8°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-04",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-04",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 4 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 4 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 4 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "4 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 4 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 4 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +18°C / +6°C, rain chance 31%, overcast.</li><li><strong>Osh:</strong> +18°C / +9°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +7°C / -3°C, rain chance 0%, foggy.</li><li><strong>Naryn:</strong> +11°C / 0°C, rain chance 8%, overcast.</li><li><strong>Jalal-Abad:</strong> +20°C / +8°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 4 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 4 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 4 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "4 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 4 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 4 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +18°C / +6°C, вероятность осадков 31%, пасмурно.</li><li><strong>Ош:</strong> +18°C / +9°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +7°C / -3°C, вероятность осадков 0%, туман.</li><li><strong>Нарын:</strong> +11°C / 0°C, вероятность осадков 8%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +20°C / +8°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 4 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 4 ноя 2026",
+        "seoDesc": "2026-ж., 4-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 4-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 4-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 4-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +18°C / +6°C, жаан-чачын ыктымалдыгы 31%, булуттуу.</li><li><strong>Ош:</strong> +18°C / +9°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +7°C / -3°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Нарын:</strong> +11°C / 0°C, жаан-чачын ыктымалдыгы 8%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +20°C / +8°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-03",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-03",
+    "image": "/assets/images/generated/toktogul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 3 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 3 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 3 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "3 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 3 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 3 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +18°C / +4°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +17°C / +8°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +4°C / -4°C, rain chance 75%, foggy.</li><li><strong>Naryn:</strong> +10°C / -2°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +19°C / +6°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 3 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 3 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 3 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "3 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 3 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 3 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +18°C / +4°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +17°C / +8°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +4°C / -4°C, вероятность осадков 75%, туман.</li><li><strong>Нарын:</strong> +10°C / -2°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +19°C / +6°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 3 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 3 ноя 2026",
+        "seoDesc": "2026-ж., 3-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 3-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 3-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 3-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +18°C / +4°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +17°C / +8°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +4°C / -4°C, жаан-чачын ыктымалдыгы 75%, туман.</li><li><strong>Нарын:</strong> +10°C / -2°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +19°C / +6°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-02",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-02",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 2 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 2 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 2 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "2 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 2 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 2 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +18°C / +6°C, rain chance 4%, partly cloudy.</li><li><strong>Osh:</strong> +17°C / +8°C, rain chance 4%, drizzly.</li><li><strong>Karakol:</strong> +6°C / -1°C, rain chance 100%, showery.</li><li><strong>Naryn:</strong> +10°C / -1°C, rain chance 65%, unavailable.</li><li><strong>Jalal-Abad:</strong> +19°C / +6°C, rain chance 8%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 2 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 2 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 2 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "2 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 2 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 2 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +18°C / +6°C, вероятность осадков 4%, переменная облачность.</li><li><strong>Ош:</strong> +17°C / +8°C, вероятность осадков 4%, морось.</li><li><strong>Каракол:</strong> +6°C / -1°C, вероятность осадков 100%, ливни.</li><li><strong>Нарын:</strong> +10°C / -1°C, вероятность осадков 65%, нет данных.</li><li><strong>Жалал-Абад:</strong> +19°C / +6°C, вероятность осадков 8%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 2 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 2 ноя 2026",
+        "seoDesc": "2026-ж., 2-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 2-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 2-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 2-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +18°C / +6°C, жаан-чачын ыктымалдыгы 4%, ала булуттуу.</li><li><strong>Ош:</strong> +17°C / +8°C, жаан-чачын ыктымалдыгы 4%, майда жамгыр.</li><li><strong>Каракол:</strong> +6°C / -1°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li><li><strong>Нарын:</strong> +10°C / -1°C, жаан-чачын ыктымалдыгы 65%, маалымат жок.</li><li><strong>Жалал-Абад:</strong> +19°C / +6°C, жаан-чачын ыктымалдыгы 8%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-11-01",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-11-01",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 1 Nov 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 1 Nov 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 1 November 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "1 November 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 1 November 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 1 November 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +16°C / +3°C, rain chance 0%, partly cloudy.</li><li><strong>Osh:</strong> +16°C / +8°C, rain chance 41%, drizzly.</li><li><strong>Karakol:</strong> +6°C / -4°C, rain chance 0%, foggy.</li><li><strong>Naryn:</strong> +13°C / 0°C, rain chance 4%, overcast.</li><li><strong>Jalal-Abad:</strong> +17°C / +7°C, rain chance 18%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 1 ноя 2026",
+        "seoTitle": "Погода в Кыргызстане: 1 ноя 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 1 ноября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "1 ноября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 1 ноября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 1 ноября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +16°C / +3°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Ош:</strong> +16°C / +8°C, вероятность осадков 41%, морось.</li><li><strong>Каракол:</strong> +6°C / -4°C, вероятность осадков 0%, туман.</li><li><strong>Нарын:</strong> +13°C / 0°C, вероятность осадков 4%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +17°C / +7°C, вероятность осадков 18%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 1 ноя 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 1 ноя 2026",
+        "seoDesc": "2026-ж., 1-ноябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 1-ноябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 1-ноябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 1-ноябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +16°C / +3°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Ош:</strong> +16°C / +8°C, жаан-чачын ыктымалдыгы 41%, майда жамгыр.</li><li><strong>Каракол:</strong> +6°C / -4°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Нарын:</strong> +13°C / 0°C, жаан-чачын ыктымалдыгы 4%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +17°C / +7°C, жаан-чачын ыктымалдыгы 18%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-31",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-31",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 31 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 31 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 31 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "31 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 31 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 31 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +17°C / +2°C, rain chance 0%, foggy.</li><li><strong>Osh:</strong> +17°C / +7°C, rain chance 29%, drizzly.</li><li><strong>Karakol:</strong> +4°C / -3°C, rain chance 96%, unavailable.</li><li><strong>Naryn:</strong> +11°C / -2°C, rain chance 24%, drizzly.</li><li><strong>Jalal-Abad:</strong> +18°C / +5°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 31 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 31 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 31 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "31 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 31 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 31 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +17°C / +2°C, вероятность осадков 0%, туман.</li><li><strong>Ош:</strong> +17°C / +7°C, вероятность осадков 29%, морось.</li><li><strong>Каракол:</strong> +4°C / -3°C, вероятность осадков 96%, нет данных.</li><li><strong>Нарын:</strong> +11°C / -2°C, вероятность осадков 24%, морось.</li><li><strong>Жалал-Абад:</strong> +18°C / +5°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 31 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 31 окт 2026",
+        "seoDesc": "2026-ж., 31-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 31-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 31-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 31-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +17°C / +2°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Ош:</strong> +17°C / +7°C, жаан-чачын ыктымалдыгы 29%, майда жамгыр.</li><li><strong>Каракол:</strong> +4°C / -3°C, жаан-чачын ыктымалдыгы 96%, маалымат жок.</li><li><strong>Нарын:</strong> +11°C / -2°C, жаан-чачын ыктымалдыгы 24%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +18°C / +5°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-30",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-30",
+    "image": "/assets/images/generated/bishkek-chuy-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 30 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 30 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 30 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "30 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 30 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 30 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +15°C / +1°C, rain chance 2%, foggy.</li><li><strong>Osh:</strong> +16°C / +7°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +10°C / -1°C, rain chance 100%, unavailable.</li><li><strong>Naryn:</strong> +10°C / -1°C, rain chance 53%, drizzly.</li><li><strong>Jalal-Abad:</strong> +18°C / +6°C, rain chance 0%, foggy.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 30 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 30 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 30 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "30 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 30 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 30 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +15°C / +1°C, вероятность осадков 2%, туман.</li><li><strong>Ош:</strong> +16°C / +7°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +10°C / -1°C, вероятность осадков 100%, нет данных.</li><li><strong>Нарын:</strong> +10°C / -1°C, вероятность осадков 53%, морось.</li><li><strong>Жалал-Абад:</strong> +18°C / +6°C, вероятность осадков 0%, туман.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 30 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 30 окт 2026",
+        "seoDesc": "2026-ж., 30-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 30-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 30-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 30-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +15°C / +1°C, жаан-чачын ыктымалдыгы 2%, туман.</li><li><strong>Ош:</strong> +16°C / +7°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +10°C / -1°C, жаан-чачын ыктымалдыгы 100%, маалымат жок.</li><li><strong>Нарын:</strong> +10°C / -1°C, жаан-чачын ыктымалдыгы 53%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +18°C / +6°C, жаан-чачын ыктымалдыгы 0%, туман.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-29",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-29",
+    "image": "/assets/images/generated/daily-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 29 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 29 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 29 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "29 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 29 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 29 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +12°C / +1°C, rain chance 51%, overcast.</li><li><strong>Osh:</strong> +15°C / +9°C, rain chance 25%, drizzly.</li><li><strong>Karakol:</strong> +9°C / -1°C, rain chance 90%, drizzly.</li><li><strong>Naryn:</strong> +10°C / 0°C, rain chance 62%, unavailable.</li><li><strong>Jalal-Abad:</strong> +16°C / +6°C, rain chance 47%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 29 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 29 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 29 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "29 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 29 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 29 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +12°C / +1°C, вероятность осадков 51%, пасмурно.</li><li><strong>Ош:</strong> +15°C / +9°C, вероятность осадков 25%, морось.</li><li><strong>Каракол:</strong> +9°C / -1°C, вероятность осадков 90%, морось.</li><li><strong>Нарын:</strong> +10°C / 0°C, вероятность осадков 62%, нет данных.</li><li><strong>Жалал-Абад:</strong> +16°C / +6°C, вероятность осадков 47%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 29 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 29 окт 2026",
+        "seoDesc": "2026-ж., 29-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 29-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 29-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 29-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +12°C / +1°C, жаан-чачын ыктымалдыгы 51%, булуттуу.</li><li><strong>Ош:</strong> +15°C / +9°C, жаан-чачын ыктымалдыгы 25%, майда жамгыр.</li><li><strong>Каракол:</strong> +9°C / -1°C, жаан-чачын ыктымалдыгы 90%, майда жамгыр.</li><li><strong>Нарын:</strong> +10°C / 0°C, жаан-чачын ыктымалдыгы 62%, маалымат жок.</li><li><strong>Жалал-Абад:</strong> +16°C / +6°C, жаан-чачын ыктымалдыгы 47%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-28",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-28",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 28 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 28 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 28 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "28 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 28 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 28 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +12°C / +2°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +16°C / +9°C, rain chance 35%, drizzly.</li><li><strong>Karakol:</strong> +11°C / -1°C, rain chance 4%, foggy.</li><li><strong>Naryn:</strong> +12°C / 0°C, rain chance 24%, overcast.</li><li><strong>Jalal-Abad:</strong> +18°C / +7°C, rain chance 22%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 28 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 28 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 28 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "28 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 28 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 28 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +12°C / +2°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +16°C / +9°C, вероятность осадков 35%, морось.</li><li><strong>Каракол:</strong> +11°C / -1°C, вероятность осадков 4%, туман.</li><li><strong>Нарын:</strong> +12°C / 0°C, вероятность осадков 24%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +18°C / +7°C, вероятность осадков 22%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 28 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 28 окт 2026",
+        "seoDesc": "2026-ж., 28-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 28-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 28-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 28-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +12°C / +2°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +16°C / +9°C, жаан-чачын ыктымалдыгы 35%, майда жамгыр.</li><li><strong>Каракол:</strong> +11°C / -1°C, жаан-чачын ыктымалдыгы 4%, туман.</li><li><strong>Нарын:</strong> +12°C / 0°C, жаан-чачын ыктымалдыгы 24%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +18°C / +7°C, жаан-чачын ыктымалдыгы 22%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-27",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-27",
+    "image": "/assets/images/generated/toktogul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 27 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 27 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 27 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "27 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 27 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 27 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +13°C / -1°C, rain chance 0%, mostly clear.</li><li><strong>Osh:</strong> +17°C / +8°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +10°C / -3°C, rain chance 16%, foggy.</li><li><strong>Naryn:</strong> +12°C / -2°C, rain chance 0%, partly cloudy.</li><li><strong>Jalal-Abad:</strong> +19°C / +5°C, rain chance 0%, partly cloudy.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 27 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 27 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 27 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "27 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 27 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 27 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +13°C / -1°C, вероятность осадков 0%, в основном ясно.</li><li><strong>Ош:</strong> +17°C / +8°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +10°C / -3°C, вероятность осадков 16%, туман.</li><li><strong>Нарын:</strong> +12°C / -2°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Жалал-Абад:</strong> +19°C / +5°C, вероятность осадков 0%, переменная облачность.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 27 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 27 окт 2026",
+        "seoDesc": "2026-ж., 27-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 27-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 27-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 27-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +13°C / -1°C, жаан-чачын ыктымалдыгы 0%, негизинен ачык.</li><li><strong>Ош:</strong> +17°C / +8°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +10°C / -3°C, жаан-чачын ыктымалдыгы 16%, туман.</li><li><strong>Нарын:</strong> +12°C / -2°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Жалал-Абад:</strong> +19°C / +5°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-26",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-26",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 26 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 26 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 26 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "26 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 26 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 26 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +11°C / -2°C, rain chance 0%, clear.</li><li><strong>Osh:</strong> +16°C / +8°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +10°C / -1°C, rain chance 61%, drizzly.</li><li><strong>Naryn:</strong> +9°C / -1°C, rain chance 76%, overcast.</li><li><strong>Jalal-Abad:</strong> +18°C / +6°C, rain chance 4%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 26 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 26 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 26 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "26 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 26 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 26 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +11°C / -2°C, вероятность осадков 0%, ясно.</li><li><strong>Ош:</strong> +16°C / +8°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +10°C / -1°C, вероятность осадков 61%, морось.</li><li><strong>Нарын:</strong> +9°C / -1°C, вероятность осадков 76%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +18°C / +6°C, вероятность осадков 4%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 26 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 26 окт 2026",
+        "seoDesc": "2026-ж., 26-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 26-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 26-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 26-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +11°C / -2°C, жаан-чачын ыктымалдыгы 0%, ачык.</li><li><strong>Ош:</strong> +16°C / +8°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +10°C / -1°C, жаан-чачын ыктымалдыгы 61%, майда жамгыр.</li><li><strong>Нарын:</strong> +9°C / -1°C, жаан-чачын ыктымалдыгы 76%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +18°C / +6°C, жаан-чачын ыктымалдыгы 4%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-25",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-25",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 25 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 25 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 25 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "25 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 25 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 25 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +9°C / -3°C, rain chance 0%, clear.</li><li><strong>Osh:</strong> +16°C / +7°C, rain chance 0%, clear.</li><li><strong>Karakol:</strong> +9°C / -3°C, rain chance 0%, clear.</li><li><strong>Naryn:</strong> +12°C / -3°C, rain chance 0%, partly cloudy.</li><li><strong>Jalal-Abad:</strong> +17°C / +4°C, rain chance 0%, mostly clear.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 25 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 25 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 25 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "25 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 25 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 25 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +9°C / -3°C, вероятность осадков 0%, ясно.</li><li><strong>Ош:</strong> +16°C / +7°C, вероятность осадков 0%, ясно.</li><li><strong>Каракол:</strong> +9°C / -3°C, вероятность осадков 0%, ясно.</li><li><strong>Нарын:</strong> +12°C / -3°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Жалал-Абад:</strong> +17°C / +4°C, вероятность осадков 0%, в основном ясно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 25 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 25 окт 2026",
+        "seoDesc": "2026-ж., 25-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 25-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 25-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 25-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +9°C / -3°C, жаан-чачын ыктымалдыгы 0%, ачык.</li><li><strong>Ош:</strong> +16°C / +7°C, жаан-чачын ыктымалдыгы 0%, ачык.</li><li><strong>Каракол:</strong> +9°C / -3°C, жаан-чачын ыктымалдыгы 0%, ачык.</li><li><strong>Нарын:</strong> +12°C / -3°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Жалал-Абад:</strong> +17°C / +4°C, жаан-чачын ыктымалдыгы 0%, негизинен ачык.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-24",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-24",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 24 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 24 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 24 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "24 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 24 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 24 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +9°C / -2°C, rain chance 0%, clear.</li><li><strong>Osh:</strong> +16°C / +8°C, rain chance 0%, clear.</li><li><strong>Karakol:</strong> +4°C / -3°C, rain chance 96%, unavailable.</li><li><strong>Naryn:</strong> +11°C / -1°C, rain chance 6%, mostly clear.</li><li><strong>Jalal-Abad:</strong> +18°C / +5°C, rain chance 0%, clear.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 24 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 24 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 24 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "24 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 24 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 24 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +9°C / -2°C, вероятность осадков 0%, ясно.</li><li><strong>Ош:</strong> +16°C / +8°C, вероятность осадков 0%, ясно.</li><li><strong>Каракол:</strong> +4°C / -3°C, вероятность осадков 96%, нет данных.</li><li><strong>Нарын:</strong> +11°C / -1°C, вероятность осадков 6%, в основном ясно.</li><li><strong>Жалал-Абад:</strong> +18°C / +5°C, вероятность осадков 0%, ясно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 24 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 24 окт 2026",
+        "seoDesc": "2026-ж., 24-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 24-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 24-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 24-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +9°C / -2°C, жаан-чачын ыктымалдыгы 0%, ачык.</li><li><strong>Ош:</strong> +16°C / +8°C, жаан-чачын ыктымалдыгы 0%, ачык.</li><li><strong>Каракол:</strong> +4°C / -3°C, жаан-чачын ыктымалдыгы 96%, маалымат жок.</li><li><strong>Нарын:</strong> +11°C / -1°C, жаан-чачын ыктымалдыгы 6%, негизинен ачык.</li><li><strong>Жалал-Абад:</strong> +18°C / +5°C, жаан-чачын ыктымалдыгы 0%, ачык.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-23",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-23",
+    "image": "/assets/images/generated/bishkek-chuy-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 23 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 23 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 23 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "23 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 23 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 23 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +11°C / +2°C, rain chance 0%, clear.</li><li><strong>Osh:</strong> +17°C / +9°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +11°C / +1°C, rain chance 25%, partly cloudy.</li><li><strong>Naryn:</strong> +12°C / +1°C, rain chance 25%, drizzly.</li><li><strong>Jalal-Abad:</strong> +19°C / +7°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 23 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 23 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 23 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "23 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 23 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 23 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +11°C / +2°C, вероятность осадков 0%, ясно.</li><li><strong>Ош:</strong> +17°C / +9°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +11°C / +1°C, вероятность осадков 25%, переменная облачность.</li><li><strong>Нарын:</strong> +12°C / +1°C, вероятность осадков 25%, морось.</li><li><strong>Жалал-Абад:</strong> +19°C / +7°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 23 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 23 окт 2026",
+        "seoDesc": "2026-ж., 23-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 23-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 23-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 23-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +11°C / +2°C, жаан-чачын ыктымалдыгы 0%, ачык.</li><li><strong>Ош:</strong> +17°C / +9°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +11°C / +1°C, жаан-чачын ыктымалдыгы 25%, ала булуттуу.</li><li><strong>Нарын:</strong> +12°C / +1°C, жаан-чачын ыктымалдыгы 25%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +19°C / +7°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-22",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-22",
+    "image": "/assets/images/generated/daily-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 22 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 22 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 22 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "22 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 22 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 22 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +16°C / +6°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +18°C / +9°C, rain chance 0%, clear.</li><li><strong>Karakol:</strong> +15°C / +9°C, rain chance 29%, drizzly.</li><li><strong>Naryn:</strong> +13°C / +1°C, rain chance 0%, partly cloudy.</li><li><strong>Jalal-Abad:</strong> +20°C / +7°C, rain chance 0%, mostly clear.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 22 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 22 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 22 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "22 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 22 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 22 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +16°C / +6°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +18°C / +9°C, вероятность осадков 0%, ясно.</li><li><strong>Каракол:</strong> +15°C / +9°C, вероятность осадков 29%, морось.</li><li><strong>Нарын:</strong> +13°C / +1°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Жалал-Абад:</strong> +20°C / +7°C, вероятность осадков 0%, в основном ясно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 22 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 22 окт 2026",
+        "seoDesc": "2026-ж., 22-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 22-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 22-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 22-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +16°C / +6°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +18°C / +9°C, жаан-чачын ыктымалдыгы 0%, ачык.</li><li><strong>Каракол:</strong> +15°C / +9°C, жаан-чачын ыктымалдыгы 29%, майда жамгыр.</li><li><strong>Нарын:</strong> +13°C / +1°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Жалал-Абад:</strong> +20°C / +7°C, жаан-чачын ыктымалдыгы 0%, негизинен ачык.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-21",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-21",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 21 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 21 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 21 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "21 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 21 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 21 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +15°C / +7°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +19°C / +10°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +14°C / +3°C, rain chance 47%, drizzly.</li><li><strong>Naryn:</strong> +12°C / +1°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +20°C / +8°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 21 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 21 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 21 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "21 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 21 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 21 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +15°C / +7°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +19°C / +10°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +14°C / +3°C, вероятность осадков 47%, морось.</li><li><strong>Нарын:</strong> +12°C / +1°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +20°C / +8°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 21 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 21 окт 2026",
+        "seoDesc": "2026-ж., 21-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 21-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 21-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 21-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +15°C / +7°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +19°C / +10°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +14°C / +3°C, жаан-чачын ыктымалдыгы 47%, майда жамгыр.</li><li><strong>Нарын:</strong> +12°C / +1°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +20°C / +8°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-20",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-20",
+    "image": "/assets/images/generated/toktogul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 20 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 20 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 20 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "20 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 20 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 20 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +20°C / +7°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +19°C / +10°C, rain chance 0%, partly cloudy.</li><li><strong>Karakol:</strong> +14°C / 0°C, rain chance 41%, drizzly.</li><li><strong>Naryn:</strong> +14°C / 0°C, rain chance 0%, partly cloudy.</li><li><strong>Jalal-Abad:</strong> +21°C / +8°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 20 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 20 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 20 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "20 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 20 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 20 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +20°C / +7°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +19°C / +10°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Каракол:</strong> +14°C / 0°C, вероятность осадков 41%, морось.</li><li><strong>Нарын:</strong> +14°C / 0°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Жалал-Абад:</strong> +21°C / +8°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 20 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 20 окт 2026",
+        "seoDesc": "2026-ж., 20-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 20-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 20-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 20-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +20°C / +7°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +19°C / +10°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Каракол:</strong> +14°C / 0°C, жаан-чачын ыктымалдыгы 41%, майда жамгыр.</li><li><strong>Нарын:</strong> +14°C / 0°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Жалал-Абад:</strong> +21°C / +8°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-19",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-19",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 19 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 19 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 19 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "19 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 19 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 19 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +18°C / +4°C, rain chance 0%, foggy.</li><li><strong>Osh:</strong> +19°C / +9°C, rain chance 16%, mostly clear.</li><li><strong>Karakol:</strong> +13°C / 0°C, rain chance 0%, foggy.</li><li><strong>Naryn:</strong> +13°C / 0°C, rain chance 0%, mostly clear.</li><li><strong>Jalal-Abad:</strong> +21°C / +8°C, rain chance 2%, clear.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 19 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 19 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 19 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "19 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 19 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 19 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +18°C / +4°C, вероятность осадков 0%, туман.</li><li><strong>Ош:</strong> +19°C / +9°C, вероятность осадков 16%, в основном ясно.</li><li><strong>Каракол:</strong> +13°C / 0°C, вероятность осадков 0%, туман.</li><li><strong>Нарын:</strong> +13°C / 0°C, вероятность осадков 0%, в основном ясно.</li><li><strong>Жалал-Абад:</strong> +21°C / +8°C, вероятность осадков 2%, ясно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 19 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 19 окт 2026",
+        "seoDesc": "2026-ж., 19-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 19-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 19-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 19-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +18°C / +4°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Ош:</strong> +19°C / +9°C, жаан-чачын ыктымалдыгы 16%, негизинен ачык.</li><li><strong>Каракол:</strong> +13°C / 0°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Нарын:</strong> +13°C / 0°C, жаан-чачын ыктымалдыгы 0%, негизинен ачык.</li><li><strong>Жалал-Абад:</strong> +21°C / +8°C, жаан-чачын ыктымалдыгы 2%, ачык.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-18",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-18",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 18 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 18 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 18 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "18 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 18 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 18 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +16°C / +5°C, rain chance 0%, partly cloudy.</li><li><strong>Osh:</strong> +18°C / +10°C, rain chance 65%, drizzly.</li><li><strong>Karakol:</strong> +14°C / +1°C, rain chance 0%, drizzly.</li><li><strong>Naryn:</strong> +13°C / +1°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +20°C / +10°C, rain chance 69%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 18 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 18 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 18 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "18 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 18 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 18 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +16°C / +5°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Ош:</strong> +18°C / +10°C, вероятность осадков 65%, морось.</li><li><strong>Каракол:</strong> +14°C / +1°C, вероятность осадков 0%, морось.</li><li><strong>Нарын:</strong> +13°C / +1°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +20°C / +10°C, вероятность осадков 69%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 18 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 18 окт 2026",
+        "seoDesc": "2026-ж., 18-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 18-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 18-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 18-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +16°C / +5°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Ош:</strong> +18°C / +10°C, жаан-чачын ыктымалдыгы 65%, майда жамгыр.</li><li><strong>Каракол:</strong> +14°C / +1°C, жаан-чачын ыктымалдыгы 0%, майда жамгыр.</li><li><strong>Нарын:</strong> +13°C / +1°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +20°C / +10°C, жаан-чачын ыктымалдыгы 69%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-17",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-17",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 17 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 17 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 17 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "17 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 17 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 17 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +16°C / +3°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +20°C / +10°C, rain chance 30%, overcast.</li><li><strong>Karakol:</strong> +13°C / -2°C, rain chance 0%, foggy.</li><li><strong>Naryn:</strong> +15°C / -1°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +22°C / +9°C, rain chance 12%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 17 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 17 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 17 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "17 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 17 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 17 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +16°C / +3°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +20°C / +10°C, вероятность осадков 30%, пасмурно.</li><li><strong>Каракол:</strong> +13°C / -2°C, вероятность осадков 0%, туман.</li><li><strong>Нарын:</strong> +15°C / -1°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +22°C / +9°C, вероятность осадков 12%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 17 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 17 окт 2026",
+        "seoDesc": "2026-ж., 17-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 17-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 17-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 17-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +16°C / +3°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +20°C / +10°C, жаан-чачын ыктымалдыгы 30%, булуттуу.</li><li><strong>Каракол:</strong> +13°C / -2°C, жаан-чачын ыктымалдыгы 0%, туман.</li><li><strong>Нарын:</strong> +15°C / -1°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +22°C / +9°C, жаан-чачын ыктымалдыгы 12%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-16",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-16",
+    "image": "/assets/images/generated/bishkek-chuy-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 16 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 16 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 16 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "16 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 16 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 16 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +17°C / +5°C, rain chance 0%, mostly clear.</li><li><strong>Osh:</strong> +20°C / +11°C, rain chance 4%, mostly clear.</li><li><strong>Karakol:</strong> +12°C / +1°C, rain chance 100%, unavailable.</li><li><strong>Naryn:</strong> +12°C / +2°C, rain chance 4%, overcast.</li><li><strong>Jalal-Abad:</strong> +22°C / +10°C, rain chance 0%, mostly clear.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 16 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 16 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 16 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "16 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 16 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 16 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +17°C / +5°C, вероятность осадков 0%, в основном ясно.</li><li><strong>Ош:</strong> +20°C / +11°C, вероятность осадков 4%, в основном ясно.</li><li><strong>Каракол:</strong> +12°C / +1°C, вероятность осадков 100%, нет данных.</li><li><strong>Нарын:</strong> +12°C / +2°C, вероятность осадков 4%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +22°C / +10°C, вероятность осадков 0%, в основном ясно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 16 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 16 окт 2026",
+        "seoDesc": "2026-ж., 16-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 16-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 16-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 16-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +17°C / +5°C, жаан-чачын ыктымалдыгы 0%, негизинен ачык.</li><li><strong>Ош:</strong> +20°C / +11°C, жаан-чачын ыктымалдыгы 4%, негизинен ачык.</li><li><strong>Каракол:</strong> +12°C / +1°C, жаан-чачын ыктымалдыгы 100%, маалымат жок.</li><li><strong>Нарын:</strong> +12°C / +2°C, жаан-чачын ыктымалдыгы 4%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +22°C / +10°C, жаан-чачын ыктымалдыгы 0%, негизинен ачык.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-15",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-15",
+    "image": "/assets/images/generated/daily-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 15 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 15 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 15 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "15 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 15 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 15 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +20°C / +8°C, rain chance 20%, foggy.</li><li><strong>Osh:</strong> +19°C / +12°C, rain chance 22%, drizzly.</li><li><strong>Karakol:</strong> +11°C / +3°C, rain chance 100%, showery.</li><li><strong>Naryn:</strong> +11°C / +4°C, rain chance 63%, drizzly.</li><li><strong>Jalal-Abad:</strong> +22°C / +10°C, rain chance 18%, mostly clear.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 15 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 15 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 15 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "15 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 15 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 15 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +20°C / +8°C, вероятность осадков 20%, туман.</li><li><strong>Ош:</strong> +19°C / +12°C, вероятность осадков 22%, морось.</li><li><strong>Каракол:</strong> +11°C / +3°C, вероятность осадков 100%, ливни.</li><li><strong>Нарын:</strong> +11°C / +4°C, вероятность осадков 63%, морось.</li><li><strong>Жалал-Абад:</strong> +22°C / +10°C, вероятность осадков 18%, в основном ясно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 15 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 15 окт 2026",
+        "seoDesc": "2026-ж., 15-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 15-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 15-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 15-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +20°C / +8°C, жаан-чачын ыктымалдыгы 20%, туман.</li><li><strong>Ош:</strong> +19°C / +12°C, жаан-чачын ыктымалдыгы 22%, майда жамгыр.</li><li><strong>Каракол:</strong> +11°C / +3°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li><li><strong>Нарын:</strong> +11°C / +4°C, жаан-чачын ыктымалдыгы 63%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +22°C / +10°C, жаан-чачын ыктымалдыгы 18%, негизинен ачык.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-14",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-14",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 14 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 14 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 14 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "14 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 14 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 14 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +20°C / +7°C, rain chance 0%, mostly clear.</li><li><strong>Osh:</strong> +18°C / +11°C, rain chance 57%, drizzly.</li><li><strong>Karakol:</strong> +14°C / +3°C, rain chance 39%, drizzly.</li><li><strong>Naryn:</strong> +15°C / +3°C, rain chance 2%, partly cloudy.</li><li><strong>Jalal-Abad:</strong> +21°C / +10°C, rain chance 28%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 14 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 14 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 14 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "14 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 14 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 14 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +20°C / +7°C, вероятность осадков 0%, в основном ясно.</li><li><strong>Ош:</strong> +18°C / +11°C, вероятность осадков 57%, морось.</li><li><strong>Каракол:</strong> +14°C / +3°C, вероятность осадков 39%, морось.</li><li><strong>Нарын:</strong> +15°C / +3°C, вероятность осадков 2%, переменная облачность.</li><li><strong>Жалал-Абад:</strong> +21°C / +10°C, вероятность осадков 28%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 14 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 14 окт 2026",
+        "seoDesc": "2026-ж., 14-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 14-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 14-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 14-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +20°C / +7°C, жаан-чачын ыктымалдыгы 0%, негизинен ачык.</li><li><strong>Ош:</strong> +18°C / +11°C, жаан-чачын ыктымалдыгы 57%, майда жамгыр.</li><li><strong>Каракол:</strong> +14°C / +3°C, жаан-чачын ыктымалдыгы 39%, майда жамгыр.</li><li><strong>Нарын:</strong> +15°C / +3°C, жаан-чачын ыктымалдыгы 2%, ала булуттуу.</li><li><strong>Жалал-Абад:</strong> +21°C / +10°C, жаан-чачын ыктымалдыгы 28%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-13",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-13",
+    "image": "/assets/images/generated/toktogul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 13 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 13 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 13 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "13 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 13 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 13 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +20°C / +8°C, rain chance 37%, foggy.</li><li><strong>Osh:</strong> +18°C / +10°C, rain chance 71%, drizzly.</li><li><strong>Karakol:</strong> +14°C / +4°C, rain chance 100%, drizzly.</li><li><strong>Naryn:</strong> +14°C / +5°C, rain chance 53%, drizzly.</li><li><strong>Jalal-Abad:</strong> +20°C / +11°C, rain chance 57%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 13 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 13 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 13 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "13 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 13 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 13 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +20°C / +8°C, вероятность осадков 37%, туман.</li><li><strong>Ош:</strong> +18°C / +10°C, вероятность осадков 71%, морось.</li><li><strong>Каракол:</strong> +14°C / +4°C, вероятность осадков 100%, морось.</li><li><strong>Нарын:</strong> +14°C / +5°C, вероятность осадков 53%, морось.</li><li><strong>Жалал-Абад:</strong> +20°C / +11°C, вероятность осадков 57%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 13 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 13 окт 2026",
+        "seoDesc": "2026-ж., 13-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 13-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 13-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 13-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +20°C / +8°C, жаан-чачын ыктымалдыгы 37%, туман.</li><li><strong>Ош:</strong> +18°C / +10°C, жаан-чачын ыктымалдыгы 71%, майда жамгыр.</li><li><strong>Каракол:</strong> +14°C / +4°C, жаан-чачын ыктымалдыгы 100%, майда жамгыр.</li><li><strong>Нарын:</strong> +14°C / +5°C, жаан-чачын ыктымалдыгы 53%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +20°C / +11°C, жаан-чачын ыктымалдыгы 57%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-12",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-12",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 12 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 12 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 12 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "12 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 12 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 12 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +20°C / +12°C, rain chance 77%, overcast.</li><li><strong>Osh:</strong> +17°C / +13°C, rain chance 84%, showery.</li><li><strong>Karakol:</strong> +16°C / +6°C, rain chance 84%, overcast.</li><li><strong>Naryn:</strong> +16°C / +5°C, rain chance 48%, drizzly.</li><li><strong>Jalal-Abad:</strong> +16°C / +13°C, rain chance 77%, showery.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 12 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 12 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 12 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "12 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 12 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 12 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +20°C / +12°C, вероятность осадков 77%, пасмурно.</li><li><strong>Ош:</strong> +17°C / +13°C, вероятность осадков 84%, ливни.</li><li><strong>Каракол:</strong> +16°C / +6°C, вероятность осадков 84%, пасмурно.</li><li><strong>Нарын:</strong> +16°C / +5°C, вероятность осадков 48%, морось.</li><li><strong>Жалал-Абад:</strong> +16°C / +13°C, вероятность осадков 77%, ливни.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 12 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 12 окт 2026",
+        "seoDesc": "2026-ж., 12-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 12-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 12-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 12-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +20°C / +12°C, жаан-чачын ыктымалдыгы 77%, булуттуу.</li><li><strong>Ош:</strong> +17°C / +13°C, жаан-чачын ыктымалдыгы 84%, нөшөр.</li><li><strong>Каракол:</strong> +16°C / +6°C, жаан-чачын ыктымалдыгы 84%, булуттуу.</li><li><strong>Нарын:</strong> +16°C / +5°C, жаан-чачын ыктымалдыгы 48%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +16°C / +13°C, жаан-чачын ыктымалдыгы 77%, нөшөр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-11",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-11",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 11 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 11 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 11 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "11 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 11 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 11 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +22°C / +10°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +22°C / +12°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +16°C / +3°C, rain chance 0%, overcast.</li><li><strong>Naryn:</strong> +17°C / +3°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +24°C / +11°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 11 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 11 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 11 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "11 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 11 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 11 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +22°C / +10°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +22°C / +12°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +16°C / +3°C, вероятность осадков 0%, пасмурно.</li><li><strong>Нарын:</strong> +17°C / +3°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +24°C / +11°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 11 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 11 окт 2026",
+        "seoDesc": "2026-ж., 11-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 11-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 11-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 11-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +22°C / +10°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +22°C / +12°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +16°C / +3°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Нарын:</strong> +17°C / +3°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +24°C / +11°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-10",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-10",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 10 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 10 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 10 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "10 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 10 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 10 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +21°C / +6°C, rain chance 5%, overcast.</li><li><strong>Osh:</strong> +20°C / +14°C, rain chance 11%, drizzly.</li><li><strong>Karakol:</strong> +15°C / +2°C, rain chance 47%, drizzly.</li><li><strong>Naryn:</strong> +15°C / +4°C, rain chance 49%, drizzly.</li><li><strong>Jalal-Abad:</strong> +22°C / +12°C, rain chance 23%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 10 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 10 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 10 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "10 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 10 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 10 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +21°C / +6°C, вероятность осадков 5%, пасмурно.</li><li><strong>Ош:</strong> +20°C / +14°C, вероятность осадков 11%, морось.</li><li><strong>Каракол:</strong> +15°C / +2°C, вероятность осадков 47%, морось.</li><li><strong>Нарын:</strong> +15°C / +4°C, вероятность осадков 49%, морось.</li><li><strong>Жалал-Абад:</strong> +22°C / +12°C, вероятность осадков 23%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 10 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 10 окт 2026",
+        "seoDesc": "2026-ж., 10-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 10-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 10-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 10-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +21°C / +6°C, жаан-чачын ыктымалдыгы 5%, булуттуу.</li><li><strong>Ош:</strong> +20°C / +14°C, жаан-чачын ыктымалдыгы 11%, майда жамгыр.</li><li><strong>Каракол:</strong> +15°C / +2°C, жаан-чачын ыктымалдыгы 47%, майда жамгыр.</li><li><strong>Нарын:</strong> +15°C / +4°C, жаан-чачын ыктымалдыгы 49%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +22°C / +12°C, жаан-чачын ыктымалдыгы 23%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-09",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-09",
+    "image": "/assets/images/generated/bishkek-chuy-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 9 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 9 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 9 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "9 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 9 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 9 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +21°C / +9°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +21°C / +12°C, rain chance 12%, drizzly.</li><li><strong>Karakol:</strong> +16°C / +3°C, rain chance 61%, showery.</li><li><strong>Naryn:</strong> +15°C / +3°C, rain chance 75%, showery.</li><li><strong>Jalal-Abad:</strong> +23°C / +12°C, rain chance 11%, showery.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 9 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 9 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 9 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "9 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 9 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 9 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +21°C / +9°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +21°C / +12°C, вероятность осадков 12%, морось.</li><li><strong>Каракол:</strong> +16°C / +3°C, вероятность осадков 61%, ливни.</li><li><strong>Нарын:</strong> +15°C / +3°C, вероятность осадков 75%, ливни.</li><li><strong>Жалал-Абад:</strong> +23°C / +12°C, вероятность осадков 11%, ливни.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 9 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 9 окт 2026",
+        "seoDesc": "2026-ж., 9-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 9-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 9-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 9-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +21°C / +9°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +21°C / +12°C, жаан-чачын ыктымалдыгы 12%, майда жамгыр.</li><li><strong>Каракол:</strong> +16°C / +3°C, жаан-чачын ыктымалдыгы 61%, нөшөр.</li><li><strong>Нарын:</strong> +15°C / +3°C, жаан-чачын ыктымалдыгы 75%, нөшөр.</li><li><strong>Жалал-Абад:</strong> +23°C / +12°C, жаан-чачын ыктымалдыгы 11%, нөшөр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-08",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-08",
+    "image": "/assets/images/generated/daily-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 8 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 8 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 8 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "8 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 8 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 8 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +20°C / +8°C, rain chance 0%, partly cloudy.</li><li><strong>Osh:</strong> +21°C / +14°C, rain chance 73%, drizzly.</li><li><strong>Karakol:</strong> +15°C / +4°C, rain chance 27%, drizzly.</li><li><strong>Naryn:</strong> +14°C / +4°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +22°C / +13°C, rain chance 42%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 8 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 8 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 8 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "8 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 8 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 8 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +20°C / +8°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Ош:</strong> +21°C / +14°C, вероятность осадков 73%, морось.</li><li><strong>Каракол:</strong> +15°C / +4°C, вероятность осадков 27%, морось.</li><li><strong>Нарын:</strong> +14°C / +4°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +22°C / +13°C, вероятность осадков 42%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 8 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 8 окт 2026",
+        "seoDesc": "2026-ж., 8-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 8-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 8-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 8-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +20°C / +8°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Ош:</strong> +21°C / +14°C, жаан-чачын ыктымалдыгы 73%, майда жамгыр.</li><li><strong>Каракол:</strong> +15°C / +4°C, жаан-чачын ыктымалдыгы 27%, майда жамгыр.</li><li><strong>Нарын:</strong> +14°C / +4°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +22°C / +13°C, жаан-чачын ыктымалдыгы 42%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-07",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-07",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 7 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 7 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 7 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "7 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 7 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 7 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +17°C / +5°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +19°C / +11°C, rain chance 94%, drizzly.</li><li><strong>Karakol:</strong> +14°C / +4°C, rain chance 67%, drizzly.</li><li><strong>Naryn:</strong> +13°C / +1°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +21°C / +10°C, rain chance 24%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 7 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 7 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 7 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "7 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 7 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 7 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +17°C / +5°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +19°C / +11°C, вероятность осадков 94%, морось.</li><li><strong>Каракол:</strong> +14°C / +4°C, вероятность осадков 67%, морось.</li><li><strong>Нарын:</strong> +13°C / +1°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +21°C / +10°C, вероятность осадков 24%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 7 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 7 окт 2026",
+        "seoDesc": "2026-ж., 7-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 7-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 7-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 7-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +17°C / +5°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +19°C / +11°C, жаан-чачын ыктымалдыгы 94%, майда жамгыр.</li><li><strong>Каракол:</strong> +14°C / +4°C, жаан-чачын ыктымалдыгы 67%, майда жамгыр.</li><li><strong>Нарын:</strong> +13°C / +1°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +21°C / +10°C, жаан-чачын ыктымалдыгы 24%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-06",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-06",
+    "image": "/assets/images/generated/toktogul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 6 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 6 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 6 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "6 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 6 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 6 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +14°C / +8°C, rain chance 77%, drizzly.</li><li><strong>Osh:</strong> +17°C / +11°C, rain chance 84%, drizzly.</li><li><strong>Karakol:</strong> +15°C / +7°C, rain chance 53%, drizzly.</li><li><strong>Naryn:</strong> +13°C / +6°C, rain chance 16%, overcast.</li><li><strong>Jalal-Abad:</strong> +19°C / +11°C, rain chance 100%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 6 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 6 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 6 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "6 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 6 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 6 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +14°C / +8°C, вероятность осадков 77%, морось.</li><li><strong>Ош:</strong> +17°C / +11°C, вероятность осадков 84%, морось.</li><li><strong>Каракол:</strong> +15°C / +7°C, вероятность осадков 53%, морось.</li><li><strong>Нарын:</strong> +13°C / +6°C, вероятность осадков 16%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +19°C / +11°C, вероятность осадков 100%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 6 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 6 окт 2026",
+        "seoDesc": "2026-ж., 6-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 6-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 6-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 6-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +14°C / +8°C, жаан-чачын ыктымалдыгы 77%, майда жамгыр.</li><li><strong>Ош:</strong> +17°C / +11°C, жаан-чачын ыктымалдыгы 84%, майда жамгыр.</li><li><strong>Каракол:</strong> +15°C / +7°C, жаан-чачын ыктымалдыгы 53%, майда жамгыр.</li><li><strong>Нарын:</strong> +13°C / +6°C, жаан-чачын ыктымалдыгы 16%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +19°C / +11°C, жаан-чачын ыктымалдыгы 100%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-05",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-05",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 5 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 5 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 5 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "5 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 5 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 5 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +15°C / +8°C, rain chance 100%, showery.</li><li><strong>Osh:</strong> +17°C / +14°C, rain chance 100%, drizzly.</li><li><strong>Karakol:</strong> +16°C / +9°C, rain chance 100%, showery.</li><li><strong>Naryn:</strong> +12°C / +8°C, rain chance 100%, showery.</li><li><strong>Jalal-Abad:</strong> +17°C / +13°C, rain chance 100%, showery.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 5 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 5 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 5 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "5 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 5 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 5 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +15°C / +8°C, вероятность осадков 100%, ливни.</li><li><strong>Ош:</strong> +17°C / +14°C, вероятность осадков 100%, морось.</li><li><strong>Каракол:</strong> +16°C / +9°C, вероятность осадков 100%, ливни.</li><li><strong>Нарын:</strong> +12°C / +8°C, вероятность осадков 100%, ливни.</li><li><strong>Жалал-Абад:</strong> +17°C / +13°C, вероятность осадков 100%, ливни.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 5 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 5 окт 2026",
+        "seoDesc": "2026-ж., 5-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 5-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 5-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 5-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +15°C / +8°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li><li><strong>Ош:</strong> +17°C / +14°C, жаан-чачын ыктымалдыгы 100%, майда жамгыр.</li><li><strong>Каракол:</strong> +16°C / +9°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li><li><strong>Нарын:</strong> +12°C / +8°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li><li><strong>Жалал-Абад:</strong> +17°C / +13°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-04",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-04",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 4 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 4 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 4 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "4 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 4 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 4 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +29°C / +12°C, rain chance 84%, drizzly.</li><li><strong>Osh:</strong> +27°C / +15°C, rain chance 18%, overcast.</li><li><strong>Karakol:</strong> +20°C / +9°C, rain chance 0%, overcast.</li><li><strong>Naryn:</strong> +22°C / +6°C, rain chance 0%, overcast.</li><li><strong>Jalal-Abad:</strong> +28°C / +14°C, rain chance 31%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 4 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 4 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 4 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "4 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 4 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 4 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +29°C / +12°C, вероятность осадков 84%, морось.</li><li><strong>Ош:</strong> +27°C / +15°C, вероятность осадков 18%, пасмурно.</li><li><strong>Каракол:</strong> +20°C / +9°C, вероятность осадков 0%, пасмурно.</li><li><strong>Нарын:</strong> +22°C / +6°C, вероятность осадков 0%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +28°C / +14°C, вероятность осадков 31%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 4 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 4 окт 2026",
+        "seoDesc": "2026-ж., 4-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 4-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 4-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 4-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +29°C / +12°C, жаан-чачын ыктымалдыгы 84%, майда жамгыр.</li><li><strong>Ош:</strong> +27°C / +15°C, жаан-чачын ыктымалдыгы 18%, булуттуу.</li><li><strong>Каракол:</strong> +20°C / +9°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Нарын:</strong> +22°C / +6°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +28°C / +14°C, жаан-чачын ыктымалдыгы 31%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-03",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-03",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 3 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 3 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 3 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "3 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 3 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 3 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +28°C / +10°C, rain chance 0%, overcast.</li><li><strong>Osh:</strong> +23°C / +13°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +17°C / +4°C, rain chance 0%, overcast.</li><li><strong>Naryn:</strong> +19°C / +3°C, rain chance 0%, partly cloudy.</li><li><strong>Jalal-Abad:</strong> +25°C / +12°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 3 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 3 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 3 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "3 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 3 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 3 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +28°C / +10°C, вероятность осадков 0%, пасмурно.</li><li><strong>Ош:</strong> +23°C / +13°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +17°C / +4°C, вероятность осадков 0%, пасмурно.</li><li><strong>Нарын:</strong> +19°C / +3°C, вероятность осадков 0%, переменная облачность.</li><li><strong>Жалал-Абад:</strong> +25°C / +12°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 3 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 3 окт 2026",
+        "seoDesc": "2026-ж., 3-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 3-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 3-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 3-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +28°C / +10°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Ош:</strong> +23°C / +13°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +17°C / +4°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Нарын:</strong> +19°C / +3°C, жаан-чачын ыктымалдыгы 0%, ала булуттуу.</li><li><strong>Жалал-Абад:</strong> +25°C / +12°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-02",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-02",
+    "image": "/assets/images/generated/bishkek-chuy-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 2 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 2 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 2 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "2 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 2 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 2 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +22°C / +11°C, rain chance 100%, showery.</li><li><strong>Osh:</strong> +21°C / +14°C, rain chance 80%, drizzly.</li><li><strong>Karakol:</strong> +13°C / +8°C, rain chance 100%, showery.</li><li><strong>Naryn:</strong> +15°C / +6°C, rain chance 92%, drizzly.</li><li><strong>Jalal-Abad:</strong> +23°C / +14°C, rain chance 100%, showery.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 2 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 2 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 2 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "2 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 2 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 2 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +22°C / +11°C, вероятность осадков 100%, ливни.</li><li><strong>Ош:</strong> +21°C / +14°C, вероятность осадков 80%, морось.</li><li><strong>Каракол:</strong> +13°C / +8°C, вероятность осадков 100%, ливни.</li><li><strong>Нарын:</strong> +15°C / +6°C, вероятность осадков 92%, морось.</li><li><strong>Жалал-Абад:</strong> +23°C / +14°C, вероятность осадков 100%, ливни.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 2 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 2 окт 2026",
+        "seoDesc": "2026-ж., 2-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 2-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 2-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 2-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +22°C / +11°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li><li><strong>Ош:</strong> +21°C / +14°C, жаан-чачын ыктымалдыгы 80%, майда жамгыр.</li><li><strong>Каракол:</strong> +13°C / +8°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li><li><strong>Нарын:</strong> +15°C / +6°C, жаан-чачын ыктымалдыгы 92%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +23°C / +14°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-10-01",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-10-01",
+    "image": "/assets/images/generated/daily-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 1 Oct 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 1 Oct 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 1 October 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "1 October 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 1 October 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 1 October 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +22°C / +14°C, rain chance 25%, drizzly.</li><li><strong>Osh:</strong> +21°C / +15°C, rain chance 100%, drizzly.</li><li><strong>Karakol:</strong> +20°C / +9°C, rain chance 79%, showery.</li><li><strong>Naryn:</strong> +17°C / +7°C, rain chance 78%, drizzly.</li><li><strong>Jalal-Abad:</strong> +22°C / +14°C, rain chance 100%, showery.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 1 окт 2026",
+        "seoTitle": "Погода в Кыргызстане: 1 окт 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 1 октября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "1 октября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 1 октября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 1 октября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +22°C / +14°C, вероятность осадков 25%, морось.</li><li><strong>Ош:</strong> +21°C / +15°C, вероятность осадков 100%, морось.</li><li><strong>Каракол:</strong> +20°C / +9°C, вероятность осадков 79%, ливни.</li><li><strong>Нарын:</strong> +17°C / +7°C, вероятность осадков 78%, морось.</li><li><strong>Жалал-Абад:</strong> +22°C / +14°C, вероятность осадков 100%, ливни.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 1 окт 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 1 окт 2026",
+        "seoDesc": "2026-ж., 1-октябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 1-октябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 1-октябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 1-октябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +22°C / +14°C, жаан-чачын ыктымалдыгы 25%, майда жамгыр.</li><li><strong>Ош:</strong> +21°C / +15°C, жаан-чачын ыктымалдыгы 100%, майда жамгыр.</li><li><strong>Каракол:</strong> +20°C / +9°C, жаан-чачын ыктымалдыгы 79%, нөшөр.</li><li><strong>Нарын:</strong> +17°C / +7°C, жаан-чачын ыктымалдыгы 78%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +22°C / +14°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-09-30",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-09-30",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 30 Sep 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 30 Sep 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 30 September 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "30 September 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 30 September 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 30 September 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +25°C / +13°C, rain chance 5%, overcast.</li><li><strong>Osh:</strong> +24°C / +13°C, rain chance 2%, drizzly.</li><li><strong>Karakol:</strong> +20°C / +8°C, rain chance 4%, overcast.</li><li><strong>Naryn:</strong> +21°C / +7°C, rain chance 29%, drizzly.</li><li><strong>Jalal-Abad:</strong> +26°C / +13°C, rain chance 3%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 30 сен 2026",
+        "seoTitle": "Погода в Кыргызстане: 30 сен 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 30 сентября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "30 сентября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 30 сентября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 30 сентября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +25°C / +13°C, вероятность осадков 5%, пасмурно.</li><li><strong>Ош:</strong> +24°C / +13°C, вероятность осадков 2%, морось.</li><li><strong>Каракол:</strong> +20°C / +8°C, вероятность осадков 4%, пасмурно.</li><li><strong>Нарын:</strong> +21°C / +7°C, вероятность осадков 29%, морось.</li><li><strong>Жалал-Абад:</strong> +26°C / +13°C, вероятность осадков 3%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 30 сен 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 30 сен 2026",
+        "seoDesc": "2026-ж., 30-сентябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 30-сентябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 30-сентябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 30-сентябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +25°C / +13°C, жаан-чачын ыктымалдыгы 5%, булуттуу.</li><li><strong>Ош:</strong> +24°C / +13°C, жаан-чачын ыктымалдыгы 2%, майда жамгыр.</li><li><strong>Каракол:</strong> +20°C / +8°C, жаан-чачын ыктымалдыгы 4%, булуттуу.</li><li><strong>Нарын:</strong> +21°C / +7°C, жаан-чачын ыктымалдыгы 29%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +26°C / +13°C, жаан-чачын ыктымалдыгы 3%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-09-29",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-09-29",
+    "image": "/assets/images/generated/toktogul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 29 Sep 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 29 Sep 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 29 September 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "29 September 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 29 September 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 29 September 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +24°C / +11°C, rain chance 8%, drizzly.</li><li><strong>Osh:</strong> +22°C / +12°C, rain chance 0%, mostly clear.</li><li><strong>Karakol:</strong> +18°C / +8°C, rain chance 85%, drizzly.</li><li><strong>Naryn:</strong> +19°C / +4°C, rain chance 29%, overcast.</li><li><strong>Jalal-Abad:</strong> +23°C / +12°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 29 сен 2026",
+        "seoTitle": "Погода в Кыргызстане: 29 сен 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 29 сентября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "29 сентября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 29 сентября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 29 сентября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +24°C / +11°C, вероятность осадков 8%, морось.</li><li><strong>Ош:</strong> +22°C / +12°C, вероятность осадков 0%, в основном ясно.</li><li><strong>Каракол:</strong> +18°C / +8°C, вероятность осадков 85%, морось.</li><li><strong>Нарын:</strong> +19°C / +4°C, вероятность осадков 29%, пасмурно.</li><li><strong>Жалал-Абад:</strong> +23°C / +12°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 29 сен 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 29 сен 2026",
+        "seoDesc": "2026-ж., 29-сентябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 29-сентябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 29-сентябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 29-сентябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +24°C / +11°C, жаан-чачын ыктымалдыгы 8%, майда жамгыр.</li><li><strong>Ош:</strong> +22°C / +12°C, жаан-чачын ыктымалдыгы 0%, негизинен ачык.</li><li><strong>Каракол:</strong> +18°C / +8°C, жаан-чачын ыктымалдыгы 85%, майда жамгыр.</li><li><strong>Нарын:</strong> +19°C / +4°C, жаан-чачын ыктымалдыгы 29%, булуттуу.</li><li><strong>Жалал-Абад:</strong> +23°C / +12°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-09-28",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-09-28",
+    "image": "/assets/images/generated/batken-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 28 Sep 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 28 Sep 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 28 September 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "28 September 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 28 September 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 28 September 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +22°C / +10°C, rain chance 45%, overcast.</li><li><strong>Osh:</strong> +20°C / +13°C, rain chance 0%, overcast.</li><li><strong>Karakol:</strong> +19°C / +4°C, rain chance 7%, overcast.</li><li><strong>Naryn:</strong> +19°C / +4°C, rain chance 78%, drizzly.</li><li><strong>Jalal-Abad:</strong> +21°C / +13°C, rain chance 0%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 28 сен 2026",
+        "seoTitle": "Погода в Кыргызстане: 28 сен 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 28 сентября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "28 сентября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 28 сентября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 28 сентября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +22°C / +10°C, вероятность осадков 45%, пасмурно.</li><li><strong>Ош:</strong> +20°C / +13°C, вероятность осадков 0%, пасмурно.</li><li><strong>Каракол:</strong> +19°C / +4°C, вероятность осадков 7%, пасмурно.</li><li><strong>Нарын:</strong> +19°C / +4°C, вероятность осадков 78%, морось.</li><li><strong>Жалал-Абад:</strong> +21°C / +13°C, вероятность осадков 0%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 28 сен 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 28 сен 2026",
+        "seoDesc": "2026-ж., 28-сентябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 28-сентябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 28-сентябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 28-сентябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +22°C / +10°C, жаан-чачын ыктымалдыгы 45%, булуттуу.</li><li><strong>Ош:</strong> +20°C / +13°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li><li><strong>Каракол:</strong> +19°C / +4°C, жаан-чачын ыктымалдыгы 7%, булуттуу.</li><li><strong>Нарын:</strong> +19°C / +4°C, жаан-чачын ыктымалдыгы 78%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +21°C / +13°C, жаан-чачын ыктымалдыгы 0%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-09-27",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-09-27",
+    "image": "/assets/images/generated/osh-fergana-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 27 Sep 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 27 Sep 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 27 September 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "27 September 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 27 September 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 27 September 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +23°C / +11°C, rain chance 6%, overcast.</li><li><strong>Osh:</strong> +21°C / +14°C, rain chance 35%, drizzly.</li><li><strong>Karakol:</strong> +17°C / +6°C, rain chance 22%, drizzly.</li><li><strong>Naryn:</strong> +17°C / +3°C, rain chance 0%, mostly clear.</li><li><strong>Jalal-Abad:</strong> +23°C / +13°C, rain chance 6%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 27 сен 2026",
+        "seoTitle": "Погода в Кыргызстане: 27 сен 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 27 сентября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "27 сентября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 27 сентября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 27 сентября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +23°C / +11°C, вероятность осадков 6%, пасмурно.</li><li><strong>Ош:</strong> +21°C / +14°C, вероятность осадков 35%, морось.</li><li><strong>Каракол:</strong> +17°C / +6°C, вероятность осадков 22%, морось.</li><li><strong>Нарын:</strong> +17°C / +3°C, вероятность осадков 0%, в основном ясно.</li><li><strong>Жалал-Абад:</strong> +23°C / +13°C, вероятность осадков 6%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 27 сен 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 27 сен 2026",
+        "seoDesc": "2026-ж., 27-сентябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 27-сентябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 27-сентябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 27-сентябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +23°C / +11°C, жаан-чачын ыктымалдыгы 6%, булуттуу.</li><li><strong>Ош:</strong> +21°C / +14°C, жаан-чачын ыктымалдыгы 35%, майда жамгыр.</li><li><strong>Каракол:</strong> +17°C / +6°C, жаан-чачын ыктымалдыгы 22%, майда жамгыр.</li><li><strong>Нарын:</strong> +17°C / +3°C, жаан-чачын ыктымалдыгы 0%, негизинен ачык.</li><li><strong>Жалал-Абад:</strong> +23°C / +13°C, жаан-чачын ыктымалдыгы 6%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-09-26",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-09-26",
+    "image": "/assets/images/generated/issyk-kul-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 26 Sep 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 26 Sep 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 26 September 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "26 September 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 26 September 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 26 September 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +25°C / +13°C, rain chance 86%, drizzly.</li><li><strong>Osh:</strong> +22°C / +14°C, rain chance 80%, drizzly.</li><li><strong>Karakol:</strong> +16°C / +4°C, rain chance 59%, overcast.</li><li><strong>Naryn:</strong> +16°C / +6°C, rain chance 10%, drizzly.</li><li><strong>Jalal-Abad:</strong> +24°C / +13°C, rain chance 99%, drizzly.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 26 сен 2026",
+        "seoTitle": "Погода в Кыргызстане: 26 сен 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 26 сентября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "26 сентября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 26 сентября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 26 сентября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +25°C / +13°C, вероятность осадков 86%, морось.</li><li><strong>Ош:</strong> +22°C / +14°C, вероятность осадков 80%, морось.</li><li><strong>Каракол:</strong> +16°C / +4°C, вероятность осадков 59%, пасмурно.</li><li><strong>Нарын:</strong> +16°C / +6°C, вероятность осадков 10%, морось.</li><li><strong>Жалал-Абад:</strong> +24°C / +13°C, вероятность осадков 99%, морось.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 26 сен 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 26 сен 2026",
+        "seoDesc": "2026-ж., 26-сентябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 26-сентябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 26-сентябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 26-сентябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +25°C / +13°C, жаан-чачын ыктымалдыгы 86%, майда жамгыр.</li><li><strong>Ош:</strong> +22°C / +14°C, жаан-чачын ыктымалдыгы 80%, майда жамгыр.</li><li><strong>Каракол:</strong> +16°C / +4°C, жаан-чачын ыктымалдыгы 59%, булуттуу.</li><li><strong>Нарын:</strong> +16°C / +6°C, жаан-чачын ыктымалдыгы 10%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +24°C / +13°C, жаан-чачын ыктымалдыгы 99%, майда жамгыр.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
+      }
+    }
+  },
   {
     id: "post-sep-26-week-ahead-autumn-settles-in",
     slug: "week-ahead-forecast-kyrgyzstan-september-26-october-2",
@@ -174,6 +2876,43 @@ export const BLOG_POSTS = [
           <h3>Снег в это время — не редкость</h3>
           <p>По региональным метеосообщениям, в 2024 году снег выпадал в горах Төө-Ашуу в конце августа и в начале сентября, а первый значительный снег обычно приходит около октября — поэтому лёгкий снег на самых высоких перевалах в конце сентября находится в пределах нормы.</p>
         `
+      }
+    }
+  },
+  {
+    "id": "daily-forecast-2026-09-16",
+    "slug": "daily-weather-forecast-kyrgyzstan-2026-09-16",
+    "image": "/assets/images/generated/news-weather.jpg",
+    "translations": {
+      "EN": {
+        "title": "Kyrgyzstan Weather Forecast: 16 Sep 2026",
+        "seoTitle": "Kyrgyzstan Weather Forecast: 16 Sep 2026",
+        "seoDesc": "Kyrgyzstan weather forecast for 16 September 2026: temperatures and rain chances for Bishkek, Osh, Karakol, Naryn and Jalal-Abad.",
+        "category": "Weather Forecast",
+        "date": "16 September 2026",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Daily forecast for five major Kyrgyzstan cities on 16 September 2026.",
+        "content": "<p>A daily forecast for Bishkek, Osh, Karakol, Naryn and Jalal-Abad on 16 September 2026. Figures are based on the Open-Meteo forecast collected in the morning, Bishkek time.</p><h3>City forecast</h3><ul><li><strong>Bishkek:</strong> +27°C / +14°C, rain chance 8%, clear.</li><li><strong>Osh:</strong> +29°C / +19°C, rain chance 10%, drizzly.</li><li><strong>Karakol:</strong> +19°C / +12°C, rain chance 100%, showery.</li><li><strong>Naryn:</strong> +22°C / +10°C, rain chance 40%, drizzly.</li><li><strong>Jalal-Abad:</strong> +29°C / +17°C, rain chance 2%, overcast.</li></ul><h3>Before travelling</h3><p>Forecasts can change during the day. Before travelling through a mountain pass, check official road information.</p>"
+      },
+      "RU": {
+        "title": "Погода в Кыргызстане: 16 сен 2026",
+        "seoTitle": "Погода в Кыргызстане: 16 сен 2026",
+        "seoDesc": "Прогноз погоды по Кыргызстану на 16 сентября 2026 г.: температура и вероятность осадков для Бишкека, Оша, Каракола, Нарына и Джалал-Абада.",
+        "category": "Прогноз погоды",
+        "date": "16 сентября 2026 г.",
+        "author": "Pogoda Weather Team",
+        "excerpt": "Ежедневный прогноз для пяти городов Кыргызстана на 16 сентября 2026 г..",
+        "content": "<p>Ежедневная сводка прогноза для Бишкека, Оша, Каракола, Нарына и Джалал-Абада на 16 сентября 2026 г. Значения основаны на прогнозе Open-Meteo, полученном утром по времени Бишкека.</p><h3>Прогноз по городам</h3><ul><li><strong>Бишкек:</strong> +27°C / +14°C, вероятность осадков 8%, ясно.</li><li><strong>Ош:</strong> +29°C / +19°C, вероятность осадков 10%, морось.</li><li><strong>Каракол:</strong> +19°C / +12°C, вероятность осадков 100%, ливни.</li><li><strong>Нарын:</strong> +22°C / +10°C, вероятность осадков 40%, морось.</li><li><strong>Жалал-Абад:</strong> +29°C / +17°C, вероятность осадков 2%, пасмурно.</li></ul><h3>Перед поездкой</h3><p>Прогноз меняется в течение дня. Для поездок через горные перевалы проверьте официальную дорожную информацию перед выездом.</p>"
+      },
+      "KG": {
+        "title": "Кыргызстандагы аба ырайы: 16 сен 2026",
+        "seoTitle": "Кыргызстандагы аба ырайы: 16 сен 2026",
+        "seoDesc": "2026-ж., 16-сентябрь күнүнө Кыргызстан боюнча аба ырайы: Бишкек, Ош, Каракол, Нарын жана Жалал-Абад үчүн температура жана жаан-чачын ыктымалдыгы.",
+        "category": "Аба ырайы божомолу",
+        "date": "2026-ж., 16-сентябрь",
+        "author": "Pogoda Weather Team",
+        "excerpt": "2026-ж., 16-сентябрь үчүн Кыргызстандын беш шаары боюнча күнүмдүк аба ырайы божомолу.",
+        "content": "<p>2026-ж., 16-сентябрь үчүн Бишкек, Ош, Каракол, Нарын жана Жалал-Абад боюнча күнүмдүк божомол. Маалымат Бишкек убактысы менен эртең менен алынган Open-Meteo божомолуна негизделет.</p><h3>Шаарлар боюнча божомол</h3><ul><li><strong>Бишкек:</strong> +27°C / +14°C, жаан-чачын ыктымалдыгы 8%, ачык.</li><li><strong>Ош:</strong> +29°C / +19°C, жаан-чачын ыктымалдыгы 10%, майда жамгыр.</li><li><strong>Каракол:</strong> +19°C / +12°C, жаан-чачын ыктымалдыгы 100%, нөшөр.</li><li><strong>Нарын:</strong> +22°C / +10°C, жаан-чачын ыктымалдыгы 40%, майда жамгыр.</li><li><strong>Жалал-Абад:</strong> +29°C / +17°C, жаан-чачын ыктымалдыгы 2%, булуттуу.</li></ul><h3>Жолго чыгаарда</h3><p>Божомол күн ичинде өзгөрүшү мүмкүн. Тоо ашуулары аркылуу сапарга чыгардан мурун расмий жол маалыматын текшериңиз.</p>"
       }
     }
   },
