@@ -2554,6 +2554,21 @@ const sitemapUrls = [];
 // 5. Process HTML Files
 const htmlFiles = fs.readdirSync(SRC_DIR).filter(f => f.endsWith('.html'));
 
+// Advertising on the homepage (Yandex Advertising Network + Native Network). The
+// networks load their creatives, trackers and video from changing third-party hosts,
+// so the homepage CSP allows any https source for scripts, frames, media and requests.
+// Every other page keeps the strict policy above.
+const HOME_ADS_HEAD = `<script>window.yaContextCb = window.yaContextCb || []</script>
+<script src="https://yandex.ru/ads/system/context.js" async></script>
+<script>
+    const nnlJS = document.createElement('script'); 
+    nnlJS.src = "https://ads.nativenetwork.uz/nnl.js?ts="+new Date().getTime();
+    nnlJS.async = true;
+    document.head.appendChild(nnlJS);
+</script>
+`;
+const HOME_ADS_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
+
 htmlFiles.forEach(file => {
     const rawHtml = fs.readFileSync(path.join(SRC_DIR, file), 'utf8');
     
@@ -2676,6 +2691,10 @@ htmlFiles.forEach(file => {
             ? withTodaySnapshot(withOtherCards(withWeeklySnapshot(withFAQ(translated, HOME_FAQ[lang] || HOME_FAQ.EN), lang, 'bishkek'), lang, 'bishkek'), lang, CITIES.find(city => city.id === 'bishkek'))
             : translated;
         if (file === 'index.html') {
+            // Owner's request (15 Dec 2026): advertising code in the homepage <head>,
+            // exactly as the networks supplied it. Only the homepage loads it, and only
+            // the homepage gets the wider Content-Security-Policy it needs (see _headers).
+            pageOutput = pageOutput.replace('</head>', `${HOME_ADS_HEAD}</head>`);
             // Country page: overview of all regions, plus a clear way to the Bishkek page
             // (the live card on the homepage shows Bishkek).
             pageOutput = pageOutput.replace(/(<p class="hero-desc" data-i18n="hero_desc">[\s\S]*?<\/p>)/,
@@ -3070,6 +3089,10 @@ const headers = `/*
 
 /sw.js
   Cache-Control: no-cache
+
+${['/', '/ru/', '/en/'].map(home => `${home}
+  ! Content-Security-Policy
+  Content-Security-Policy: ${HOME_ADS_CSP}`).join('\n\n')}
 
 ${['', '/ru', '/en'].map(prefix => `${prefix}/widget/*
   ! X-Frame-Options
