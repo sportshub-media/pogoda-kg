@@ -321,6 +321,23 @@ function localiseHref(href, lang, baseDir) {
 const AI_IMAGE_NOTE = { EN: 'AI-generated illustration', RU: 'Иллюстрация создана ИИ', KG: 'Иллюстрация ЖИ менен түзүлгөн' };
 
 // Everything every generated page needs once its own content is in place.
+// Advertising (Yandex Advertising Network + Native Network): the owner's code, exactly
+// as the networks supplied it, in the <head> of every page that goes through
+// finalisePage below, so new page types get it automatically (owner's request,
+// 15 Dec 2026). Not in /widget/<city>: that page is framed on other people's sites.
+// The networks load creatives, trackers and video from changing third-party hosts,
+// so the site CSP (ADS_CSP, see _headers) allows any https source.
+const ADS_HEAD = `<script>window.yaContextCb = window.yaContextCb || []</script>
+<script src="https://yandex.ru/ads/system/context.js" async></script>
+<script>
+    const nnlJS = document.createElement('script'); 
+    nnlJS.src = "https://ads.nativenetwork.uz/nnl.js?ts="+new Date().getTime();
+    nnlJS.async = true;
+    document.head.appendChild(nnlJS);
+</script>
+`;
+const ADS_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
+
 function finalisePage(html, lang, basePath, baseDir = '/') {
     let out = html.replace(/(<a\b[^>]*?\shref=")([^"]*)(")/g, (m, open, href, close) => open + localiseHref(href, lang, baseDir) + close);
 
@@ -386,6 +403,8 @@ function finalisePage(html, lang, basePath, baseDir = '/') {
     if (basePath.startsWith('/blog/')) {
         out = out.replace(/(<img [^>]*src="[^"]*\/images\/generated\/[^"]*"[^>]*>)/g, `<figure class="ai-figure">$1<figcaption class="ai-image-caption">${AI_IMAGE_NOTE[lang]}</figcaption></figure>`);
     }
+
+    if (!out.includes('ads.nativenetwork.uz/nnl.js')) out = out.replace('</head>', `${ADS_HEAD}</head>`);
 
     // Installable app (audit 8.7: add to home screen): a manifest per language, the
     // theme colour where a template lacked it, and the service worker (src/sw.js).
@@ -2554,21 +2573,6 @@ const sitemapUrls = [];
 // 5. Process HTML Files
 const htmlFiles = fs.readdirSync(SRC_DIR).filter(f => f.endsWith('.html'));
 
-// Advertising on the homepage (Yandex Advertising Network + Native Network). The
-// networks load their creatives, trackers and video from changing third-party hosts,
-// so the homepage CSP allows any https source for scripts, frames, media and requests.
-// Every other page keeps the strict policy above.
-const HOME_ADS_HEAD = `<script>window.yaContextCb = window.yaContextCb || []</script>
-<script src="https://yandex.ru/ads/system/context.js" async></script>
-<script>
-    const nnlJS = document.createElement('script'); 
-    nnlJS.src = "https://ads.nativenetwork.uz/nnl.js?ts="+new Date().getTime();
-    nnlJS.async = true;
-    document.head.appendChild(nnlJS);
-</script>
-`;
-const HOME_ADS_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
-
 htmlFiles.forEach(file => {
     const rawHtml = fs.readFileSync(path.join(SRC_DIR, file), 'utf8');
     
@@ -2691,10 +2695,6 @@ htmlFiles.forEach(file => {
             ? withTodaySnapshot(withOtherCards(withWeeklySnapshot(withFAQ(translated, HOME_FAQ[lang] || HOME_FAQ.EN), lang, 'bishkek'), lang, 'bishkek'), lang, CITIES.find(city => city.id === 'bishkek'))
             : translated;
         if (file === 'index.html') {
-            // Owner's request (15 Dec 2026): advertising code in the homepage <head>,
-            // exactly as the networks supplied it. Only the homepage loads it, and only
-            // the homepage gets the wider Content-Security-Policy it needs (see _headers).
-            pageOutput = pageOutput.replace('</head>', `${HOME_ADS_HEAD}</head>`);
             // Country page: overview of all regions, plus a clear way to the Bishkek page
             // (the live card on the homepage shows Bishkek).
             pageOutput = pageOutput.replace(/(<p class="hero-desc" data-i18n="hero_desc">[\s\S]*?<\/p>)/,
@@ -3069,11 +3069,10 @@ fs.writeFileSync(path.join(OUT_DIR, '_redirects'), redirects);
 // Write _headers (Cloudflare Pages). Cloudflare already sends
 // x-content-type-options and referrer-policy; the rest were missing.
 //
-// The CSP origins below are the complete set the site actually talks to,
-// captured from a real browser run: GTM/GA + Yandex Metrika (analytics),
-// Cloudflare Web Analytics (beacon, injected by Cloudflare; audit R19),
-// unpkg (Leaflet), OpenStreetMap (map tiles), Google Fonts, Open-Meteo
-// (forecast API), plus the Metrika Webvisor WebSocket. 'unsafe-inline' is unavoidable here — the GTM, Metrika
+// CSP: every page carries the ad networks' code (ADS_HEAD), whose hosts change from
+// ad to ad, so scripts, frames, media and requests may come from any https origin
+// (ADS_CSP). Before the ads it listed only GTM/GA, Yandex Metrika, Cloudflare Web
+// Analytics, unpkg, OpenStreetMap, Google Fonts and Open-Meteo. 'unsafe-inline' is unavoidable here — the GTM, Metrika
 // and gtag snippets are inline by design, and the markup uses inline
 // styles and onclick handlers throughout.
 const headers = `/*
@@ -3082,17 +3081,13 @@ const headers = `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: geolocation=(self), microphone=(), camera=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://yandex.ru https://cm.g.doubleclick.net https://stats.g.doubleclick.net wss://mc.yandex.ru; frame-src 'self' https://www.googletagmanager.com https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: ${ADS_CSP}
 
 /js/*
   Cache-Control: public, max-age=300, must-revalidate
 
 /sw.js
   Cache-Control: no-cache
-
-${['/', '/ru/', '/en/'].map(home => `${home}
-  ! Content-Security-Policy
-  Content-Security-Policy: ${HOME_ADS_CSP}`).join('\n\n')}
 
 ${['', '/ru', '/en'].map(prefix => `${prefix}/widget/*
   ! X-Frame-Options
