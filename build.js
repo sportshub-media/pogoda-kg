@@ -338,6 +338,23 @@ const ADS_HEAD = `<script>window.yaContextCb = window.yaContextCb || []</script>
 `;
 const ADS_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
 
+// Yandex ad block at the top of every blog post, between the header and the
+// breadcrumbs (owner's request, 21 Dec 2026): the code exactly as Yandex supplied it.
+// renderArticle adds it, so every new post (including the daily forecast) gets it.
+const POST_TOP_AD = `<div class="ad-slot ad-slot-post-top">
+<!-- Yandex.RTB R-A-20710923-1 -->
+<div id="yandex_rtb_R-A-20710923-1"></div>
+<script>
+window.yaContextCb.push(() => {
+    Ya.Context.AdvManager.render({
+        "blockId": "R-A-20710923-1",
+        "renderTo": "yandex_rtb_R-A-20710923-1"
+    })
+})
+</script>
+</div>
+    `;
+
 function finalisePage(html, lang, basePath, baseDir = '/') {
     let out = html.replace(/(<a\b[^>]*?\shref=")([^"]*)(")/g, (m, open, href, close) => open + localiseHref(href, lang, baseDir) + close);
 
@@ -2919,6 +2936,7 @@ function renderArticle(template, post, lang) {
     html = mustReplace(html,
         /(<div class="breadcrumbs-container"[^>]*>\s*<a [^>]*><svg[\s\S]*?<\/svg>)[^<]*(<\/a>\s*<span[^>]*>\/<\/span>\s*<a [^>]*>)[^<]*(<\/a>\s*<span[^>]*>\/<\/span>\s*<span>)[^<]*(<\/span>)/,
         (m, home, news, current, close) => `${home} ${dict.nav_home}${news}${dict.nav_news}${current}${data.title}${close}`, 'breadcrumbs', post.slug);
+    html = mustReplace(html, /(<!-- Breadcrumbs -->\s*)?<div class="breadcrumbs-container"/, m => POST_TOP_AD + m, 'post top ad', post.slug);
     html = replaceDivInner(html, '<div class="post-meta"', `\n      <span><svg class="icon"><use href="#icon-user"></use></svg> ${data.author}</span>\n      <span><svg class="icon"><use href="#icon-calendar"></use></svg> ${data.date}</span>\n    `);
     html = replaceDivInner(html, '<div class="post-content"', `\n      ${data.content}${dailySeriesNav(post, lang)}\n    `);
 

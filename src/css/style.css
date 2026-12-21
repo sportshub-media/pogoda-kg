@@ -2820,3 +2820,6 @@ a.card-tomorrow:hover { text-decoration: underline; }
 .air-model-note a { color: var(--text-main); text-decoration: underline; }
 .air-table td, .air-table th { white-space: nowrap; }
 .air-bands td:last-child { white-space: normal; }
+
+/* Yandex ad block at the top of blog posts: space under it only once an ad has filled it. */
+.ad-slot-post-top > div:not(:empty) { margin-bottom: 20px; }
